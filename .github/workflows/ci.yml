@@ -1,0 +1,128 @@
+# PR과 main 푸시마다 빌드·테스트를 실행한다. 모든 작업이 통과해야 머지할 수 있다.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (build + test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v5
+      # Testcontainers가 러너의 Docker로 PostgreSQL을 띄워 실제 마이그레이션을 적용한다.
+      - run: ./gradlew build --no-daemon
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-report
+          path: backend/build/reports/tests/test
+          retention-days: 7
+
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+  api-spec:
+    name: API spec (OpenAPI lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npx --yes @redocly/cli@2.86.0 lint docs/api/openapi.yaml --config docs/api/redocly.yaml
+
+  migrations:
+    name: Flyway (applied migrations unchanged)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # 기준 브랜치에 이미 있는 마이그레이션 파일을 수정·삭제·이름 변경하면 실패한다. 새 파일 추가만 허용.
+      - name: Check migration files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          dir=backend/src/main/resources/db/migration
+          changed=$(git diff --name-status --no-renames "$BASE_SHA"...HEAD -- "$dir" | awk '$1 != "A"')
+          if [ -n "$changed" ]; then
+            echo "::error::이미 머지된 마이그레이션 파일은 수정·삭제할 수 없습니다. 새 버전 파일(V<번호>__설명.sql)을 추가하세요."
+            echo "$changed"
+            exit 1
+          fi
+          echo "OK: 기존 마이그레이션 변경 없음"
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t futureai-homepage-backend:ci backend
+      - run: docker build -t futureai-homepage-frontend:ci frontend
+      - name: Validate compose files
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          cp .env.production.example .env.prod-ci
+          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=ci/' .env.prod-ci
+          docker compose -f docker-compose.prod.yml --env-file .env.prod-ci config --quiet
+      # 운영 Nginx 설정 문법 검사. 임시 인증서를 만들어 HTTPS 설정까지 함께 확인한다.
+      - name: Validate production Nginx config
+        run: |
+          certs="$RUNNER_TEMP/le/live/example.com"
+          mkdir -p "$certs"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=example.com" \
+            -keyout "$certs/privkey.pem" -out "$certs/fullchain.pem" 2>/dev/null
+          docker run --rm -e DOMAIN=example.com -e EXTRA_DOMAINS=www.example.com \
+            -e 'NGINX_ENVSUBST_FILTER=^(DOMAIN|EXTRA_DOMAINS)$' \
+            --add-host frontend:127.0.0.1 --add-host backend:127.0.0.1 \
+            -v "$PWD/nginx/prod/templates:/etc/nginx/templates:ro" \
+            -v "$PWD/nginx/prod/snippets:/etc/nginx/snippets:ro" \
+            -v "$PWD/nginx/prod/25-futureai-tls.sh:/docker-entrypoint.d/25-futureai-tls.sh:ro" \
+            -v "$RUNNER_TEMP/le:/etc/letsencrypt:ro" \
+            nginx:1.28-alpine nginx -t
+          docker run --rm --add-host frontend:127.0.0.1 --add-host backend:127.0.0.1 \
+            -v "$PWD/nginx/local.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.28-alpine nginx -t
+      - name: Check shell scripts
+        run: shellcheck -x -P SCRIPTDIR -S warning scripts/ops/*.sh nginx/prod/25-futureai-tls.sh

@@ -1,0 +1,63 @@
+# 의존성 취약점 검사
+# - PR, main 푸시, 그리고 매주 월요일 아침(코드가 그대로여도 새 취약점이 공개되므로)에 실행한다.
+# - 운영과 같은 Docker 이미지를 빌드해 Trivy로 OS 패키지·Java 라이브러리(jar)·Node 패키지를 검사한다.
+#   고칠 수 있는(패치 버전이 나온) HIGH·CRITICAL 취약점이 있으면 실패한다.
+# - 프론트엔드 운영 의존성은 npm audit으로도 한 번 더 본다.
+# 실패하면: 표에 나온 패키지를 고친 버전으로 올린다 (Dependabot PR이 있으면 그것을 머지). 당장 고칠 수 없는 항목은
+# 사유와 함께 .trivyignore에 CVE 번호를 적고 PR에서 리뷰받는다.
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * 1'   # 매주 월요일 09:00 (KST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY_IMAGE: aquasec/trivy:0.67.2
+
+jobs:
+  scan:
+    name: Security scan (dependencies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: npm audit (frontend, 운영 의존성)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build images
+        run: |
+          docker build -t futureai-homepage-backend:scan backend
+          docker build -t futureai-homepage-frontend:scan frontend
+
+      - name: Trivy scan
+        run: |
+          mkdir -p "$HOME/.cache/trivy"
+          status=0
+          for image in futureai-homepage-backend:scan futureai-homepage-frontend:scan; do
+            echo "::group::$image"
+            docker run --rm \
+              -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$HOME/.cache/trivy:/root/.cache/trivy" \
+              -v "$PWD/.trivyignore:/.trivyignore:ro" \
+              "$TRIVY_IMAGE" image --quiet --severity HIGH,CRITICAL --ignore-unfixed \
+              --ignorefile /.trivyignore --exit-code 1 --format table "$image" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

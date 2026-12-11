@@ -1,0 +1,51 @@
+# 운영용 Nginx 설정 (HTTP 부분). docker-compose.prod.yml에서 /etc/nginx/templates 로 마운트한다.
+# 공식 nginx 이미지가 시작할 때 ${DOMAIN} 같은 환경 변수를 채워 /etc/nginx/conf.d/ 에 만든다.
+# Nginx 변수($host 등)는 환경 변수가 아니므로 그대로 남는다.
+
+server_tokens off;
+
+# 요청 수 제한 (IP별). 한도를 넘으면 429를 돌려준다.
+#  - login:   관리자 로그인 시도. 계정 잠금(5회 실패 시 15분)과 별개로, 여러 아이디를 바꿔 가며 시도하는 것을 막는다.
+#  - inquiry: 문의 접수. 백엔드의 IP별 제한(10분에 5건)보다 앞에서 폭주를 끊는다.
+#  - api:     그 밖의 API 전체. 정상 사용보다 넉넉하게 잡는다.
+limit_req_zone $binary_remote_addr zone=login:10m   rate=10r/m;
+limit_req_zone $binary_remote_addr zone=inquiry:10m rate=6r/m;
+limit_req_zone $binary_remote_addr zone=api:10m     rate=30r/s;
+limit_req_status 429;
+limit_req_log_level warn;
+
+gzip on;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_proxied any;
+gzip_vary on;
+gzip_types text/plain text/css text/xml application/json application/javascript application/xml image/svg+xml;
+
+upstream frontend { server frontend:3000; keepalive 16; }
+upstream backend  { server backend:8080;  keepalive 16; }
+
+# 80번 포트: Let's Encrypt 인증(HTTP-01)만 응답하고 나머지는 HTTPS로 보낸다.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+
+    # 컨테이너 헬스 체크용 (컨테이너 안에서만 접근 가능)
+    location = /nginx-health {
+        allow 127.0.0.1;
+        deny all;
+        access_log off;
+        default_type text/plain;
+        return 200 "ok";
+    }
+
+    location / {
+        return 301 https://${DOMAIN}$request_uri;
+    }
+}

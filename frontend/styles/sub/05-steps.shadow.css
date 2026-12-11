@@ -1,0 +1,16 @@
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.stp{padding:26px 22px 8px 0;position:relative;border-top:2px solid var(--line)}
+.stp::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--violet)}
+.stp .no{font:700 13px var(--font-disp);color:var(--violet);letter-spacing:.1em;display:block}
+.stp h3{font-size:19px;margin:6px 0 8px}
+.stp p{font-size:14px;color:var(--ink-2)}
+.stp .dl{display:inline-block;margin-top:14px;font-size:12.5px;padding:4px 12px;background:#fff;border-radius:999px;border:1px solid var(--line)}
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc{background:#fff;border-radius:10px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
+.sc .k{font:700 12px var(--font-disp);letter-spacing:.1em;color:var(--violet)}
+.sc h4{font-size:18px}
+.sc dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:14px}
+.sc dt{color:var(--ink-3)}
+.sc dd{margin:0;color:var(--ink-2)}
+

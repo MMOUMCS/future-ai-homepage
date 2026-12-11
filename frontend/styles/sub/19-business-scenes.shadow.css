@@ -1,0 +1,105 @@
+/* 시안 2 · 사업영역 상세 그림 추가분 (데이터 플랫폼·AI 데이터·예측·AX)
+   - 영역마다 다른 개요 그림(.bz-ovv): 데이터 플랫폼 허브 / AI 데이터 라벨링 / 예측 그래프 / AX 계단
+   - 카드 그림(.sv)에 쓰는 색·선 추가
+   - 개요는 위 큰 사진과 붙어 보이지 않게 위 여백을 넓히고 그림 폭을 줄인다 */
+.bz>.bz-sec:first-child{padding-top:170px}
+.bz-flow{max-width:960px}
+.bz-svg{display:block}
+.bz-ovv-in{position:relative}
+.bz-ovv-in svg{display:block;width:100%;height:auto}
+.bz .sv .amb{fill:#FBF3E2}.bz .sv .ta{fill:#8D6A1F;font-size:11px;font-weight:700}
+.bz .sv .redb{fill:#FDECEC}.bz .sv .redb2{fill:#FDECEC;stroke:#E5484D;stroke-width:1.5}.bz .sv .trd{fill:#C53036;font-size:12px;font-weight:700}
+.bz .sv .redb+text.trd{font-size:11px}
+.bz .sv .grb{fill:#EEF0F4}.bz .sv .tgr{fill:#667085;font-size:11px;font-weight:700}
+.bz .sv .ret{fill:none;stroke:#E5484D;stroke-width:1.8;stroke-dasharray:4 4;animation:bz-dash 1.2s linear infinite}.bz .sv .reth{fill:none;stroke:#E5484D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bz .sv .lockk rect{fill:var(--bz-ink)}.bz .sv .lockk path{fill:none;stroke:var(--bz-ink);stroke-width:2.5}
+.bz .sv .big{fill:var(--bz-ink);font:800 40px var(--bz-en)}.bz .sv .tg3{fill:#0E8A57;font-size:9px;font-weight:700}
+.bz .sv .grc{fill:#C5CCD8}
+.bz .sv .gok{fill:#14A06A}
+.bz .sv .hlr{fill:rgba(24,86,214,.16);stroke:var(--bz-blue);stroke-width:1.5}
+.bz .sv .mt{fill:#D3DDEE}
+.bz .sv .bbx{fill:rgba(24,86,214,.08);stroke:var(--bz-blue);stroke-width:2}
+.bz .sv .tw3{fill:#fff;font-size:8px;font-weight:700}
+.bz .sv .redbar{fill:#E5484D}
+.bz .sv .band{fill:rgba(24,86,214,.12)}
+.bz .sv .pld{fill:none;stroke:var(--bz-blue);stroke-width:2.5;stroke-dasharray:5 5;stroke-linecap:round}
+.bz .sv .pl0{stroke:var(--bz-blue);stroke-width:2.5}
+.bz .sv .now{stroke:#9AA6BA;stroke-width:1.5;stroke-dasharray:3 4}
+.bz .sv .live{fill:#E5484D;animation:bz-blink 1.4s ease-in-out infinite}
+@keyframes bz-blink{50%{opacity:.25}}
+.bz .sv .big2{fill:var(--bz-ink);font:800 26px var(--bz-en)}
+.bz .sv .road{fill:none;stroke:#D3DDEE;stroke-width:10;stroke-linecap:round}
+.bz .sv .sen{fill:var(--bz-blue)}.bz .sv .senr{fill:none;stroke:rgba(24,86,214,.35);stroke-width:1.5}
+.bz .sv .bl0{fill:var(--bz-blue)}
+.bz-ovv{position:relative;max-width:960px;margin:0 auto;padding:28px 32px;background:linear-gradient(180deg,#F5F8FE,#EAF0FB);border-radius:28px;overflow:hidden}
+.bz-ovv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(24,86,214,.12) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.bz-ovv svg{position:relative;display:block;width:100%;height:auto;font-family:inherit}
+.bz-ovv .o-card{fill:#fff;stroke:#DCE4F2;stroke-width:1.5;filter:drop-shadow(0 10px 16px rgba(7,18,42,.08))}
+.bz-ovv .o-dark{fill:#16233F}
+.bz-ovv .o-h{fill:#111;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.bz-ovv .o-hw{fill:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.bz-ovv .o-m{fill:#222;font-size:16px;font-weight:700}
+.bz-ovv .o-mw{fill:#fff;font-size:16px;font-weight:700}
+.bz-ovv .o-s{fill:#5B6578;font-size:14px;font-weight:600}
+.bz-ovv .o-sw{fill:#C8D3E6;font-size:14px;font-weight:600}
+.bz-ovv .o-b{fill:var(--bz-blue);font:700 15px var(--bz-en)}
+.bz-ovv .o-bw{fill:#8FB4FF;font:700 15px var(--bz-en)}
+.bz-ovv .o-num{fill:var(--bz-blue);font:800 22px var(--bz-en)}
+.bz-ovv .o-numw{fill:#fff;font:800 24px var(--bz-en)}
+.bz-ovv .o-big{fill:#111;font:800 56px var(--bz-en);letter-spacing:-.03em}
+.bz-ovv .o-sep{stroke:#E6ECF6;stroke-width:1.5}
+.bz-ovv .o-ok{fill:#E4F5EC}.bz-ovv .o-okt{fill:#0E8A57;font-size:13px;font-weight:700}
+.bz-ovv .o-warn{fill:#FBF3E2}.bz-ovv .o-warnt{fill:#8D6A1F;font-size:13px;font-weight:700}
+.bz-ovv .o-bar{fill:#E6ECF6}.bz-ovv .o-barf{fill:#14A06A}
+/* 데이터 플랫폼 */
+.bz-ovv .o-wire{fill:none;stroke:var(--bz-blue);stroke-width:2;stroke-dasharray:5 6;opacity:.55;animation:bz-dash 1.2s linear infinite}
+.bz-ovv .o-wire.b{stroke:#16233F;opacity:.35}
+.bz-ovv .o-ring{fill:rgba(24,86,214,.06);stroke:rgba(24,86,214,.25);stroke-width:1.5;transform-origin:400px 210px;animation:bz-oring 3s ease-out infinite}
+.bz-ovv .o-ring2{fill:#fff;stroke:#DCE4F2;stroke-width:1.5}
+@keyframes bz-oring{from{transform:scale(.85);opacity:1}to{transform:scale(1.08);opacity:.2}}
+.bz-ovv .o-cyl{fill:var(--bz-blue)}.bz-ovv .o-cyl-top{fill:#5A8BF0}.bz-ovv .o-cyl-ln{fill:none;stroke:#0F3FA6;stroke-width:2}
+/* AI 데이터 */
+.bz-ovv .o-sky{fill:#E9EFF9}.bz-ovv .o-hill{fill:#C9D6EC}.bz-ovv .o-road{fill:#AEBBD2}
+.bz-ovv .o-car{fill:#16233F}.bz-ovv .o-wheel{fill:#5B6578}.bz-ovv .o-person{fill:#16233F}
+.bz-ovv .o-light{fill:#16233F}.bz-ovv .o-red{fill:#E5484D}.bz-ovv .o-gl{fill:#4C5A75}
+.bz-ovv .o-bbox{fill:rgba(24,86,214,.08);stroke:var(--bz-blue);stroke-width:2.5}
+.bz-ovv .o-bbox.warn{fill:rgba(229,160,13,.08);stroke:#D99A12}
+.bz-ovv .o-tag{fill:var(--bz-blue)}.bz-ovv .o-tag.warn{fill:#D99A12}
+.bz-ovv .o-tagt{fill:#fff;font-size:13px;font-weight:700}
+/* 예측 */
+.bz-ovv .o-band{fill:rgba(24,86,214,.13)}
+.bz-ovv .o-act{fill:none;stroke:#16233F;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.bz-ovv .o-pre{fill:none;stroke:var(--bz-blue);stroke-width:3.5;stroke-dasharray:8 8;stroke-linecap:round;stroke-linejoin:round}
+.bz-ovv .o-now{stroke:#9AA6BA;stroke-width:1.5;stroke-dasharray:4 5}
+.bz-ovv .o-dot{fill:#16233F;stroke:#fff;stroke-width:3}
+.bz-ovv .o-dotb{fill:var(--bz-blue);stroke:#fff;stroke-width:3}
+.bz-ovv .o-pulse{fill:none;stroke:var(--bz-blue);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:bz-opulse 2s ease-out infinite}
+@keyframes bz-opulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+/* AX */
+.bz-ovv .o-step{fill:#fff;stroke:#DCE4F2;stroke-width:1.5}
+.bz-ovv .o-stepd{fill:var(--bz-blue)}
+.bz-ovv .o-path{fill:none;stroke:var(--bz-blue);stroke-width:2.5;stroke-dasharray:6 8;opacity:.6;animation:bz-dash 1.4s linear infinite}
+.bz-ovv .o-pole{stroke:#16233F;stroke-width:3;stroke-linecap:round}.bz-ovv .o-flag{fill:#16233F}
+@media (max-width:760px){.bz-ovv{padding:12px 6px;border-radius:20px;margin:0 -8px}}
+/* 데이터 플랫폼 개요 v2 (쌓인 3층 플랫폼) */
+.bz-ovv-dp .dp-line{fill:none;stroke:rgba(24,86,214,.28);stroke-width:2}
+.bz-ovv-dp .dp-dot{fill:#1856D6;filter:drop-shadow(0 0 4px rgba(24,86,214,.8))}
+.bz-ovv-dp .dp-n{fill:#111;font:700 16px var(--bz-en)}
+.bz-ovv-dp .dp-lead{fill:none;stroke:#1856D6;stroke-width:1.5;stroke-dasharray:3 4}
+.bz-ovv-dp .dp-en{fill:#1856D6;font:700 11px var(--bz-en);letter-spacing:.14em}
+.bz-ovv-dp .dp-k{fill:#111;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bz-ovv-dp .dp-sw{fill:#AFC3E6;font-size:12px;font-weight:600}
+.bz-ovv-dp .dp-w{fill:#fff;font-size:16px;font-weight:800}
+.bz-ovv-dp .dp-cap{fill:#5B6578;font-size:14px;font-weight:600}
+.bz-ovv .o-future{fill:rgba(24,86,214,.05)}
+.bz-ovv .o-lead{stroke:#16233F;stroke-width:1.5}
+.bz-ovv .o-bt{fill:var(--bz-blue);font-size:13px;font-weight:700;text-anchor:middle}
+
+/* 좁은 화면: 개요 그림 속 글씨가 너무 작아지지 않게 그림을 넓게 두고 옆으로 밀어서 본다 */
+@media(max-width:640px){
+  .bz>.bz-sec:first-child{padding-top:110px}
+  .bz-ovv-in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bz-ovv-in::-webkit-scrollbar{display:none}
+  .bz-ovv-in svg{width:560px;max-width:none}
+  .bz-ovv::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(90deg,rgba(234,240,251,0),#EAF0FB);pointer-events:none}
+}

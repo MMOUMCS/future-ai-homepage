@@ -1,0 +1,7 @@
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:46px;height:2px;background:linear-gradient(90deg,var(--blue),var(--vio));opacity:.35}
+.st{text-align:center;padding:0 22px;position:relative}
+.st .c{width:92px;height:92px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:#fff;border:2px solid var(--blue);color:var(--blue);font-size:38px;box-shadow:0 0 0 10px #E8F0FF;transition:.35s}
+.st:hover .c{background:var(--blue);color:#fff;transform:scale(1.08)}
+.st small{font-weight:800;letter-spacing:.14em;color:var(--blue);font-size:12.5px}.st h3{font-size:24px;margin:4px 0 8px;color:var(--navy);letter-spacing:-.03em}.st p{color:var(--ink2);font-size:15px}

@@ -1,0 +1,73 @@
+/* 회사소개 본문 (시안 2 회사소개 v4): 흰 바탕 문서형. 글은 검정·회색, 파랑은 섹션 번호·작은 아이콘에만.
+   섹션마다 같은 틀: 왼쪽 번호·섹션 이름(따라 내려옴) / 오른쪽 내용. 상단(hero.css)과 섹션 메뉴(01-base.css)는 그대로. */
+#pg-company.pg{--c-ink:#111;--c-sub:#666;--c-line:#E5E5E5}
+#pg-company.pg :where(.blk ol,.blk ul){list-style:none;margin:0;padding:0}
+#pg-company.pg .blk{padding:110px 0;border-top:1px solid var(--c-line);scroll-margin-top:136px;background:#fff}
+#pg-company.pg .sn+.blk{border-top:0}
+#pg-company.pg .blk>.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+#pg-company.pg .bh{position:sticky;top:176px;align-self:start}
+#pg-company.pg .bh span{display:block;font:700 15px "Poppins",var(--font);letter-spacing:.04em;color:var(--blue)}
+#pg-company.pg .bh h2{margin-top:8px;font-size:22px;font-weight:700;line-height:1.4;color:var(--c-ink);letter-spacing:-.02em}
+#pg-company.pg .state{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--c-ink)}
+#pg-company.pg .sub{font-size:17px;font-weight:600;color:var(--c-sub)}
+#pg-company.pg .ic{width:26px;height:26px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+#pg-company.pg .pic{margin:44px 0 0;padding:0;height:300px;border-radius:16px;overflow:hidden;background:#F2F2F2}
+#pg-company.pg .pic img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+
+#pg-company.pg .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:56px 0 0;border-top:2px solid var(--c-ink)}
+#pg-company.pg .facts>div{padding:22px 20px 0 0}
+#pg-company.pg .facts .ic{display:block;margin-bottom:14px}
+#pg-company.pg .facts dt{font-size:14px;color:#888}
+#pg-company.pg .facts dd{margin:8px 0 0;font-size:20px;font-weight:700;color:var(--c-ink)}
+
+#pg-company.pg .vals{margin-top:48px;border-top:2px solid var(--c-ink)}
+#pg-company.pg .vals li{display:grid;grid-template-columns:26px 190px minmax(0,1fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--c-line)}
+#pg-company.pg .vals b{font-size:19px;color:var(--c-ink)}
+#pg-company.pg .vals span{font-size:17px;color:var(--c-sub)}
+
+#pg-company.pg .yrs{margin-top:36px;border-top:2px solid var(--c-ink)}
+#pg-company.pg .yrs>li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--c-line)}
+#pg-company.pg .yrs .yy{font:700 30px/1.2 "Poppins",var(--font);color:var(--c-ink)}
+#pg-company.pg .yrs h3{font-size:19px;font-weight:700;color:var(--c-ink)}
+#pg-company.pg .yrs ul{margin-top:10px}
+#pg-company.pg .yrs ul li{position:relative;padding-left:14px;font-size:16px;line-height:1.75;color:var(--c-sub)}
+#pg-company.pg .yrs ul li::before{content:"";position:absolute;left:0;top:.85em;width:5px;height:1px;background:#999}
+
+#pg-company.pg .biz{margin-top:44px;border-top:2px solid var(--c-ink)}
+#pg-company.pg .pic+.biz{margin-top:44px}
+#pg-company.pg .bb>.biz:first-child{margin-top:0}
+#pg-company.pg .biz>li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--c-line)}
+#pg-company.pg .biz h3{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;color:var(--c-ink)}
+#pg-company.pg .biz .pts{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:17px;color:#444}
+#pg-company.pg .scope{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-top:28px}
+#pg-company.pg .scope b{font-size:15px;font-weight:600;color:#888}
+#pg-company.pg .scope>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:17px;font-weight:600;color:var(--c-ink)}
+#pg-company.pg .scope span{display:inline-flex;align-items:center;gap:8px}
+#pg-company.pg .scope span i{font-style:normal;color:#bbb;margin-right:6px}
+#pg-company.pg .scope .ic{width:22px;height:22px}
+
+#pg-company.pg .orgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--c-ink)}
+#pg-company.pg .orgs li{padding:18px 12px 18px 0;border-bottom:1px solid var(--c-line);font-size:16px;color:#333}
+
+#pg-company.pg .cta4{padding:90px 0 110px;border-top:1px solid var(--c-line);background:#fff}
+#pg-company.pg .cta4 .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px}
+#pg-company.pg .cta4 p{font-size:clamp(22px,2.4vw,30px);font-weight:700;color:var(--c-ink);letter-spacing:-.02em}
+#pg-company.pg .cta4 .ph-cta{margin-top:0;flex:none}
+
+@media(max-width:900px){
+  #pg-company.pg .blk{padding:70px 0}
+  #pg-company.pg .blk>.wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  #pg-company.pg .bh{position:static;display:flex;align-items:baseline;gap:10px}
+  #pg-company.pg .bh h2{margin:0;font-size:20px}
+  #pg-company.pg .facts{grid-template-columns:1fr 1fr;margin-top:36px}
+  #pg-company.pg .facts>div{padding-bottom:20px}
+  #pg-company.pg .vals li{grid-template-columns:26px minmax(0,1fr);column-gap:12px;row-gap:4px}
+  #pg-company.pg .vals li span{grid-column:2}
+  #pg-company.pg .biz>li,#pg-company.pg .scope,#pg-company.pg .yrs>li{grid-template-columns:minmax(0,1fr);gap:8px}
+  #pg-company.pg .orgs{grid-template-columns:1fr 1fr}
+  #pg-company.pg .pic{height:200px;margin-top:28px}
+  #pg-company.pg .cta4 .wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:640px){#pg-company.pg .blk>.wrap,#pg-company.pg .cta4 .wrap{padding-inline:20px}}
+#pg-company.pg .bb>.pic:first-child{margin-top:0}

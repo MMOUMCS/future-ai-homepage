@@ -1,0 +1,18 @@
+/* business rows */
+.row{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:center;margin-bottom:120px}.row:last-child{margin:0}
+.row.rev .tx{order:2}
+.num{font-size:96px;font-weight:800;line-height:1;letter-spacing:-.06em;background:linear-gradient(135deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.num small{font-size:26px;color:var(--ink3);-webkit-text-fill-color:var(--ink3);font-weight:600;letter-spacing:0}
+.row h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.045em;margin:10px 0 14px;color:var(--navy);line-height:1.25}.row .tx>p{color:var(--ink2);font-size:17.5px}
+.its{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 34px}
+.it{display:flex;gap:14px;padding:18px;border-radius:16px;background:var(--soft);transition:.3s}
+.it:hover{background:#fff;box-shadow:0 20px 40px -20px rgba(7,26,51,.35);transform:translateY(-4px)}
+.it svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--blue);color:#fff;stroke-width:1.5}
+.it b{display:block;font-size:16.5px;color:var(--navy);margin-bottom:2px}.it span{font-size:13.5px;color:var(--ink2);line-height:1.5;display:block}
+.pic{position:relative;padding:0 0 40px 40px}.rev .pic{padding:0 40px 40px 0}
+.pic .m{position:relative;border-radius:24px;overflow:hidden;height:500px;box-shadow:0 40px 70px -34px rgba(7,26,51,.6);background:linear-gradient(135deg,var(--navy),var(--blue))}
+.pi{position:absolute;inset:0;background:var(--p) center/cover no-repeat,var(--f) center/cover no-repeat;transition:transform 1s}.pic:hover .m .pi{transform:scale(1.07)}
+.pic .s{position:absolute;left:0;bottom:0;width:210px;height:150px;border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 40px -18px rgba(7,26,51,.5);background:var(--navy2);animation:fl 7s ease-in-out infinite}
+.rev .pic .s{left:auto;right:0}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.pic::before{content:"";position:absolute;right:-18px;top:-18px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#CFE0FF 20%,transparent 21%) 0 0/16px 16px;z-index:-1}

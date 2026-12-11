@@ -1,0 +1,5 @@
+/* ticker */
+.tk{background:var(--blue);color:#fff;overflow:hidden;padding:18px 0}
+.tk div{display:flex;gap:46px;width:max-content;animation:mq 90s linear infinite}
+.tk span{display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px;white-space:nowrap}.tk svg{font-size:22px;opacity:.85}
+@keyframes mq{to{transform:translateX(-50%)}}

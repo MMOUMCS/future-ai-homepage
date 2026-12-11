@@ -1,0 +1,13 @@
+.pg[hidden]{display:none!important}
+body:not([data-pg="home"]) #dots{display:none}
+#subhost{display:block}
+@media(min-width:761px){
+#npop{flex-direction:column;align-items:center;justify-content:safe center;padding:0 16px 64px}
+#npop .nl{justify-content:center;gap:20px}
+#npop .nc{flex:0 0 min(360px, calc(100vw - 40px));width:min(360px, calc(100vw - 40px));max-width:360px}
+#npop .notice-image{height:auto;aspect-ratio:290 / 390;object-fit:cover}
+}
+@media(max-width:760px){#npop{flex-direction:column;align-items:center;justify-content:flex-start}#npop .nl{justify-content:center}}
+@media(min-width:901px){#gnb.hold .sub{opacity:0!important;visibility:hidden!important;pointer-events:none}}
+#pg-company .sn{z-index:40}
+@media(min-width:901px){#gnb>ul>li>a.cur::after{transform:scaleX(1)}}

@@ -1,0 +1,12 @@
+/* contact */
+.ctg{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.ctl h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.045em;line-height:1.25;color:var(--navy);margin:14px 0 16px}.ctl>p{color:var(--ink2);font-size:17.5px}
+.cl{list-style:none;margin-top:34px;display:grid;gap:16px}.cl li{display:flex;gap:16px;align-items:center;font-weight:700;font-size:18px;color:var(--navy)}
+.cl svg{width:50px;height:50px;padding:13px;border-radius:50%;background:#EAF0FF;color:var(--blue)}.cl small{display:block;font-weight:600;color:var(--ink3);font-size:13px}
+form{background:#fff;border-radius:24px;padding:42px;box-shadow:0 50px 90px -50px rgba(7,26,51,.5);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font:500 15px var(--font);color:var(--ink);background:#fff;transition:.2s}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px #E3ECFF}
+form .f{grid-column:1/-1}form textarea{min-height:120px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2)}.agree input{width:18px;height:18px;accent-color:var(--blue)}
+.msg{font-size:14px;font-weight:600;color:var(--blue);min-height:20px}

@@ -1,0 +1,123 @@
+/* =========================================================
+   시안 2 메인 하단 (넓은 여백, 글 최소화, 숫자·그래프·색상 아이콘)
+   ========================================================= */
+.pg.v2{--v2-dark:#13111C;--v2-gap:clamp(96px,12vw,168px)}
+.cic{display:block;width:56px;height:56px;flex:none}
+
+/* 로고 띠 */
+.lb{background:#fff;border-bottom:1px solid var(--line);padding:34px 0}
+.lb .wrap{overflow:hidden}
+.lb-row{display:grid;grid-template-columns:repeat(var(--lb-n,6),minmax(0,1fr));align-items:center;justify-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.lb-row li{display:flex;align-items:center;justify-content:center;height:56px;min-width:0}
+.lb-row img{max-height:44px;max-width:140px;width:auto;height:auto;object-fit:contain;transition:transform .3s}
+.lb-row li:hover img{transform:scale(1.06)}
+.lb-name{font-weight:800;font-size:16px;color:#8A94A6;white-space:nowrap;letter-spacing:-.01em}
+.lb.flow .wrap{max-width:none;padding:0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lb.flow .lb-row{display:flex;width:max-content;gap:0;animation:lbFlow var(--lb-dur,40s) linear infinite}
+.lb.flow .lb-row li{width:184px}
+.lb.flow:hover .lb-row{animation-play-state:paused}
+@keyframes lbFlow{to{transform:translateX(-50%)}}
+
+/* 공통 섹션 머리 */
+.gr-eye{display:block;font-size:14px;font-weight:600;color:var(--ink3);margin-bottom:10px;letter-spacing:.01em}
+.gr-head h2{font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin:0}
+.gr-head p{margin:22px 0 0;font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:460px}
+
+/* 숫자 카드 + 그래프 */
+.gr{padding:var(--v2-gap) 0}
+.gr .wrap{max-width:1040px}
+.gr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end;margin-top:56px}
+.gr-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0;padding:0}
+.gr-cards li{position:relative;overflow:hidden;background:#F6F7FA;border-radius:14px;padding:22px 20px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.gr-cards b{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.gr-cards b small{font-size:16px;font-weight:700;margin-left:3px;color:var(--ink2)}
+.gr-cards span{font-size:13px;color:var(--ink2);position:relative;z-index:1;max-width:60%}
+.gr-ic{position:absolute;right:-6px;bottom:-8px;width:78px;height:78px;opacity:.9;transition:transform .5s}
+.gr-cards li:hover .gr-ic{transform:translate(-4px,-4px) rotate(-6deg)}
+.gr-chart{position:relative;margin:0;height:340px;display:flex;flex-direction:column}
+.gr-chart figcaption{font-size:13px;font-weight:600;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.gr-ex{font-style:normal;font-size:11px;font-weight:700;color:#7B3FF2;background:#F1EBFF;border-radius:99px;padding:2px 8px}
+.gr-wm{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:150px;font-weight:900;line-height:1;color:#F2F0FA;letter-spacing:-.04em;pointer-events:none;user-select:none}
+.gr-chart ol{position:relative;flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;align-items:end;list-style:none;margin:18px 0 0;padding:0}
+.gr-chart li{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.gr-chart li i{position:relative;display:block;width:100%;max-width:48px;height:0;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#CDBDFB,#F1ECFF);transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.gr-chart li.hi i{background:linear-gradient(180deg,#2B2BEF 0%,#6E3BF5 55%,#E9DEFF 100%)}
+.gr-chart.in li i{height:var(--h)}
+.gr-chart li:nth-child(2) i{transition-delay:.08s}.gr-chart li:nth-child(3) i{transition-delay:.16s}.gr-chart li:nth-child(4) i{transition-delay:.24s}.gr-chart li:nth-child(5) i{transition-delay:.32s}.gr-chart li:nth-child(6) i{transition-delay:.4s}
+.gr-val{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);font-size:12px;font-weight:700;color:#8C6CF0}
+.gr-tip{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-12px);background:#111;color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;font-weight:800;white-space:nowrap;text-align:center;line-height:1.25}
+.gr-tip small{display:block;font-size:10.5px;font-weight:600;opacity:.7}
+.gr-yr{margin-top:10px;font-size:12px;color:var(--ink3)}
+
+/* 사업 아이콘 카드 */
+.bz2{padding:0 0 var(--v2-gap)}
+.bz2 .wrap{max-width:1040px}
+.bz2-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;margin:48px 0 0;padding:0}
+.bz2-cards a{position:relative;display:flex;flex-direction:column;height:100%;padding:32px 28px 28px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:.35s}
+.bz2-cards a:hover{border-color:transparent;box-shadow:0 24px 50px -24px rgba(40,40,120,.28);transform:translateY(-4px)}
+.bz2-ic{width:72px;height:72px;margin-bottom:26px}
+.bz2-cards h3{font-size:20px;font-weight:800;margin:0 0 8px;color:var(--ink)}
+.bz2-cards p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 18px}
+.bz2-pts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.bz2-pts em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink2);background:var(--soft);border-radius:99px;padding:4px 10px}
+.bz2-more{position:absolute;right:24px;top:30px;font-size:18px;color:var(--ink3);transition:.3s}
+.bz2-cards a:hover .bz2-more{color:var(--blue);transform:translateX(4px)}
+
+/* 검은 배경 구간 */
+.shw{background:var(--v2-dark);color:#fff;padding:var(--v2-gap) 0 calc(var(--v2-gap) * .6);overflow:hidden}
+.shw .wrap{max-width:1040px}
+.sc-intro{margin-bottom:calc(var(--v2-gap) * .55)}
+.sc-intro .gr-eye{color:rgba(255,255,255,.5)}
+.sc-intro h2{font-size:clamp(26px,2.8vw,36px);font-weight:800;line-height:1.35;letter-spacing:-.02em;margin:0}
+.sc-blk{position:relative;padding:clamp(72px,8vw,120px) 0 clamp(40px,5vw,72px);isolation:isolate}
+.sc-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.sc-blk.has-bg .sc-bg{background:linear-gradient(180deg,var(--v2-dark) 0%,rgba(19,17,28,.55) 22%,rgba(19,17,28,.55) 78%,var(--v2-dark) 100%),linear-gradient(90deg,rgba(19,17,28,.55),rgba(19,17,28,.15)),var(--sc-bg) center/cover no-repeat}
+.sc-txt{position:relative}
+.sc-blk.r .sc-txt>*{margin-left:min(48%,500px)}
+.sc-no{display:block;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.sc-lab{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.55);margin:12px 0 10px}
+.sc-txt h3{font-size:clamp(22px,2.3vw,28px);font-weight:800;line-height:1.38;margin:0;letter-spacing:-.02em}
+.sc-txt p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.62);max-width:420px;margin:20px 0 0}
+.sc-track{margin-top:44px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.sc-track ul{display:flex;gap:16px;width:max-content;list-style:none;margin:0;padding:0;animation:lbFlow var(--sc-dur,48s) linear infinite}
+.sc-track:hover ul{animation-play-state:paused}
+.sc-card{flex:none}
+.sc-card>a,.sc-card>div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:12px;background:#201D2C;border:1px solid rgba(255,255,255,.08);color:#fff;height:100%}
+.sc-card.img{width:300px;height:190px}
+.sc-card.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.7);transition:transform .6s,filter .6s}
+.sc-card.img img.fit{object-fit:contain;padding:18px 18px 64px;filter:none;background:radial-gradient(circle at 50% 30%,#2E2A44,#1A1825)}
+.sc-card.img a:hover img{transform:scale(1.05);filter:none}
+.sc-card.img .sc-cap{position:relative;padding:16px 18px;background:linear-gradient(0deg,rgba(10,9,16,.92),rgba(10,9,16,0))}
+.sc-card.txt{width:280px;height:190px}
+.sc-card.txt>a,.sc-card.txt>div{justify-content:space-between;padding:20px 22px}
+.sc-ic{width:44px;height:44px}
+.sc-cap{display:flex;flex-direction:column;gap:3px}
+.sc-cap small{font-size:11px;font-weight:700;color:#B79CFF;letter-spacing:.04em}
+.sc-cap b{font-size:16px;font-weight:800;line-height:1.35}
+.sc-cap span{font-size:12.5px;color:rgba(255,255,255,.62);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 배경 이미지가 없을 때 쓰는 움직이는 기본 배경 */
+.bg-streak .sc-bg{background:radial-gradient(ellipse 60% 70% at 80% 55%,rgba(123,63,242,.32),transparent 70%)}
+.bg-streak .sc-bg::before,.bg-streak .sc-bg::after{content:"";position:absolute;left:-20%;right:-20%;height:2px;top:48%;background:linear-gradient(90deg,transparent,rgba(183,156,255,.8),transparent);transform:rotate(-14deg);animation:scStreak 7s ease-in-out infinite}
+.bg-streak .sc-bg::after{top:62%;transform:rotate(-26deg);animation-delay:-3.5s;opacity:.6}
+@keyframes scStreak{0%,100%{translate:-30% 0;opacity:.2}50%{translate:30% 0;opacity:1}}
+.bg-wave .sc-bg{background-image:radial-gradient(rgba(170,140,255,.55) 1.2px,transparent 1.6px);background-size:18px 18px;-webkit-mask:radial-gradient(ellipse 55% 26% at 30% 50%,#000,transparent);mask:radial-gradient(ellipse 55% 26% at 30% 50%,#000,transparent);animation:scWave 9s ease-in-out infinite alternate}
+@keyframes scWave{to{background-position:90px 18px;-webkit-mask-position:12% 0;mask-position:12% 0}}
+.bg-circuit .sc-bg{background:linear-gradient(rgba(123,63,242,.18) 1px,transparent 1px) 0 0/86px 86px,linear-gradient(90deg,rgba(123,63,242,.18) 1px,transparent 1px) 0 0/86px 86px;-webkit-mask:radial-gradient(ellipse 70% 60% at 60% 40%,#000,transparent);mask:radial-gradient(ellipse 70% 60% at 60% 40%,#000,transparent);animation:scGrid 14s linear infinite}
+@keyframes scGrid{to{background-position:86px 86px,86px 86px}}
+
+@media (prefers-reduced-motion:reduce){
+  .lb.flow .lb-row,.sc-track ul,.sc-bg,.sc-bg::before,.sc-bg::after{animation:none!important}
+  .sc-track{overflow-x:auto}
+}
+@media (max-width:860px){
+  .lb-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gr-body{grid-template-columns:1fr;gap:56px}
+  .gr-chart{height:280px}
+  .gr-wm{font-size:110px}
+  .sc-blk.r .sc-txt>*{margin-left:0}
+  .sc-card.img{width:240px;height:160px}
+  .sc-card.txt{width:230px;height:170px}
+}
+.pg.v2 #business{background:#fff}.pg.v2 #business::before{display:none}
+.gr-chart li i{font-style:normal}
