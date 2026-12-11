@@ -53,7 +53,7 @@ services:
   # 테스트용 메일 서버. 보낸 메일을 실제로 전달하지 않고 모아 두며, http://localhost:8025 에서 볼 수 있다.
   # 운영에서 실제 SMTP를 쓰게 되면 MAIL_HOST 등을 바꾸고 이 서비스는 빼도 된다.
   mailpit:
-    image: axllent/mailpit:v1.29
+    image: axllent/mailpit:v1.34
     restart: unless-stopped
     ports:
       # 받은 메일 화면. 개인정보가 담기므로 호스트 루프백에만 연다.
