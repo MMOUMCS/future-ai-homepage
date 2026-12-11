@@ -14,7 +14,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "eslint": "^9",
+    "eslint": "^10",
     "eslint-config-next": "16.4.6"
   },
   "engines": {
