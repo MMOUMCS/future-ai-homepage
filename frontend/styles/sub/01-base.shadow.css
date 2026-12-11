@@ -1,0 +1,31 @@
+
+/* Layout: 메인은 별도. 서브 페이지 = 헤더 + 슬림 서브 히어로(제목·경로) + 하위 메뉴 탭 + 흰 배경/연회색 패널 본문 */
+:host{
+  --ink:#0E213A; --ink-2:#415872; --ink-3:#7B8CA3; --line:#E3E8F0; --panel:#F5F7FB;
+  --violet:#8000F2; --violet-soft:#F1E8FF; --cyan:#70E2F2; --teal:#007488; --space:#050A1C; --white:#fff;
+  --font-body:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font-disp:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+
+.sb{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.65 var(--font-body);letter-spacing:-.01em;word-break:keep-all;overflow-x:clip}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;color:var(--ink-3)}
+.tag{display:inline-block;border:1px solid var(--ink);padding:3px 18px;font:700 11px/1.6 var(--font-disp);letter-spacing:.14em}
+.sec{padding-block:80px}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.sec-head.center{align-items:center;text-align:center}
+.sec-head h2{font-size:clamp(24px,3vw,34px);line-height:1.3;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.sec-head p{color:var(--ink-2);max-width:640px;text-wrap:balance}
+.vline{width:1px;height:36px;background:var(--ink-3);margin-top:4px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+

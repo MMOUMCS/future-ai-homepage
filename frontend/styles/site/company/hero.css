@@ -1,0 +1,28 @@
+/* 시안 2 회사소개 상단 (서브 화면 styles/sub/17-hero.shadow.css 와 같은 모양): 흰 바탕에 라벨·큰 제목·설명·바로가기·문의하기, 그 아래 화면 오른쪽 끝까지 닿는 넓은 사진.
+   사진은 관리자 [화면별 상단 제목·배경] 사진, 없으면 메뉴별 기본 사진(--future-hero-image). */
+#pg-company.pg .ph{display:block;min-height:0;padding:128px 0 0;overflow:visible;color:#111;background:#fff}
+#pg-company.pg .ph::before,#pg-company.pg .ph::after{content:none}
+#pg-company.pg .ph .wrap{display:block;max-width:1240px;padding-inline:32px}
+#pg-company.pg .ph .crumb{display:flex;gap:10px;margin:0 0 56px;font-size:13px;color:#8A93A3}
+#pg-company.pg .ph .crumb a:hover{color:#111}
+#pg-company.pg .ph .ph-txt{padding:0;max-width:880px}
+#pg-company.pg .ph .ph-k{display:inline-block;font:600 15px "Poppins",var(--font);letter-spacing:.02em;color:#1856D6}
+#pg-company.pg .ph h1{margin:18px 0 0;font:800 clamp(44px,5.6vw,80px)/1.1 var(--font);letter-spacing:-.035em;color:#111;text-wrap:balance}
+#pg-company.pg .ph p{margin-top:26px;max-width:760px;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#333}
+#pg-company.pg .ph-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+#pg-company.pg .ph-chips a{padding:9px 22px;border:1.5px solid #1856D6;border-radius:999px;font:600 15px "Poppins",var(--font);color:#1856D6;transition:background .2s,color .2s}
+#pg-company.pg .ph-chips a:hover{background:#1856D6;color:#fff}
+#pg-company.pg .ph-cta{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:17px 28px;border-radius:6px;background:#111;color:#fff;font-weight:700;font-size:16px;transition:background .2s}
+#pg-company.pg .ph-cta:hover{background:#1856D6;color:#fff}
+#pg-company.pg .ph-cta svg{width:8px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+#pg-company.pg .ph-cta:hover svg{transform:translateX(4px)}
+#pg-company.pg .ph .ph-txt>*{animation:co-ph-up .9s cubic-bezier(.2,.8,.2,1) both}
+#pg-company.pg .ph .ph-txt>h1{animation-delay:.08s}#pg-company.pg .ph .ph-txt>p{animation-delay:.16s}
+@keyframes co-ph-up{from{opacity:0;transform:translateY(24px)}}
+/* 사진: 글 왼쪽 줄에서 시작해 화면 오른쪽 끝까지, 왼쪽 모서리만 둥글게 */
+#pg-company.pg .ph-img{position:relative;overflow:hidden;height:clamp(320px,42vw,600px);margin:56px 0 0 calc(max(0px,(100% - 1240px)/2) + 32px);border-radius:24px 0 0 24px;background:#0A1426}
+#pg-company.pg .ph-img::before{content:"";position:absolute;inset:0;background:var(--future-hero-image,none) center 50%/cover no-repeat;transform:scale(1.08);animation:co-ph-zoom 8s cubic-bezier(.2,.6,.2,1) forwards}
+@keyframes co-ph-zoom{to{transform:scale(1)}}
+@media(max-width:900px){#pg-company.pg .ph{padding-top:112px}#pg-company.pg .ph .crumb{margin-bottom:40px}}
+@media(max-width:640px){#pg-company.pg .ph{padding-top:96px}#pg-company.pg .ph .wrap{padding-inline:20px}#pg-company.pg .ph .crumb{margin-bottom:32px}#pg-company.pg .ph h1{font-size:clamp(36px,10vw,46px)}#pg-company.pg .ph p{font-size:16px}#pg-company.pg .ph-chips a{padding:8px 18px;font-size:14px}#pg-company.pg .ph-cta{margin-top:32px;padding:15px 24px}#pg-company.pg .ph-img{height:260px;margin:40px 0 0 20px;border-radius:16px 0 0 16px}}
+@media(prefers-reduced-motion:reduce){#pg-company.pg .ph-img::before,#pg-company.pg .ph .ph-txt>*{animation:none;transform:none}}

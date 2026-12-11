@@ -1,0 +1,10 @@
+/* 시안 2: 서브 화면 색상 아이콘. 기존 선 아이콘용 stroke·fill 규칙을 끄고 아이콘 자체 색을 쓴다. */
+svg.cic{fill:none!important;stroke:none!important;stroke-width:0!important;overflow:visible}
+/* 구축사례 분류 카드: 큰 색상 아이콘 + 짧은 글 */
+.cat svg.cic{width:52px;height:52px;margin-bottom:14px;transition:transform .4s}
+.cat:hover svg.cic{transform:translateY(-3px) rotate(-5deg)}
+/* 사업영역 Service Offering: 아이콘을 크게 위에, 글은 아래로 (이미지 2 컨셉) */
+.of{display:flex;flex-direction:column;gap:12px;padding-top:24px!important}
+.of svg.cic{position:static!important;order:-1;width:60px!important;height:60px!important;margin-bottom:4px}
+.of:hover svg.cic{transform:translateY(-3px)}
+svg.cic{transition:transform .4s}

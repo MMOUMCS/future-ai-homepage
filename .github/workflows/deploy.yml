@@ -1,0 +1,181 @@
+# 운영 배포 (CD)
+# - main에 머지되면: 백엔드·프론트엔드 이미지를 빌드해 GHCR에 올리고(sha-<커밋 7자리>, main 태그), 운영 서버에 SSH로 배포한다.
+# - Actions 화면에서 수동 실행(Run workflow): image_tag를 비우면 선택한 브랜치를 빌드해 배포, 이전 태그를 넣으면 그 버전으로 되돌린다.
+# - 저장소 변수 DEPLOY_ENABLED가 true일 때만 서버에 배포한다. 서버가 준비되기 전에는 이미지 빌드·푸시만 한다.
+# 필요한 Secrets·Variables와 서버 준비는 docs/operations/runbook.md 참고.
+name: Deploy
+
+# 포트폴리오 저장소에서는 서버·비밀값이 없으므로 수동 실행만 남긴다.
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: '배포할 이미지 태그 (예: sha-1a2b3c4). 비우면 선택한 브랜치를 새로 빌드해 배포'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    name: Build and push images
+    if: github.event_name == 'push' || inputs.image_tag == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Image names
+        id: meta
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          {
+            echo "tag=sha-${GITHUB_SHA::7}"
+            echo "prefix=${REGISTRY}/${owner}/futureai-homepage"
+            echo "platforms=${{ vars.IMAGE_PLATFORMS || 'linux/amd64' }}"
+          } >> "$GITHUB_OUTPUT"
+
+      # 서버가 ARM(예: 일부 NAS)이면 저장소 변수 IMAGE_PLATFORMS=linux/arm64 로 바꾼다
+      - uses: docker/setup-qemu-action@v3
+        if: contains(steps.meta.outputs.platforms, 'arm')
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          platforms: ${{ steps.meta.outputs.platforms }}
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.prefix }}-backend:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.prefix }}-backend:${{ github.ref_name == 'main' && 'main' || 'manual' }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+
+      - name: Frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          platforms: ${{ steps.meta.outputs.platforms }}
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.prefix }}-frontend:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.prefix }}-frontend:${{ github.ref_name == 'main' && 'main' || 'manual' }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
+
+  deploy:
+    name: Deploy to server
+    needs: build
+    # 빌드를 건너뛴 경우(이전 태그로 되돌리기)에도 실행한다
+    if: always() && vars.DEPLOY_ENABLED == 'true' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Settings > Environments > production 에서 승인자(Required reviewers)를 걸면 배포 전에 사람이 승인하게 할 수 있다
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/futureai-homepage' }}
+      IMAGE_TAG: ${{ inputs.image_tag || needs.build.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check inputs
+        run: |
+          for name in SSH_HOST SSH_USER; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name 이 없습니다 (runbook 참고)"; exit 1; }
+          done
+          if ! printf '%s' "$IMAGE_TAG" | grep -Eq '^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$'; then
+            echo "::error::이미지 태그 형식이 올바르지 않습니다: $IMAGE_TAG"; exit 1
+          fi
+          if ! printf '%s' "$DEPLOY_PATH" | grep -Eq '^/[A-Za-z0-9_./-]+$'; then
+            echo "::error::DEPLOY_PATH는 영문·숫자·_ . / - 로 된 절대 경로여야 합니다"; exit 1
+          fi
+          echo "배포 태그: $IMAGE_TAG"
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          [ -n "$SSH_PRIVATE_KEY" ] || { echo "::error::Secret SSH_PRIVATE_KEY 가 없습니다"; exit 1; }
+          [ -n "$SSH_KNOWN_HOSTS" ] || { echo "::error::Secret SSH_KNOWN_HOSTS 가 없습니다 (ssh-keyscan 결과)"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host deploy-target
+            HostName $SSH_HOST
+            User $SSH_USER
+            Port $SSH_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            ServerAliveInterval 30
+          EOF
+
+      # 서버에는 소스 전체가 아니라 실행에 필요한 파일만 보낸다. 서버의 .env와 백업은 건드리지 않는다.
+      - name: Upload compose files and scripts
+        run: |
+          tar -czf - docker-compose.prod.yml nginx/prod scripts/ops .env.production.example \
+            | ssh deploy-target "mkdir -p '$DEPLOY_PATH' && tar -xzf - -C '$DEPLOY_PATH'"
+
+      - name: Deploy
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: |
+          # 이 작업 동안만 유효한 토큰으로 GHCR에 로그인해 이미지를 받고, 끝나면 로그아웃한다
+          printf '%s' "$GHCR_TOKEN" | ssh deploy-target \
+            "set -e; docker login ghcr.io -u '$GHCR_USER' --password-stdin >/dev/null; \
+             trap 'docker logout ghcr.io >/dev/null' EXIT; \
+             cd '$DEPLOY_PATH' && scripts/ops/deploy.sh '$IMAGE_TAG'"
+
+      - name: Smoke test
+        if: vars.PUBLIC_URL != ''
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: |
+          for _ in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 10 "$PUBLIC_URL/api/actuator/health" | grep -q '"UP"' \
+               && curl -fsS --max-time 10 -o /dev/null "$PUBLIC_URL/"; then
+              echo "OK: $PUBLIC_URL"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$PUBLIC_URL 응답 확인 실패"; exit 1
+
+      - name: Clean up SSH key
+        if: always()
+        run: rm -rf ~/.ssh

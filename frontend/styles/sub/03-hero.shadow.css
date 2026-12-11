@@ -1,0 +1,19 @@
+/* sub hero */
+.shero{position:relative;background:var(--space) url("/assets/images/sub/sub-hero-bg.webp") 85% 40%/cover no-repeat;color:#fff;isolation:isolate;overflow:hidden}
+.shero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--space) 8%,rgba(5,10,28,.7) 45%,rgba(5,10,28,.1) 100%);z-index:-1}
+.shero .wrap{padding-block:56px 52px}
+.crumb{font-size:13px;color:#AEBFD5;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.crumb i{font-style:normal;opacity:.5}
+.shero h1{font-size:clamp(28px,4vw,44px);line-height:1.25;font-weight:900;letter-spacing:-.035em;text-wrap:balance}
+.shero p{margin-top:14px;color:#AEBFD5;max-width:560px;font-size:clamp(14px,1.5vw,17px)}
+.snav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:40}
+.snav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.snav .wrap::-webkit-scrollbar{display:none}
+.snav a{flex:0 0 auto;padding:16px 20px;font-size:15px;font-weight:500;color:var(--ink-3);position:relative;transition:color .2s}
+.snav a:hover{color:var(--ink)}
+.snav a.on{color:var(--ink);font-weight:700}
+.snav a.on::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:2px;background:var(--ink)}
+.view{min-height:60vh}
+.view.fade{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+

@@ -1,0 +1,9 @@
+/* footer */
+.ft-bar{background:var(--space);color:#7B8CA3;font-size:13px}
+.ft-bar .wrap{padding-block:44px;display:grid;grid-template-columns:1fr auto;gap:24px 48px}
+.ft-bar img{height:22px;width:auto;margin-bottom:16px;display:block}
+.ft-bar p{line-height:1.8}
+.ft-bar nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end;align-content:start}
+.ft-bar nav a:hover{color:#fff}
+.ft-bar small{grid-column:1/-1;border-top:1px solid rgba(174,191,213,.15);padding-top:18px;font-size:12px}
+

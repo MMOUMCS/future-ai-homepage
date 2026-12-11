@@ -1,0 +1,33 @@
+/* notice */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.bar .count{margin:0;text-decoration:underline;text-underline-offset:4px;color:var(--ink-2)}
+.search{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.search input{border:0;padding:9px 18px;outline:none;min-width:0;width:220px;background:transparent}
+.search:focus-within{border-color:var(--ink)}
+.search button{border:0;background:var(--ink);color:#fff;padding:0 18px;font-size:14px}
+.board{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font-size:15px;min-width:560px}
+.board th{background:var(--panel);font-weight:500;font-size:13px;color:var(--ink-2);padding:14px 10px;text-align:center}
+.board td{padding:16px 10px;border-bottom:1px solid var(--line);text-align:center;color:var(--ink-3);font-size:14px}
+.board td.t{text-align:left;color:var(--ink);padding-left:20px}
+.board td.t a{transition:color .2s}
+.board tr:hover td.t a{color:var(--violet)}
+.board td.n{width:72px}
+.board td.n.pn{color:#D03A28;font-weight:500}
+.board tr.pin{background:#FFF9EF}
+.board tr.pin td.t{font-weight:500}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:36px}
+.pager button{min-width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:14px}
+.pager button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.empty{padding:56px 0;text-align:center;color:var(--ink-3)}
+.dv{border-top:1px solid var(--ink)}
+.dv-h{padding:28px 8px;border-bottom:1px solid var(--line)}
+.dv-h h2{font-size:clamp(20px,2.4vw,26px);line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
+.dv-h .m{margin-top:10px;font-size:13.5px;color:var(--ink-3);display:flex;gap:18px;flex-wrap:wrap}
+.dv-b{padding:36px 8px 56px;border-bottom:1px solid var(--line);color:var(--ink-2);display:flex;flex-direction:column;gap:14px;min-height:240px}
+.dv-n a{display:grid;grid-template-columns:80px 1fr auto;gap:12px;padding:16px 8px;border-bottom:1px solid var(--line);font-size:14.5px}
+.dv-n a span:first-child{color:var(--ink-3)}
+.dv-n a span:last-child{color:var(--ink-3);font-size:13px}
+.dv-n a:hover span:nth-child(2){color:var(--violet)}
+.dv-f{display:flex;justify-content:center;margin-top:36px}
+

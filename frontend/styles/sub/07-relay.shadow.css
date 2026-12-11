@@ -1,0 +1,35 @@
+/* relay */
+.suite-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.orb{position:relative;max-width:540px;width:100%;margin:0 auto}
+.orb svg{display:block;width:100%;height:auto;overflow:visible}
+.orb .ring{fill:none;stroke:#C9D3E3;stroke-width:1;stroke-dasharray:3 6;transform-origin:280px 280px;animation:spin 120s linear infinite}
+.orb .ring.r2{stroke:#E0D3F7;animation-duration:80s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb .node{cursor:pointer;outline:none}
+.orb .node circle{fill:#fff;stroke-width:2;transition:fill .25s}
+.orb .node text{font:700 14px var(--font-disp);text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none;transition:fill .25s}
+.orb .node:hover circle,.orb .node.on circle,.orb .node:focus-visible circle{fill:var(--c)}
+.orb .node:hover text,.orb .node.on text,.orb .node:focus-visible text{fill:#fff}
+.orb-core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.orb-core div{width:42%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.orb-core img{width:52px;height:52px}
+.orb-core b{font:700 18px/1.2 var(--font-disp)}
+.orb-core small{font-size:12.5px;color:var(--ink-2);line-height:1.4;min-height:2.8em}
+.legend{display:flex;flex-direction:column;gap:20px}
+.lg{border-top:1px solid var(--ink);padding-top:14px}
+.lg h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.lg h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lg ul{display:flex;flex-wrap:wrap;gap:8px}
+.lg .pill:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font-size:14.5px;min-width:560px}
+.tbl th{background:var(--panel);font-weight:500;font-size:13px;color:var(--ink-2);padding:13px 14px;text-align:left}
+.tbl td{padding:15px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+.tbl td:first-child{font:700 13.5px var(--font-disp);letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.tbl tr:hover td{background:#FBFCFE}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pk{background:var(--panel);padding:24px;border-radius:10px;display:flex;flex-direction:column;gap:8px}
+.pk h4{font-size:17px}
+.pk .co{font:700 12px var(--font-disp);letter-spacing:.05em;color:var(--violet)}
+.pk p{font-size:14px;color:var(--ink-2)}
+

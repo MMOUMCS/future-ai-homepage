@@ -1,0 +1,4 @@
+/* sections */
+.sec{padding:130px 0}.soft{background:var(--soft)}
+.sh{text-align:center;margin-bottom:70px}.sh .lab{margin-bottom:14px}
+.sh h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;line-height:1.2;color:var(--navy);font-weight:800}.sh p{margin:18px auto 0;max-width:640px;color:var(--ink2);font-size:18px}

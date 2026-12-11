@@ -1,0 +1,8 @@
+/* security */
+.dark{background:radial-gradient(900px 500px at 90% 0,rgba(24,86,214,.35),transparent 60%),var(--navy);color:#fff}
+.dark .sh h2{color:#fff}.dark .sh p{color:#A9BAD3}.dark .lab{color:#8DBBFF}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sc{padding:38px 28px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:.35s}
+.sc:hover{background:rgba(24,86,214,.25);border-color:var(--sky);transform:translateY(-8px)}
+.sc svg{width:64px;height:64px;padding:14px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--vio));margin-bottom:24px}
+.sc h3{font-size:20px;margin-bottom:8px}.sc p{color:#A9BAD3;font-size:15px}

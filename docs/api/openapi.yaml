@@ -1,0 +1,1900 @@
+openapi: 3.1.0
+info:
+  title: FutureAI 홈페이지 API
+  version: 0.1.0
+  description: |
+    프론트엔드(Next.js)와 백엔드(Spring Boot) 사이의 API 계약이다. 구현이 이 문서와 다르면 문서를 먼저 고치고 PR에서 함께 리뷰한다.
+
+    ## 공통 규칙
+    - 공개 API: `/api/public/**` (인증 없음, 읽기 위주. 쓰기는 문의 접수뿐)
+    - 관리자 API: `/api/admin/**` (세션 인증 필수). `/api/admin/auth/login`, `/api/admin/auth/csrf`만 예외
+    - 그 외 경로는 기본 거부한다.
+    - 요청·응답 본문은 JSON(UTF-8), 이미지 업로드만 `multipart/form-data`.
+    - 시간은 ISO-8601 UTC (`2026-12-01T06:00:00Z`). 화면 표시는 Asia/Seoul로 변환한다.
+    - 오류 응답은 RFC 9457 Problem Details(`application/problem+json`). 입력값 오류는 `errors` 배열에 필드별 메시지를 담는다.
+
+    ## 다국어
+    - 다국어 문구는 `LocalizedText` (`{"ko": "...", "en": "..."}`) 하나로 주고받는다.
+    - **공개 API**는 `en`이 비어 있으면 `ko` 값으로 채워서 내려준다. 화면은 받은 값을 그대로 쓰면 된다.
+    - **관리자 API**는 저장된 값을 그대로 주고받는다. `en`은 생략하거나 `null`일 수 있다.
+
+    ## 인증 (관리자)
+    - HttpOnly 세션 쿠키(`SESSION`) + CSRF 토큰. 쿠키는 `SameSite=Lax`, 운영(HTTPS)에서는 `Secure`.
+    - 상태를 바꾸는 요청(POST·PUT·PATCH·DELETE, **로그인 포함**)은 `X-XSRF-TOKEN` 헤더에 `/api/admin/auth/csrf`로 받은 토큰을 넣는다. 토큰이 없거나 틀리면 403.
+    - 로그인에 성공하면 세션 ID와 CSRF 토큰이 바뀐다. 로그인 직후 `/api/admin/auth/csrf`를 다시 호출해 새 토큰을 받는다.
+    - 로그인 5회 연속 실패 시 15분 잠금 (값은 설정으로 변경 가능).
+    - 세션 만료: 마지막 요청 후 30분.
+
+    ## 이미지
+    - 먼저 `POST /api/admin/media`로 올리고 받은 `id`를 각 콘텐츠의 `*ImageId` 필드에 넣는다.
+    - 최대 10MB. JPEG·PNG·WebP·GIF (SVG는 스크립트를 품을 수 있어 받지 않음). 파일 이름이 아니라 파일 내용으로 형식을 검사한다.
+    - JPEG·PNG는 다시 저장해 위치정보 등 메타데이터를 지우고, 휴대폰 사진의 회전 정보를 반영한다. 긴 변이 2560px를 넘으면 줄인다.
+    - WebP는 2560px 이하면 그대로, 넘으면 줄여서 JPEG(투명하면 PNG)로 바꾼다. GIF는 애니메이션 보존을 위해 그대로 저장한다.
+    - 공개 주소는 `/uploads/{storageKey}` 이며 응답의 `url`에 들어 있다.
+servers:
+  - url: /
+tags:
+  - name: public
+    description: 사용자 화면용 (인증 없음)
+  - name: admin-auth
+  - name: admin-settings
+  - name: admin-media
+  - name: admin-pages
+    description: 메인·회사소개 등 화면 섹션 문구
+  - name: admin-company
+    description: 연혁, 협력 기관
+  - name: admin-business
+  - name: admin-solutions
+  - name: admin-cases
+  - name: admin-notices
+  - name: admin-popups
+  - name: admin-inquiries
+  - name: admin-seo
+  - name: admin-logs
+
+paths:
+  # ==================================================================
+  # 공개 API
+  # ==================================================================
+  /api/public/site:
+    get:
+      operationId: publicGetSite
+      security: []
+      tags: [public]
+      summary: 사이트 공통 정보 (푸터 회사 정보, 공통 섹션)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicSite' }
+
+  /api/public/pages/{pageKey}/sections:
+    get:
+      operationId: publicGetPagesByPageKeySections
+      security: []
+      tags: [public]
+      summary: 화면의 섹션 문구 묶음 (노출 중인 것만)
+      parameters:
+        - $ref: '#/components/parameters/PageKey'
+      responses:
+        '200':
+          description: 섹션 키 → 내용. 내용 구조는 docs/api/page-sections.md 참고
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: { type: object }
+              example:
+                hero: { title: { ko: '데이터 준비부터 AI 답변까지', en: 'From data preparation to AI answers' } }
+
+  /api/public/seo/{seoPageKey}:
+    get:
+      operationId: publicGetSeoBySeoPageKey
+      security: []
+      tags: [public]
+      summary: 화면별 SEO 값 (비어 있는 항목은 default 값으로 채움)
+      parameters:
+        - $ref: '#/components/parameters/SeoPageKey'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicSeo' }
+
+  /api/public/partners:
+    get:
+      operationId: publicListPartners
+      security: []
+      tags: [public]
+      summary: 협력 기관 목록 (정렬 순서)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicPartner' } }
+
+  /api/public/company/history:
+    get:
+      operationId: publicGetCompanyHistory
+      security: []
+      tags: [public]
+      summary: 연혁 (연도 오름차순)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicHistory' } }
+
+  /api/public/business-areas:
+    get:
+      operationId: publicListBusinessAreas
+      security: []
+      tags: [public]
+      summary: 사업영역 목록 (탭·메뉴용 요약)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicBusinessAreaSummary' } }
+
+  /api/public/business-areas/{slug}:
+    get:
+      operationId: publicGetBusinessAreasBySlug
+      security: []
+      tags: [public]
+      summary: 사업영역 상세
+      parameters: [ { $ref: '#/components/parameters/Slug' } ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicBusinessArea' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/public/solutions:
+    get:
+      operationId: publicListSolutions
+      security: []
+      tags: [public]
+      summary: 솔루션 목록
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicSolutionSummary' } }
+
+  /api/public/solutions/{slug}:
+    get:
+      operationId: publicGetSolutionsBySlug
+      security: []
+      tags: [public]
+      summary: 솔루션 상세
+      parameters: [ { $ref: '#/components/parameters/Slug' } ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicSolution' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/public/case-categories:
+    get:
+      operationId: publicListCaseCategories
+      security: []
+      tags: [public]
+      summary: 구축사례 분류
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/CaseCategory' } }
+
+  /api/public/cases:
+    get:
+      operationId: publicListCases
+      security: []
+      tags: [public]
+      summary: 구축사례 목록 (최신 연도순)
+      parameters:
+        - { name: category, in: query, schema: { type: string, example: genai } }
+        - { name: major, in: query, description: true면 주요 프로젝트만, schema: { type: boolean } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicCase' } }
+
+  /api/public/home-cases:
+    get:
+      operationId: publicListHomeCases
+      security: []
+      tags: [public]
+      summary: 메인 화면 구축사례 카드 (구축사례 화면과 별도 데이터)
+      parameters:
+        - { name: kind, in: query, required: true, schema: { $ref: '#/components/schemas/HomeCaseKind' } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicHomeCase' } }
+
+  /api/public/notices:
+    get:
+      operationId: publicListNotices
+      security: []
+      tags: [public]
+      summary: 공지 목록 (고정 글 먼저, 게시일 최신순)
+      parameters:
+        - { name: q, in: query, description: 제목 검색어, schema: { type: string, maxLength: 100 } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items: { type: array, items: { $ref: '#/components/schemas/PublicNoticeSummary' } }
+
+  /api/public/notices/{id}:
+    get:
+      operationId: publicGetNoticesById
+      security: []
+      tags: [public]
+      summary: 공지 상세 (조회수 1 증가, 이전·다음 글 포함). 비공개·예약 글은 404
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicNotice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/public/popups:
+    get:
+      operationId: publicListPopups
+      security: []
+      tags: [public]
+      summary: 지금 노출할 팝업 (사용 중이고 기간 안인 것, 정렬 순서)
+      description: '"오늘 하루 열지 않기"는 브라우저에서 `future_pop_{id}` 키로 처리한다. id는 바뀌지 않는다.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PublicPopup' } }
+
+  /api/public/inquiries:
+    post:
+      operationId: publicCreateInquiries
+      security: []
+      tags: [public]
+      summary: 문의 접수
+      description: |
+        - 개인정보 수집·이용 동의(`privacyConsent: true`)가 없으면 400.
+        - 같은 IP에서 10분에 5건을 넘으면 429.
+        - `website` 필드(화면에 숨긴 입력칸)에 값이 있으면 봇으로 보고 저장하지 않지만 202를 돌려준다.
+        - 접수 후 관리자 설정의 알림 메일 주소로 메일을 보낸다. 메일 실패는 접수 결과에 영향을 주지 않는다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InquiryCreateRequest' }
+      responses:
+        '202': { description: 접수됨 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  # ==================================================================
+  # 관리자: 인증
+  # ==================================================================
+  /api/admin/auth/csrf:
+    get:
+      operationId: adminGetAuthCsrf
+      tags: [admin-auth]
+      summary: CSRF 토큰 발급
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [headerName, token]
+                properties:
+                  headerName: { type: string, example: X-XSRF-TOKEN }
+                  token: { type: string }
+
+  /api/admin/auth/login:
+    post:
+      operationId: adminAuthLogin
+      tags: [admin-auth]
+      summary: 로그인
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, maxLength: 50 }
+                password: { type: string, maxLength: 100, format: password }
+      responses:
+        '200':
+          description: 로그인 성공. 세션 쿠키 발급
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminMe' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { description: CSRF 토큰 없음 또는 불일치 }
+        '423':
+          description: 잠긴 계정. `lockedUntil` 포함
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  /api/admin/auth/logout:
+    post:
+      operationId: adminAuthLogout
+      tags: [admin-auth]
+      summary: 로그아웃
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  /api/admin/auth/me:
+    get:
+      operationId: adminGetAuthMe
+      tags: [admin-auth]
+      summary: 현재 로그인 상태
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminMe' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/admin/auth/password:
+    put:
+      operationId: adminUpdateAuthPassword
+      tags: [admin-auth]
+      summary: 비밀번호 변경 (변경 후 다른 세션은 모두 로그아웃)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword: { type: string, format: password }
+                newPassword:
+                  type: string
+                  format: password
+                  minLength: 10
+                  maxLength: 100
+                  description: 10자 이상, 영문·숫자·특수문자를 모두 포함
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  # ==================================================================
+  # 관리자: 설정
+  # ==================================================================
+  /api/admin/settings:
+    get:
+      operationId: adminGetSettings
+      tags: [admin-settings]
+      summary: 사이트 설정 조회
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteSetting' }
+    put:
+      operationId: adminUpdateSettings
+      tags: [admin-settings]
+      summary: 사이트 설정 저장 (회사 정보, 문의 알림 메일)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SiteSetting' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteSetting' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  # ==================================================================
+  # 관리자: 이미지
+  # ==================================================================
+  /api/admin/media:
+    get:
+      operationId: adminListMedia
+      tags: [admin-media]
+      summary: 이미지 목록 (최신순)
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items: { type: array, items: { $ref: '#/components/schemas/Media' } }
+    post:
+      operationId: adminCreateMedia
+      tags: [admin-media]
+      summary: 이미지 업로드
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary, description: 최대 10MB }
+                altKo: { type: string, maxLength: 200 }
+                altEn: { type: string, maxLength: 200 }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201':
+          description: 저장됨
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Media' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '413': { description: 10MB 초과 }
+        '415': { description: 허용하지 않는 파일 형식이거나 읽을 수 없는 이미지 }
+
+  /api/admin/media/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    patch:
+      operationId: adminPatchMediaById
+      tags: [admin-media]
+      summary: 대체 텍스트 수정
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                alt: { $ref: '#/components/schemas/LocalizedText' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Media' }
+    delete:
+      operationId: adminDeleteMediaById
+      tags: [admin-media]
+      summary: 이미지 삭제 (사용 중이면 409)
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ==================================================================
+  # 관리자: 화면 섹션 문구 (메인, 회사소개 등)
+  # ==================================================================
+  /api/admin/pages/{pageKey}/sections:
+    get:
+      operationId: adminGetPagesByPageKeySections
+      tags: [admin-pages]
+      summary: 화면의 모든 섹션 (숨긴 것 포함)
+      parameters: [ { $ref: '#/components/parameters/PageKey' } ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/PageSection' } }
+
+  /api/admin/pages/{pageKey}/sections/{sectionKey}:
+    put:
+      operationId: adminUpdatePagesByPageKeySectionsBySectionKey
+      tags: [admin-pages]
+      summary: 섹션 저장 (없으면 생성)
+      description: 허용하는 sectionKey와 content 구조는 docs/api/page-sections.md에 정의하며, 서버가 키별로 검증한다.
+      parameters:
+        - $ref: '#/components/parameters/PageKey'
+        - { name: sectionKey, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9-]+$' } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, visible]
+              properties:
+                content: { type: object }
+                visible: { type: boolean }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageSection' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  # ==================================================================
+  # 관리자: 회사소개 (연혁, 협력 기관)
+  # ==================================================================
+  /api/admin/company/history:
+    get:
+      operationId: adminGetCompanyHistory
+      tags: [admin-company]
+      summary: 연혁 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminHistory' } }
+    post:
+      operationId: adminCreateCompanyHistory
+      tags: [admin-company]
+      summary: 연혁 추가
+      requestBody: { $ref: '#/components/requestBodies/HistoryForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminHistory' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/company/history/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    put:
+      operationId: adminUpdateCompanyHistoryById
+      tags: [admin-company]
+      summary: 연혁 수정
+      requestBody: { $ref: '#/components/requestBodies/HistoryForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminHistory' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: adminDeleteCompanyHistoryById
+      tags: [admin-company]
+      summary: 연혁 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  /api/admin/partners:
+    get:
+      operationId: adminListPartners
+      tags: [admin-company]
+      summary: 협력 기관 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminPartner' } }
+    post:
+      operationId: adminCreatePartners
+      tags: [admin-company]
+      summary: 협력 기관 추가
+      requestBody: { $ref: '#/components/requestBodies/PartnerForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminPartner' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/partners/order:
+    put:
+      operationId: adminReorderPartnersOrder
+      tags: [admin-company]
+      summary: 협력 기관 순서 변경
+      requestBody: { $ref: '#/components/requestBodies/Reorder' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+  /api/admin/partners/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    put:
+      operationId: adminUpdatePartnersById
+      tags: [admin-company]
+      summary: 협력 기관 수정
+      requestBody: { $ref: '#/components/requestBodies/PartnerForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminPartner' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: adminDeletePartnersById
+      tags: [admin-company]
+      summary: 협력 기관 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: 사업영역
+  # ==================================================================
+  /api/admin/business-areas:
+    get:
+      operationId: adminListBusinessAreas
+      tags: [admin-business]
+      summary: 사업영역 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminBusinessArea' } }
+    post:
+      operationId: adminCreateBusinessAreas
+      tags: [admin-business]
+      summary: 사업영역 추가 (주소 이름(slug)이 겹치면 400, errors[].field = slug)
+      requestBody: { $ref: '#/components/requestBodies/BusinessAreaForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminBusinessArea' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/business-areas/order:
+    put:
+      operationId: adminReorderBusinessAreasOrder
+      tags: [admin-business]
+      summary: 사업영역 순서 변경
+      requestBody: { $ref: '#/components/requestBodies/Reorder' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+  /api/admin/business-areas/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: adminGetBusinessAreasById
+      tags: [admin-business]
+      summary: 사업영역 조회
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminBusinessArea' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      operationId: adminUpdateBusinessAreasById
+      tags: [admin-business]
+      summary: 사업영역 수정 (주소 이름(slug)이 겹치면 400, errors[].field = slug)
+      requestBody: { $ref: '#/components/requestBodies/BusinessAreaForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminBusinessArea' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      operationId: adminDeleteBusinessAreasById
+      tags: [admin-business]
+      summary: 사업영역 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: 솔루션
+  # ==================================================================
+  /api/admin/solutions:
+    get:
+      operationId: adminListSolutions
+      tags: [admin-solutions]
+      summary: 솔루션 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminSolution' } }
+    post:
+      operationId: adminCreateSolutions
+      tags: [admin-solutions]
+      summary: 솔루션 추가 (주소 이름(slug)이 겹치면 400, errors[].field = slug)
+      requestBody: { $ref: '#/components/requestBodies/SolutionForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminSolution' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/solutions/order:
+    put:
+      operationId: adminReorderSolutionsOrder
+      tags: [admin-solutions]
+      summary: 솔루션 순서 변경
+      requestBody: { $ref: '#/components/requestBodies/Reorder' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+  /api/admin/solutions/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: adminGetSolutionsById
+      tags: [admin-solutions]
+      summary: 솔루션 조회
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminSolution' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      operationId: adminUpdateSolutionsById
+      tags: [admin-solutions]
+      summary: 솔루션 수정 (주소 이름(slug)이 겹치면 400, errors[].field = slug)
+      requestBody: { $ref: '#/components/requestBodies/SolutionForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminSolution' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      operationId: adminDeleteSolutionsById
+      tags: [admin-solutions]
+      summary: 솔루션 삭제 (사업영역·실적에서 연결 중이면 409)
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ==================================================================
+  # 관리자: 구축사례
+  # ==================================================================
+  /api/admin/case-categories:
+    get:
+      operationId: adminListCaseCategories
+      tags: [admin-cases]
+      summary: 분류 목록 (코드는 고정, 이름만 수정)
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/CaseCategory' } }
+  /api/admin/case-categories/{code}:
+    put:
+      operationId: adminUpdateCaseCategoriesByCode
+      tags: [admin-cases]
+      summary: 분류 이름·설명 수정
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CaseCategory' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CaseCategory' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/admin/cases:
+    get:
+      operationId: adminListCases
+      tags: [admin-cases]
+      summary: 구축사례 목록
+      parameters:
+        - { name: category, in: query, schema: { type: string } }
+        - { name: year, in: query, schema: { type: integer } }
+        - { name: q, in: query, description: 제목·기관 검색, schema: { type: string, maxLength: 100 } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items: { type: array, items: { $ref: '#/components/schemas/AdminCase' } }
+    post:
+      operationId: adminCreateCases
+      tags: [admin-cases]
+      summary: 구축사례 추가
+      requestBody: { $ref: '#/components/requestBodies/CaseForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminCase' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/cases/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: adminGetCasesById
+      tags: [admin-cases]
+      summary: 구축사례 조회
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminCase' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      operationId: adminUpdateCasesById
+      tags: [admin-cases]
+      summary: 구축사례 수정
+      requestBody: { $ref: '#/components/requestBodies/CaseForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminCase' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      operationId: adminDeleteCasesById
+      tags: [admin-cases]
+      summary: 구축사례 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: 공지사항
+  # ==================================================================
+  /api/admin/home-cases:
+    get:
+      operationId: adminListHomeCases
+      tags: [admin-cases]
+      summary: 메인 구축사례 카드 목록
+      parameters:
+        - { name: kind, in: query, required: true, schema: { $ref: '#/components/schemas/HomeCaseKind' } }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminHomeCase' } }
+    post:
+      operationId: adminCreateHomeCase
+      tags: [admin-cases]
+      summary: 메인 구축사례 카드 추가
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/HomeCaseForm' } } }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201':
+          description: Created
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminHomeCase' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/home-cases/order:
+    put:
+      operationId: adminReorderHomeCases
+      tags: [admin-cases]
+      summary: 메인 구축사례 카드 순서 (종류별)
+      parameters:
+        - { name: kind, in: query, required: true, schema: { $ref: '#/components/schemas/HomeCaseKind' } }
+      requestBody: { $ref: '#/components/requestBodies/Reorder' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: No Content }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/home-cases/{id}:
+    put:
+      operationId: adminUpdateHomeCase
+      tags: [admin-cases]
+      summary: 메인 구축사례 카드 수정
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/HomeCaseForm' } } }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminHomeCase' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: adminDeleteHomeCase
+      tags: [admin-cases]
+      summary: 메인 구축사례 카드 삭제
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: No Content }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/admin/content-schemas:
+    get:
+      operationId: adminGetContentSchemas
+      tags: [admin-pages]
+      summary: 솔루션·사업영역 상세 내용(content)의 입력 틀과 고를 수 있는 아이콘·배경 목록
+      description: 관리자 화면이 이 틀을 보고 입력 칸을 그린다. 화면 문구 틀은 /api/admin/pages/{pageKey}/sections 응답의 schema에 있다.
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  solution: { type: object }
+                  businessArea: { type: object }
+                  options:
+                    type: object
+                    properties:
+                      orgIcons: { type: array, items: { type: string } }
+                      scenes: { type: array, items: { type: string } }
+                      featureIcons: { type: array, items: { type: string } }
+
+  /api/admin/notices:
+    get:
+      operationId: adminListNotices
+      tags: [admin-notices]
+      summary: 공지 목록 (비공개·예약 포함, 본문 제외)
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items: { type: array, items: { $ref: '#/components/schemas/AdminNoticeSummary' } }
+    post:
+      operationId: adminCreateNotices
+      tags: [admin-notices]
+      summary: 공지 등록
+      requestBody: { $ref: '#/components/requestBodies/NoticeForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminNotice' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/notices/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: adminGetNoticesById
+      tags: [admin-notices]
+      summary: 공지 조회
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminNotice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      operationId: adminUpdateNoticesById
+      tags: [admin-notices]
+      summary: 공지 수정
+      requestBody: { $ref: '#/components/requestBodies/NoticeForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminNotice' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      operationId: adminDeleteNoticesById
+      tags: [admin-notices]
+      summary: 공지 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: 팝업
+  # ==================================================================
+  /api/admin/popups:
+    get:
+      operationId: adminListPopups
+      tags: [admin-popups]
+      summary: 팝업 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminPopup' } }
+    post:
+      operationId: adminCreatePopups
+      tags: [admin-popups]
+      summary: 팝업 추가
+      requestBody: { $ref: '#/components/requestBodies/PopupForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '201': { $ref: '#/components/responses/AdminPopup' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/admin/popups/order:
+    put:
+      operationId: adminReorderPopupsOrder
+      tags: [admin-popups]
+      summary: 팝업 순서 변경
+      requestBody: { $ref: '#/components/requestBodies/Reorder' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/admin/popups/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    put:
+      operationId: adminUpdatePopupsById
+      tags: [admin-popups]
+      summary: 팝업 수정
+      requestBody: { $ref: '#/components/requestBodies/PopupForm' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200': { $ref: '#/components/responses/AdminPopup' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      operationId: adminDeletePopupsById
+      tags: [admin-popups]
+      summary: 팝업 삭제
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: 문의
+  # ==================================================================
+  /api/admin/inquiries:
+    get:
+      operationId: adminListInquiries
+      tags: [admin-inquiries]
+      summary: 문의 목록 (최신순)
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/InquiryStatus' } }
+        - { name: category, in: query, schema: { $ref: '#/components/schemas/InquiryCategory' } }
+        - { name: q, in: query, description: 이름·기관·이메일 검색, schema: { type: string, maxLength: 100 } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items: { type: array, items: { $ref: '#/components/schemas/AdminInquiry' } }
+  /api/admin/inquiries/summary:
+    get:
+      operationId: adminGetInquiriesSummary
+      tags: [admin-inquiries]
+      summary: 메뉴 배지·대시보드용 건수
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  newCount: { type: integer, format: int64, description: 처리 상태가 NEW인 문의 수 }
+                  notifyFailedCount: { type: integer, format: int64, description: 알림 메일 발송이 실패한 문의 수 }
+  /api/admin/inquiries/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: adminGetInquiriesById
+      tags: [admin-inquiries]
+      summary: 문의 상세
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminInquiry' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      operationId: adminPatchInquiriesById
+      tags: [admin-inquiries]
+      summary: 처리 상태·메모 변경
+      description: 보내지 않은(또는 null) 값은 바꾸지 않는다. 메모를 지우려면 빈 문자열을 보낸다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { $ref: '#/components/schemas/InquiryStatus' }
+                adminMemo: { type: [string, 'null'], maxLength: 2000 }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminInquiry' }
+    delete:
+      operationId: adminDeleteInquiriesById
+      tags: [admin-inquiries]
+      summary: 문의 즉시 파기 (정보주체 삭제 요청 등)
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': { description: OK }
+
+  # ==================================================================
+  # 관리자: SEO
+  # ==================================================================
+  /api/admin/seo:
+    get:
+      operationId: adminListSeo
+      tags: [admin-seo]
+      summary: 화면별 SEO 목록
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminSeo' } }
+  /api/admin/seo/{seoPageKey}:
+    put:
+      operationId: adminUpdateSeoBySeoPageKey
+      tags: [admin-seo]
+      summary: 화면 SEO 저장
+      parameters: [ { $ref: '#/components/parameters/SeoPageKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AdminSeo' }
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminSeo' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  # ==================================================================
+  # 관리자: 기록
+  # ==================================================================
+  /api/admin/login-history:
+    get:
+      operationId: adminListLoginHistory
+      tags: [admin-logs]
+      summary: 로그인 기록 (최신순)
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: { type: integer, format: int64 }
+                            username: { type: string }
+                            success: { type: boolean }
+                            ip: { type: string }
+                            userAgent: { type: [string, 'null'] }
+                            createdAt: { type: string, format: date-time }
+  /api/admin/audit-logs:
+    get:
+      operationId: adminListAuditLogs
+      tags: [admin-logs]
+      summary: 변경 이력 (최신순)
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: { type: integer, format: int64 }
+                            action: { type: string, enum: [CREATE, UPDATE, DELETE, LOGIN, PASSWORD_CHANGE, SETTING_CHANGE] }
+                            targetType: { type: string, example: NOTICE }
+                            targetId: { type: [string, 'null'] }
+                            ip: { type: string }
+                            createdAt: { type: string, format: date-time }
+
+# ====================================================================
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: SESSION
+
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+    Slug: { name: slug, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9-]+$' } }
+    Page: { name: page, in: query, description: 0부터 시작, schema: { type: integer, minimum: 0, default: 0 } }
+    Size: { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+    PageKey:
+      name: pageKey
+      in: path
+      required: true
+      schema: { type: string, enum: [home, company, business, solution, case, notice, common] }
+    SeoPageKey:
+      name: seoPageKey
+      in: path
+      required: true
+      schema: { type: string, enum: [default, home, company, business, solution, case, notice, contact] }
+
+  requestBodies:
+    Reorder:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ids]
+            properties:
+              ids: { type: array, items: { type: integer, format: int64 }, description: 보여줄 순서대로 전체 id }
+    HistoryForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/HistoryForm' } } }
+    PartnerForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/PartnerForm' } } }
+    BusinessAreaForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/BusinessAreaForm' } } }
+    SolutionForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/SolutionForm' } } }
+    CaseForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/CaseForm' } } }
+    NoticeForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/NoticeForm' } } }
+    PopupForm:
+      required: true
+      content: { application/json: { schema: { $ref: '#/components/schemas/PopupForm' } } }
+
+  responses:
+    BadRequest:
+      description: 입력값 오류
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unauthorized:
+      description: 로그인 필요 또는 로그인 실패
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: 없음
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Conflict:
+      description: 중복된 값 또는 사용 중이라 처리할 수 없음
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    TooManyRequests:
+      description: 요청이 너무 많음
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    AdminHistory:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminHistory' } } }
+    AdminPartner:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminPartner' } } }
+    AdminBusinessArea:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminBusinessArea' } } }
+    AdminSolution:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminSolution' } } }
+    AdminCase:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminCase' } } }
+    AdminNotice:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminNotice' } } }
+    AdminPopup:
+      description: OK
+      content: { application/json: { schema: { $ref: '#/components/schemas/AdminPopup' } } }
+
+  schemas:
+    # ---------- 공통 ----------
+    LocalizedText:
+      type: object
+      required: [ko]
+      description: 공개 API에서는 en이 항상 채워져 있다(비었으면 ko 값).
+      properties:
+        ko: { type: string }
+        en: { type: [string, 'null'] }
+      example: { ko: 생성형 AI, en: Generative AI }
+
+    Image:
+      type: object
+      required: [id, url]
+      properties:
+        id: { type: integer, format: int64 }
+        url: { type: string, example: /uploads/2026/12/9f1c2a.webp }
+        width: { type: [integer, 'null'] }
+        height: { type: [integer, 'null'] }
+        alt: { $ref: '#/components/schemas/LocalizedText' }
+
+    Media:
+      allOf:
+        - $ref: '#/components/schemas/Image'
+        - type: object
+          properties:
+            originalFilename: { type: string }
+            contentType: { type: string }
+            sizeBytes: { type: integer, format: int64 }
+            inUse: { type: boolean, description: true면 삭제 불가 }
+            createdAt: { type: string, format: date-time }
+
+    PageMeta:
+      type: object
+      required: [page, size, totalElements, totalPages]
+      properties:
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer, format: int64 }
+        totalPages: { type: integer }
+
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string, example: title.ko }
+              message: { type: string, example: 필수 입력입니다. }
+
+    Audit:
+      type: object
+      properties:
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    # ---------- 설정 ----------
+    SiteSetting:
+      type: object
+      required: [companyName, ceoName, businessRegNo, tel, contactEmail, address, footerSlogan]
+      properties:
+        inquiryNotifyEmail: { type: [string, 'null'], format: email, description: 문의 알림을 받을 주소. 비우면 메일을 보내지 않음 }
+        companyName: { $ref: '#/components/schemas/LocalizedText' }
+        ceoName: { $ref: '#/components/schemas/LocalizedText' }
+        businessRegNo: { type: string, maxLength: 20 }
+        tel: { type: string, maxLength: 30 }
+        fax: { type: [string, 'null'], maxLength: 30 }
+        contactEmail: { type: string, format: email }
+        address: { $ref: '#/components/schemas/LocalizedText' }
+        footerSlogan: { $ref: '#/components/schemas/LocalizedText' }
+        updatedAt: { type: string, format: date-time, readOnly: true }
+
+    PublicSite:
+      type: object
+      properties:
+        companyName: { $ref: '#/components/schemas/LocalizedText' }
+        ceoName: { $ref: '#/components/schemas/LocalizedText' }
+        businessRegNo: { type: string }
+        tel: { type: string }
+        fax: { type: [string, 'null'] }
+        contactEmail: { type: string }
+        address: { $ref: '#/components/schemas/LocalizedText' }
+        footerSlogan: { $ref: '#/components/schemas/LocalizedText' }
+        sections:
+          type: object
+          description: page_key가 common인 섹션 (헤더·푸터 공통 문구 등)
+          additionalProperties: { type: object }
+
+    AdminMe:
+      type: object
+      properties:
+        username: { type: string }
+        lastLoginAt: { type: [string, 'null'], format: date-time }
+        lastLoginIp: { type: [string, 'null'] }
+        passwordChangedAt: { type: string, format: date-time }
+
+    # ---------- 화면 섹션 ----------
+    PageSection:
+      type: object
+      properties:
+        pageKey: { type: string }
+        sectionKey: { type: string }
+        content: { type: object }
+        visible: { type: boolean }
+        updatedAt: { type: string, format: date-time }
+
+    # ---------- 회사소개 ----------
+    HistoryForm:
+      type: object
+      required: [year, title, items, visible]
+      properties:
+        year: { type: integer, minimum: 1900, maximum: 2100 }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        items: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/LocalizedText' } }
+        imageId: { type: [integer, 'null'], format: int64 }
+        sortOrder: { type: integer, default: 0, description: 같은 연도 안에서의 순서 }
+        visible: { type: boolean }
+    AdminHistory:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/HistoryForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicHistory:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        year: { type: integer }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        items: { type: array, items: { $ref: '#/components/schemas/LocalizedText' } }
+        image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+
+    PartnerForm:
+      type: object
+      required: [name, visible]
+      properties:
+        name: { $ref: '#/components/schemas/LocalizedText' }
+        logoImageId: { type: [integer, 'null'], format: int64 }
+        icon: { type: string, default: bldg, description: '로고가 없을 때 보이는 기관 아이콘 (bldg, scale, coin, ic-*; 목록은 GET /api/admin/content-schemas 의 options.orgIcons)' }
+        visible: { type: boolean }
+    AdminPartner:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, sortOrder: { type: integer }, logo: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/PartnerForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicPartner:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { $ref: '#/components/schemas/LocalizedText' }
+        logo: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+        icon: { type: string }
+
+    # ---------- 솔루션 ----------
+    SolutionContent:
+      type: object
+      description: 솔루션 상세 화면의 목록형 항목. 구성도·체험 화면 그림은 코드에 고정한다.
+      properties:
+        advantages: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/LocalizedText' }, description: 도입 효과 }
+        features:
+          type: array
+          maxItems: 6
+          description: 주요 기능
+          items:
+            type: object
+            required: [title, description]
+            properties:
+              title: { $ref: '#/components/schemas/LocalizedText' }
+              description: { $ref: '#/components/schemas/LocalizedText' }
+        inputs: { type: array, items: { $ref: '#/components/schemas/LocalizedText' }, description: 입력 데이터 }
+        adminFeatures: { type: array, items: { $ref: '#/components/schemas/LocalizedText' }, description: 관리 기능 }
+        sequence:
+          type: array
+          description: 처리 순서 (단계 이름과 세부 단계)
+          items:
+            type: object
+            properties:
+              name: { $ref: '#/components/schemas/LocalizedText' }
+              steps: { type: array, items: { $ref: '#/components/schemas/LocalizedText' } }
+        linkageNote: { $ref: '#/components/schemas/LocalizedText' }
+        managedObjects: { $ref: '#/components/schemas/LocalizedText' }
+    SolutionForm:
+      type: object
+      required: [slug, name, groupCode, function, visible]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9-]+$', maxLength: 50, example: flux }
+        name: { type: string, maxLength: 50, example: FLUX }
+        groupCode: { type: string, enum: [DATA, AI, SERVICE], description: '데이터 기반 / AI 활용 / 서비스 연계' }
+        function: { $ref: '#/components/schemas/LocalizedText' }
+        background: { $ref: '#/components/schemas/LocalizedText' }
+        output: { $ref: '#/components/schemas/LocalizedText' }
+        performance: { $ref: '#/components/schemas/LocalizedText' }
+        content: { $ref: '#/components/schemas/SolutionContent' }
+        imageId: { type: [integer, 'null'], format: int64 }
+        visible: { type: boolean }
+    AdminSolution:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, sortOrder: { type: integer }, image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/SolutionForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicSolutionSummary:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        groupCode: { type: string, enum: [DATA, AI, SERVICE] }
+        function: { $ref: '#/components/schemas/LocalizedText' }
+    PublicSolution:
+      allOf:
+        - $ref: '#/components/schemas/PublicSolutionSummary'
+        - type: object
+          properties:
+            background: { $ref: '#/components/schemas/LocalizedText' }
+            output: { $ref: '#/components/schemas/LocalizedText' }
+            performance: { $ref: '#/components/schemas/LocalizedText' }
+            content: { $ref: '#/components/schemas/SolutionContent' }
+            image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+
+    # ---------- 사업영역 ----------
+    BusinessAreaContent:
+      type: object
+      properties:
+        whyCards:
+          type: array
+          maxItems: 4
+          description: '"왜 특별할까요?" 카드. 이미지가 없으면 아이콘을 보여준다.'
+          items:
+            type: object
+            required: [icon, title, items]
+            properties:
+              icon: { type: string, enum: [chat, layers, gear, shield, db, scan, route, chart] }
+              title: { $ref: '#/components/schemas/LocalizedText' }
+              items: { type: array, maxItems: 5, items: { $ref: '#/components/schemas/LocalizedText' } }
+              imageId: { type: [integer, 'null'], format: int64 }
+        offerings:
+          type: array
+          maxItems: 4
+          description: Service Offering
+          items:
+            type: object
+            required: [icon, text]
+            properties:
+              icon: { type: string, enum: [chat, layers, gear, shield, db, scan, route, chart] }
+              text: { $ref: '#/components/schemas/LocalizedText' }
+        roadmap:
+          type: array
+          description: 도입 검토 로드맵 (선택)
+          items:
+            type: object
+            properties:
+              title: { $ref: '#/components/schemas/LocalizedText' }
+              description: { $ref: '#/components/schemas/LocalizedText' }
+              deliverable: { $ref: '#/components/schemas/LocalizedText' }
+        scenarios:
+          type: array
+          description: 업무 적용 시나리오 (선택)
+          items:
+            type: object
+            properties:
+              tag: { type: string, example: PUBLIC SI }
+              title: { $ref: '#/components/schemas/LocalizedText' }
+              target: { $ref: '#/components/schemas/LocalizedText' }
+              flow: { $ref: '#/components/schemas/LocalizedText' }
+    BusinessAreaForm:
+      type: object
+      required: [slug, name, visible]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9-]+$', maxLength: 50, example: genai }
+        name: { $ref: '#/components/schemas/LocalizedText' }
+        eyebrow: { $ref: '#/components/schemas/LocalizedText' }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        lead: { $ref: '#/components/schemas/LocalizedText' }
+        overview: { $ref: '#/components/schemas/LocalizedText' }
+        bannerImageId: { type: [integer, 'null'], format: int64, description: 개요 사진 (개요 기본 그림이 없는 영역에서만 보임) }
+        heroImageId: { type: [integer, 'null'], format: int64, description: 이 영역 화면 맨 위 사진 (없으면 사업영역 공통 상단 사진) }
+        content: { $ref: '#/components/schemas/BusinessAreaContent' }
+        solutionIds: { type: array, items: { type: integer, format: int64 }, description: 관련 솔루션 (순서대로) }
+        visible: { type: boolean }
+    AdminBusinessArea:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, sortOrder: { type: integer }, bannerImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }, heroImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/BusinessAreaForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicBusinessAreaSummary:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { $ref: '#/components/schemas/LocalizedText' }
+        lead: { $ref: '#/components/schemas/LocalizedText' }
+    PublicBusinessArea:
+      allOf:
+        - $ref: '#/components/schemas/PublicBusinessAreaSummary'
+        - type: object
+          properties:
+            eyebrow: { $ref: '#/components/schemas/LocalizedText' }
+            title: { $ref: '#/components/schemas/LocalizedText' }
+            overview: { $ref: '#/components/schemas/LocalizedText' }
+            bannerImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+            heroImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+            content:
+              description: whyCards[].imageId 대신 whyCards[].image(Image)를 내려준다.
+              allOf: [ { $ref: '#/components/schemas/BusinessAreaContent' } ]
+            solutions: { type: array, items: { $ref: '#/components/schemas/PublicSolutionSummary' } }
+            next: { $ref: '#/components/schemas/PublicBusinessAreaSummary' }
+
+    # ---------- 구축사례 ----------
+    CaseCategory:
+      type: object
+      required: [code, tag, name]
+      properties:
+        code: { type: string, readOnly: true, example: genai }
+        tag: { type: string, example: GENERATIVE AI }
+        name: { $ref: '#/components/schemas/LocalizedText' }
+        description: { $ref: '#/components/schemas/LocalizedText' }
+        sortOrder: { type: integer }
+    CaseForm:
+      type: object
+      required: [categoryCode, year, title, visible]
+      properties:
+        categoryCode: { type: string, example: genai }
+        year: { type: integer, minimum: 1900, maximum: 2100 }
+        client: { $ref: '#/components/schemas/LocalizedText' }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        summary: { $ref: '#/components/schemas/LocalizedText' }
+        description: { $ref: '#/components/schemas/LocalizedText' }
+        period: { $ref: '#/components/schemas/LocalizedText' }
+        field: { $ref: '#/components/schemas/LocalizedText' }
+        imageId: { type: [integer, 'null'], format: int64 }
+        major: { type: boolean, default: false, description: 구축사례 화면의 주요 프로젝트에 노출 (메인 카드는 HomeCase로 따로 관리) }
+        sortOrder: { type: integer, default: 0 }
+        solutionIds: { type: array, items: { type: integer, format: int64 } }
+        visible: { type: boolean }
+    AdminCase:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/CaseForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicCase:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        categoryCode: { type: string }
+        year: { type: integer }
+        client: { $ref: '#/components/schemas/LocalizedText' }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        summary: { $ref: '#/components/schemas/LocalizedText' }
+        description: { $ref: '#/components/schemas/LocalizedText' }
+        period: { $ref: '#/components/schemas/LocalizedText' }
+        field: { $ref: '#/components/schemas/LocalizedText' }
+        image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+        major: { type: boolean }
+        solutions: { type: array, items: { $ref: '#/components/schemas/PublicSolutionSummary' } }
+
+    # ---------- 메인 구축사례 카드 (docs/decisions/0006) ----------
+    HomeCaseKind:
+      type: string
+      enum: [FEATURED, MAJOR]
+      description: FEATURED는 메인 대표 프로젝트, MAJOR는 메인 구축사례 카드
+    HomeCaseForm:
+      type: object
+      required: [visible]
+      properties:
+        kind: { $ref: '#/components/schemas/HomeCaseKind', description: 추가할 때만 쓰고 수정 때는 무시 }
+        client: { $ref: '#/components/schemas/LocalizedText' }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        summary: { $ref: '#/components/schemas/LocalizedText' }
+        period: { $ref: '#/components/schemas/LocalizedText' }
+        field: { $ref: '#/components/schemas/LocalizedText' }
+        imageId: { type: [integer, 'null'], format: int64 }
+        icon: { type: string, default: bldg, description: 기관 아이콘 (PartnerForm.icon과 같은 목록) }
+        scene: { type: string, default: gov, enum: [gov, court, office, ai, server, city], description: 이미지가 없을 때의 배경 }
+        progress: { type: [integer, 'null'], minimum: 0, maximum: 100 }
+        visible: { type: boolean }
+    AdminHomeCase:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, sortOrder: { type: integer }, image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/HomeCaseForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicHomeCase:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        client: { $ref: '#/components/schemas/LocalizedText' }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        summary: { $ref: '#/components/schemas/LocalizedText' }
+        period: { $ref: '#/components/schemas/LocalizedText' }
+        field: { $ref: '#/components/schemas/LocalizedText' }
+        image: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+        icon: { type: string }
+        scene: { type: string }
+        progress: { type: [integer, 'null'] }
+
+    # ---------- 공지 ----------
+    NoticeForm:
+      type: object
+      required: [title, bodyHtml, published]
+      properties:
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        bodyHtml:
+          description: 에디터 HTML. 서버가 허용 목록 기준으로 정화한 뒤 저장한다 (docs/decisions/0003 참고).
+          allOf: [ { $ref: '#/components/schemas/LocalizedText' } ]
+        authorName: { type: string, maxLength: 50, default: 관리자 }
+        pinned: { type: boolean, default: false }
+        published: { type: boolean }
+        publishedAt: { type: string, format: date-time, description: 비우면 지금 }
+    AdminNoticeSummary:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        viewCount: { type: integer, format: int64 }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        authorName: { type: string }
+        pinned: { type: boolean }
+        published: { type: boolean }
+        publishedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    AdminNotice:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, viewCount: { type: integer, format: int64 } } }
+        - $ref: '#/components/schemas/NoticeForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicNoticeSummary:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        authorName: { type: string }
+        pinned: { type: boolean }
+        publishedAt: { type: string, format: date-time }
+        viewCount: { type: integer, format: int64 }
+    PublicNotice:
+      allOf:
+        - $ref: '#/components/schemas/PublicNoticeSummary'
+        - type: object
+          properties:
+            bodyHtml: { $ref: '#/components/schemas/LocalizedText' }
+            prev: { oneOf: [ { $ref: '#/components/schemas/PublicNoticeSummary' }, { type: 'null' } ] }
+            next: { oneOf: [ { $ref: '#/components/schemas/PublicNoticeSummary' }, { type: 'null' } ] }
+
+    # ---------- 팝업 ----------
+    PopupForm:
+      type: object
+      required: [title, imageId, alt, startsAt, active]
+      properties:
+        title: { type: string, maxLength: 100, description: 관리용 이름 }
+        imageId: { type: integer, format: int64 }
+        imageEnId: { type: [integer, 'null'], format: int64, description: 영문 화면용 이미지. 없으면 imageId }
+        alt: { $ref: '#/components/schemas/LocalizedText' }
+        linkUrl: { type: [string, 'null'], maxLength: 500, pattern: '^(https?://|/)' }
+        openInNewTab: { type: boolean, default: false }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: [string, 'null'], format: date-time, description: 비우면 종료 없음. startsAt보다 뒤여야 함 }
+        active: { type: boolean }
+    AdminPopup:
+      allOf:
+        - { type: object, properties: { id: { type: integer, format: int64 }, sortOrder: { type: integer }, image: { $ref: '#/components/schemas/Image' }, imageEn: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] } } }
+        - $ref: '#/components/schemas/PopupForm'
+        - $ref: '#/components/schemas/Audit'
+    PublicPopup:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        image: { $ref: '#/components/schemas/Image' }
+        imageEn: { $ref: '#/components/schemas/Image' }
+        alt: { $ref: '#/components/schemas/LocalizedText' }
+        linkUrl: { type: [string, 'null'] }
+        openInNewTab: { type: boolean }
+
+    # ---------- 문의 ----------
+    InquiryCategory:
+      type: string
+      enum: [PRODUCT, SUPPORT, PARTNERSHIP]
+      description: '제품문의 / 유지보수·기술지원 / 제안·협업'
+    InquiryStatus:
+      type: string
+      enum: [NEW, IN_PROGRESS, DONE]
+    InquiryCreateRequest:
+      type: object
+      required: [category, name, email, message, privacyConsent, lang]
+      properties:
+        category: { $ref: '#/components/schemas/InquiryCategory' }
+        productInterest: { type: [string, 'null'], description: 솔루션 slug. null이면 상담 후 결정 }
+        name: { type: string, minLength: 1, maxLength: 50 }
+        organization: { type: [string, 'null'], maxLength: 100 }
+        email: { type: string, format: email, maxLength: 254 }
+        phone: { type: [string, 'null'], maxLength: 30, pattern: '^[0-9+\-() ]*$' }
+        message: { type: string, minLength: 1, maxLength: 5000 }
+        privacyConsent: { type: boolean, const: true }
+        lang: { type: string, enum: [ko, en] }
+        website: { type: string, description: 봇 차단용 숨김 칸. 사람은 비워 둠 }
+    AdminInquiry:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        category: { $ref: '#/components/schemas/InquiryCategory' }
+        productInterest: { type: [string, 'null'] }
+        name: { type: string }
+        organization: { type: [string, 'null'] }
+        email: { type: string }
+        phone: { type: [string, 'null'] }
+        message: { type: string }
+        lang: { type: string }
+        privacyConsentAt: { type: string, format: date-time }
+        privacyPolicyVersion: { type: string }
+        clientIp: { type: string }
+        status: { $ref: '#/components/schemas/InquiryStatus' }
+        adminMemo: { type: [string, 'null'] }
+        notifyStatus: { type: string, enum: [PENDING, SENT, FAILED, SKIPPED] }
+        notifiedAt: { type: [string, 'null'], format: date-time }
+        createdAt: { type: string, format: date-time }
+        purgeAt: { type: string, format: date-time, description: 자동 파기 예정 시각 (접수 + 3년) }
+
+    # ---------- SEO ----------
+    AdminSeo:
+      type: object
+      properties:
+        pageKey: { type: string, readOnly: true }
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        description: { $ref: '#/components/schemas/LocalizedText' }
+        keywords: { $ref: '#/components/schemas/LocalizedText' }
+        ogImageId: { type: [integer, 'null'], format: int64 }
+        ogImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ], readOnly: true }
+        updatedAt: { type: string, format: date-time, readOnly: true }
+    PublicSeo:
+      type: object
+      properties:
+        title: { $ref: '#/components/schemas/LocalizedText' }
+        description: { $ref: '#/components/schemas/LocalizedText' }
+        keywords: { $ref: '#/components/schemas/LocalizedText' }
+        ogImage: { oneOf: [ { $ref: '#/components/schemas/Image' }, { type: 'null' } ] }
+
+security:
+  - sessionCookie: []
+

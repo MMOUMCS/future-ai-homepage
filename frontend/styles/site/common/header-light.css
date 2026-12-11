@@ -1,0 +1,10 @@
+/* 시안 2 서브 화면(사업영역·솔루션·구축사례·회사소개·공지사항)은 상단이 흰 바탕이라,
+   맨 위에서도 머리글을 흰 글씨(투명)가 아닌 기본 모양(흰 바탕·진한 글씨)으로 보여 준다. Header.js 는 메인과 같은 파일로 둔다. */
+body:has(.subhost,#pg-company) header.top{background:#fff;box-shadow:0 1px 0 var(--line)}
+body:has(.subhost,#pg-company) header.top nav a{color:var(--ink)}
+body:has(.subhost,#pg-company) header.top .tel{color:var(--navy)}
+body:has(.subhost,#pg-company) header.top .tel svg{color:var(--blue)}
+body:has(.subhost,#pg-company) header.top .logo img{filter:none}
+body:has(.subhost,#pg-company) header.top .lang button{color:var(--ink3)}
+body:has(.subhost,#pg-company) header.top .lang button.on{background:#EAF0FF;color:var(--blue)}
+body:has(.subhost,#pg-company) header.top .burger span{background:var(--navy)}
