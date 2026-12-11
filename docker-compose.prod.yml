@@ -120,7 +120,7 @@ services:
   # 인증서 자동 갱신. 12시간마다 확인해 만료 30일 전이면 갱신한다. nginx는 6시간마다 reload 해서 새 인증서를 반영한다.
   # 처음 발급은 scripts/ops/init-letsencrypt.sh 로 한다.
   certbot:
-    image: certbot/certbot:v5.1.0
+    image: certbot/certbot:v5.10.0
     restart: unless-stopped
     entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
     volumes:
