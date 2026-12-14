@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { L, RichText, Tx, useT } from "@/components/common/Lang";
 import NavLink from "@/components/common/NavLink";
+import { asset } from "@/lib/demo";
 import { useRoute } from "@/components/common/Route";
 
 const NAV = [
@@ -176,7 +177,7 @@ export default function CompanyPage({ sections, history, partners, contactCta })
           </div>
           <div
             className="ph-img"
-            style={{ "--future-hero-image": `url(${JSON.stringify(hero.image?.url ?? "/assets/images/home/v16/sub-company.jpg")})` }}
+            style={{ "--future-hero-image": `url(${JSON.stringify(hero.image?.url ?? asset("/assets/images/home/v16/sub-company.jpg"))})` }}
           />
         </section>
       )}
