@@ -4,10 +4,14 @@ import { notFound } from "next/navigation";
 import BusinessView from "@/components/sub/BusinessView";
 import SubShell from "@/components/sub/SubShell";
 import { getBusinessArea, getPageSections, listBusinessAreas } from "@/lib/api/public";
+import { IS_DEMO, demoParams } from "@/lib/demo";
 import { seoMetadata } from "@/lib/seo";
 
 // 영역 목록은 관리자에서 바뀌므로 미리 만들지 않고 접속 때 그린다
 export const instant = false;
+
+// 디자인 데모(정적 사이트)에서만 저장된 값으로 상세 화면을 미리 만든다. 운영에서는 접속 때 그린다.
+export const generateStaticParams = IS_DEMO ? demoParams.business : undefined;
 
 export async function generateMetadata({ params }) {
   const area = await getBusinessArea((await params).slug);

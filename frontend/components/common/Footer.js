@@ -4,6 +4,7 @@
 // (시안 partials/common/footer.html, floating-nav.html)
 import { L, useT } from "./Lang";
 import NavLink from "./NavLink";
+import { asset } from "@/lib/demo";
 
 export default function Footer({ site }) {
   const t = useT();
@@ -14,7 +15,7 @@ export default function Footer({ site }) {
           <div className="fg">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element -- 시안과 같은 크기·동작 유지 */}
-              <img src="/assets/images/common/logo.png" alt="FUTURE AI" />
+              <img src={asset("/assets/images/common/logo.png")} alt="FUTURE AI" />
               <br />
               <span>{t(site.footerSlogan)}</span>
             </div>

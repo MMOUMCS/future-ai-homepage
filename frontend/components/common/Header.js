@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { L, useLang } from "./Lang";
 import { useRoute } from "./Route";
 import NavLink from "./NavLink";
+import { asset } from "@/lib/demo";
 
 const MENU = [
   {
@@ -144,7 +145,7 @@ export default function Header() {
         <div className="wrap nav">
           <NavLink className="logo" href="/">
             {/* eslint-disable-next-line @next/next/no-img-element -- 시안과 같은 크기·동작 유지 */}
-            <img src="/assets/images/common/logo.png" alt="FUTURE AI — Beyond Data" />
+            <img src={asset("/assets/images/common/logo.png")} alt="FUTURE AI — Beyond Data" />
           </NavLink>
 
           <nav id="gnb" aria-label="Main" className={[open && "open", hold && "hold"].filter(Boolean).join(" ")} onClick={onNavClick}>

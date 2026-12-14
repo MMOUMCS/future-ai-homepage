@@ -10,6 +10,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 디자인 데모 빌드 결과·작업 폴더 (scripts/demo/build.sh)
+    "out-demo/**",
+    ".demo-build/**",
   ]),
 ]);
 

@@ -1,4 +1,6 @@
 // 브라우저(클라이언트 컴포넌트)에서 부르는 공개 API. 같은 사이트의 /api 로 보내면 Nginx(개발 서버는 next rewrite)가 백엔드로 넘긴다.
+// 디자인 데모(정적 사이트)에는 백엔드가 없어 공지는 저장된 값을 쓰고, 문의는 보내지 않는다 (lib/demo.js).
+import { IS_DEMO, demoNotices } from "@/lib/demo";
 
 /** 쿼리 문자열. 빈 값은 뺀다. */
 export function query(params) {
@@ -12,6 +14,10 @@ export function query(params) {
 
 /** GET /api/public/notices?q=&page=&size= (공지 목록 페이지 이동·검색) */
 export async function listNotices({ q = "", page = 0, size = 10 } = {}) {
+  if (IS_DEMO) {
+    const result = await demoNotices({ q, page, size });
+    return { ...result, totalPages: Math.max(1, result.totalPages) };
+  }
   const res = await fetch(`/api/public/notices${query({ q, page, size })}`, { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`notices ${res.status}`);
   const result = await res.json();
@@ -25,6 +31,7 @@ export async function listNotices({ q = "", page = 0, size = 10 } = {}) {
  * @returns {Promise<{ ok: true } | { ok: false, status: number, errors: Array<{field: string, message: string}> }>}
  */
 export async function createInquiry(request) {
+  if (IS_DEMO) return { ok: false, status: 0, demo: true, errors: [] };
   try {
     const res = await fetch("/api/public/inquiries", {
       method: "POST",

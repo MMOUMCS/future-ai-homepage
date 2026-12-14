@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SolutionArchView, SolutionProductView, SolutionSuiteView } from "@/components/sub/SolutionView";
 import SubShell from "@/components/sub/SubShell";
 import { getPageSections, getSolution, listSolutions } from "@/lib/api/public";
+import { IS_DEMO, demoParams } from "@/lib/demo";
 import { seoMetadata } from "@/lib/seo";
 
 // 솔루션 화면의 탭 (고정 문구). 제품 상세(/solution/{제품})는 세 번째 탭을 켠다.
@@ -16,6 +17,9 @@ const tabOf = (slug) => TABS.find((tab) => tab.href === `/solution/${slug}`) ?? 
 
 // 제품 목록은 관리자에서 바뀌므로 미리 만들지 않고 접속 때 그린다
 export const instant = false;
+
+// 디자인 데모(정적 사이트)에서만 저장된 값으로 상세 화면을 미리 만든다. 운영에서는 접속 때 그린다.
+export const generateStaticParams = IS_DEMO ? demoParams.solution : undefined;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

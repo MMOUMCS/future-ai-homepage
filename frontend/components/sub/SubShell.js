@@ -9,6 +9,7 @@ import { useT } from "@/components/common/Lang";
 import NavLink from "@/components/common/NavLink";
 import { useRoute } from "@/components/common/Route";
 import SUB_CSS from "./subCss";
+import { asset } from "@/lib/demo";
 
 /** 상위 메뉴별 작은 영문 라벨과 기본 사진 (관리자 [화면별 상단 제목·배경]에서 사진을 올리면 그 사진이 우선) */
 const HERO = {
@@ -114,7 +115,7 @@ export default function SubShell({ section, current, title, lead, heroImage, tab
   ];
   if (current) crumb.push(<span key="s2">/</span>, t(current));
   const [kicker, photo] = HERO[typeof section === "string" ? section : section?.ko] ?? [];
-  const heroUrl = heroImage?.url ?? (photo ? `/assets/images/home/v16/${photo}.jpg` : null);
+  const heroUrl = heroImage?.url ?? (photo ? asset(`/assets/images/home/v16/${photo}.jpg`) : null);
 
   return (
     <div className="pg">
