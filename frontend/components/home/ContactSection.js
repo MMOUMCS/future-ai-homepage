@@ -19,6 +19,7 @@ const MESSAGES = {
   sent: ["문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.", "Your inquiry has been received. We will contact you soon."],
   invalid: ["필수 항목과 개인정보 동의를 확인해 주세요.", "Please complete the required fields and consent."],
   tooMany: ["문의가 너무 많이 접수되었습니다. 잠시 후 다시 시도해 주세요.", "Too many requests. Please try again later."],
+  demo: ["디자인 데모 사이트라 문의는 전송되지 않습니다.", "This is a design demo. Inquiries are not sent."],
   error: ["보내지 못했습니다. 잠시 후 다시 시도하거나 메일로 문의해 주세요.", "Could not send. Please try again later or contact us by e-mail."],
 };
 
@@ -59,6 +60,8 @@ export default function ContactSection({ site }) {
     if (result.ok) {
       form.reset();
       setMessage("sent");
+    } else if (result.demo) {
+      setMessage("demo");
     } else if (result.status === 400) {
       setMessage("invalid");
     } else if (result.status === 429) {

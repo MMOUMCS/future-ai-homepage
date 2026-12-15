@@ -7,6 +7,7 @@ import { useLayoutEffect, useRef } from "react";
 import { RichText, useT } from "@/components/common/Lang";
 import NavLink from "@/components/common/NavLink";
 import { solutionImage } from "@/lib/content/designDefaults";
+import { asset } from "@/lib/demo";
 import { BUSINESS_SCENES } from "./businessScenes";
 import { Icon48 } from "./icons";
 
@@ -248,7 +249,7 @@ export default function BusinessView({ area }) {
             </div>
             <div className="bz-sol-grid">
               {area.solutions.map((s, i) => {
-                const img = solutionImage(s.slug);
+                const img = asset(solutionImage(s.slug));
                 return (
                   <NavLink className="bz-sc rv" style={{ "--d": `${i * 0.08}s` }} href={`/solution/${s.slug}`} key={s.slug}>
                     <div className="bz-img">{img ? <img src={img} alt={s.name} /> : <b>{s.name}</b>}</div>

@@ -20,6 +20,7 @@ import business from "@/styles/sub/18-business.shadow.css";
 import businessScenes from "@/styles/sub/19-business-scenes.shadow.css";
 import solution from "@/styles/sub/20-solution.shadow.css";
 import caseList from "@/styles/sub/21-case.shadow.css";
+import { BASE_PATH } from "@/lib/demo";
 
 const SUB_CSS = [
   base,
@@ -44,4 +45,5 @@ const SUB_CSS = [
   caseList,
 ].join("\n");
 
-export default SUB_CSS;
+// 하위 경로 배포(디자인 데모)에서는 그림 주소 앞에 그 경로를 붙인다
+export default BASE_PATH ? SUB_CSS.replaceAll('url("/assets/', `url("${BASE_PATH}/assets/`) : SUB_CSS;

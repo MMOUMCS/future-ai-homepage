@@ -6,6 +6,7 @@
 // - 화면 종류(home/company/sub)를 body[data-pg] 에 적는다 (CSS에서 사용).
 import { createContext, useCallback, useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { stripBasePath } from "@/lib/demo";
 
 const HASH_EVENT = "future:hashchange";
 const COMPANY_SECTIONS = ["vision", "history", "core-business"];
@@ -88,12 +89,14 @@ export function RouteProvider({ children }) {
   const navigate = useCallback(
     (href) => {
       const url = new URL(href, location.href);
-      if (url.pathname === location.pathname && url.search === location.search) {
-        history.pushState(null, "", url.pathname + url.search + url.hash);
+      // 하위 경로 배포(디자인 데모)에서는 주소의 배포 경로를 떼고 비교한다. router.push 는 그 경로를 다시 붙인다.
+      const path = stripBasePath(url.pathname);
+      if (path === stripBasePath(location.pathname) && url.search === location.search) {
+        history.pushState(null, "", location.pathname + url.search + url.hash);
         dispatchEvent(new Event(HASH_EVENT));
-        applyRoute(url.pathname, decodeHash(url.hash), false);
+        applyRoute(path, decodeHash(url.hash), false);
       } else {
-        router.push(url.pathname + url.search + url.hash, { scroll: false });
+        router.push(path + url.search + url.hash, { scroll: false });
       }
     },
     [router],
@@ -116,7 +119,7 @@ export function RouteProvider({ children }) {
     // 뒤로·앞으로 가기에서 경로는 그대로이고 #만 바뀐 경우
     function onPopState() {
       requestAnimationFrame(() => {
-        if (location.pathname === lastPath.current) applyRoute(location.pathname, decodeHash(location.hash), false);
+        if (stripBasePath(location.pathname) === lastPath.current) applyRoute(lastPath.current, decodeHash(location.hash), false);
       });
     }
 
