@@ -124,6 +124,26 @@ main에 머지되면 [`.github/workflows/deploy.yml`](.github/workflows/deploy.y
 
 백엔드 테스트가 실패하면 실행 결과 페이지의 Artifacts에서 `backend-test-report`를 내려받아 원인을 봅니다.
 
+### 디자인 데모 (GitHub Pages)
+
+백엔드 없이 화면만 보여 주는 정적 사이트입니다. main에 푸시하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 `https://<계정>.github.io/<저장소>/`에 배포합니다.
+
+- 데이터: [`frontend/demo/public-api.json`](frontend/demo/public-api.json) — 초기 데이터(Flyway 시드)로 띄운 백엔드의 공개 API 응답을 저장한 값. 공지 5건은 데모용 예시 글입니다.
+- 데모에서 빠지는 기능: 관리자(`/admin`), 문의 전송(누르면 "데모라 전송되지 않는다"는 문구), 팝업, 공지 조회수 증가.
+- 처음 한 번: 저장소 **Settings > Pages > Source**를 **GitHub Actions**로 바꿉니다. 무료 플랜은 공개 저장소에서만 Pages를 쓸 수 있습니다.
+
+```bash
+# 로컬에서 데모 빌드 (결과: frontend/out-demo, 하위 경로 기본값 /future-ai-homepage)
+scripts/demo/build.sh
+# 하위 경로 없이 빌드해 바로 확인
+scripts/demo/build.sh "" && npx serve frontend/out-demo
+
+# 데이터 다시 저장 (백엔드를 띄운 뒤)
+node scripts/demo/snapshot-public-api.mjs http://localhost:8080
+```
+
+빌드 스크립트는 `frontend`를 `frontend/.demo-build`에 복사해 관리자 코드를 빼고, 서버 캐시를 쓰는 `lib/api/server.js`와 저장 값을 읽는 `lib/demoData.js`를 [`scripts/demo/overlay`](scripts/demo/overlay)의 데모용 파일로 바꾼 뒤 `NEXT_PUBLIC_DEMO=1`로 정적 export 합니다 (정적 export는 cacheComponents를 쓸 수 없음). 운영 빌드에는 영향이 없습니다.
+
 ## 환경 변수
 
 | 이름 | 사용처 | 설명 |

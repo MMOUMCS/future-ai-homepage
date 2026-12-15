@@ -5,6 +5,7 @@
 // 스타일은 styles/sub/20-solution.shadow.css (.sl 안에서만 적용).
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { useT } from "@/components/common/Lang";
+import { asset } from "@/lib/demo";
 import NavLink from "@/components/common/NavLink";
 import { useRoute } from "@/components/common/Route";
 import {
@@ -56,7 +57,7 @@ const byFlow = (list) => {
   const rank = (s) => (FLOW.includes(s.slug) ? FLOW.indexOf(s.slug) : FLOW.length);
   return [...list].sort((a, b) => rank(a) - rank(b));
 };
-const imageOf = (s) => s?.image?.url ?? `/assets/images/solution/products/${s?.slug}.png`;
+const imageOf = (s) => s?.image?.url ?? asset(`/assets/images/solution/products/${s?.slug}.png`);
 
 function Next({ href, eb, label }) {
   return (

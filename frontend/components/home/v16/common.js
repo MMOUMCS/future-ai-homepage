@@ -3,9 +3,10 @@
 // 시안 2 v16 메인 공통 조각: 줄바꿈 문구, 숫자 올라가기, 섹션 머리.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useT } from "@/components/common/Lang";
+import { asset } from "@/lib/demo";
 
 /** 사진 기본값 (관리자에서 사진을 올리지 않았을 때) */
-export const PHOTO = (name) => `/assets/images/home/v16/${name}.jpg`;
+export const PHOTO = (name) => asset(`/assets/images/home/v16/${name}.jpg`);
 
 /** "\n" 을 줄바꿈으로. 좁은 화면에서 <br> 을 숨겨도 낱말이 붙지 않도록 앞에 띄어쓰기를 둔다. */
 export function Lines({ text }) {

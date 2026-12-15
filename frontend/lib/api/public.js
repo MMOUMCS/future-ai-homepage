@@ -5,11 +5,12 @@
 // 관리자에서 사진을 올리지 않은 칸은 시안의 기본 그림으로 채운다 (lib/content/designDefaults.js).
 import { connection } from "next/server";
 import * as D from "@/lib/content/designDefaults";
+import { IS_DEMO, asset } from "@/lib/demo";
 import { query } from "./browser";
 import { ApiNotFoundError, backendGet, backendGetFresh, skipPrerenderAtBuild } from "./server";
 
 /** 기본 그림 주소 → 이미지 값 (API Image 와 같은 모양) */
-const designImage = (url, alt = "") => (url ? { id: null, url, width: null, height: null, alt: { ko: alt, en: alt } } : null);
+const designImage = (url, alt = "") => (url ? { id: null, url: asset(url), width: null, height: null, alt: { ko: alt, en: alt } } : null);
 
 /** 404면 null */
 async function getOrNull(path, get = backendGet) {
@@ -138,6 +139,7 @@ export async function getNotice(id) {
 /** GET /api/public/popups (지금 노출할 것만). 팝업은 부가 기능이라 백엔드 오류여도 메인 화면은 그린다. */
 export async function listPopups() {
   // 빌드 중 미리 그리기를 멈추는 신호(connection)는 아래 catch 가 삼키지 않도록 먼저 기다린다
+  if (IS_DEMO) return [];
   await connection();
   try {
     // 노출 기간이 분 단위로 정해지므로 캐시하지 않는다
