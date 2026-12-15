@@ -6,15 +6,15 @@
     },
     "ceoName": {
       "ko": "홍길동",
-      "en": "홍길동"
+      "en": "Gildong Hong"
     },
-    "businessRegNo": "000-00-00000",
+    "businessRegNo": "123-45-67890",
     "tel": "00-0000-0000",
     "fax": "00-0000-0000",
     "contactEmail": "contact@example.com",
     "address": {
-      "ko": "주소 입력 예정",
-      "en": "Address to be added"
+      "ko": "가온시 미래로 123, 퓨처타워 7층 (가상 주소)",
+      "en": "7F Future Tower, 123 Mirae-ro, Gaon City (fictional)"
     },
     "footerSlogan": {
       "ko": "공공의 데이터를, 현장에서 작동하는 AI로.",
@@ -768,8 +768,8 @@
             "ko": "설립일"
           },
           "value": {
-            "ko": "2026.00.00",
-            "en": "2026.00.00"
+            "en": "2016.03.14",
+            "ko": "2016.03.14"
           }
         },
         {
@@ -788,8 +788,8 @@
             "ko": "인력현황"
           },
           "value": {
-            "en": "000",
-            "ko": "000명"
+            "en": "80",
+            "ko": "80명"
           }
         }
       ],
@@ -934,12 +934,12 @@
     },
     "history": {
       "lead": {
-        "en": "Building on 18 years of proven public-sector IT and AI experience at Parent Company, we are advancing as an independent AX specialist.",
-        "ko": "18년간 공공 IT 현장에서 검증된 모회사의 AI 역량을 독립 법인으로 집중해 AX 전문기업으로 도약합니다."
+        "en": "From public data consulting in 2016 to data platforms and generative AI, a decade focused on public-sector AX.",
+        "ko": "2016년 공공 데이터 컨설팅으로 시작해 데이터 플랫폼과 생성형 AI까지, 10년간 공공 AX 한 길을 걸어왔습니다."
       },
       "title": {
-        "en": "Our History — From Parent Company to FUTURE AI",
-        "ko": "연혁 — 모회사에서 퓨처AI로"
+        "en": "Our History — Since 2016",
+        "ko": "연혁 — 2016년부터 지금까지"
       },
       "eyebrow": {
         "en": "History & Organization",
@@ -1492,123 +1492,218 @@
   ],
   "/api/public/company/history": [
     {
-      "id": 1,
-      "year": 2008,
+      "id": 29,
+      "year": 2016,
       "title": {
-        "ko": "모회사 설립",
-        "en": "Parent Company Founded"
+        "ko": "회사 설립",
+        "en": "Company Founded"
       },
       "items": [
         {
-          "ko": "모회사 설립",
-          "en": "Parent company established"
+          "ko": "(주)퓨처에이아이 설립",
+          "en": "FUTURE AI founded"
         },
         {
-          "ko": "공공 IT 서비스 사업 개시",
-          "en": "Launch of public-sector IT services"
+          "ko": "공공 데이터 분석 컨설팅 사업 개시",
+          "en": "Launched public data analytics consulting"
         }
       ],
       "image": null
     },
     {
-      "id": 2,
-      "year": 2021,
+      "id": 30,
+      "year": 2017,
       "title": {
-        "ko": "AI 연구 기반",
-        "en": "AI Research Foundation"
+        "ko": "데이터 사업 시작",
+        "en": "Data Business Launch"
+      },
+      "items": [
+        {
+          "ko": "가온시 공공데이터 개방 플랫폼 구축",
+          "en": "Built Gaon City open data platform"
+        },
+        {
+          "ko": "벤처기업 인증",
+          "en": "Certified as a venture company"
+        }
+      ],
+      "image": null
+    },
+    {
+      "id": 31,
+      "year": 2018,
+      "title": {
+        "ko": "연구소 설립",
+        "en": "R&D Center"
       },
       "items": [
         {
           "ko": "AI·빅데이터 기업부설연구소 설립",
-          "en": "Establishment of an in-house AI and Big Data research institute"
+          "en": "Opened corporate AI & Big Data R&D center"
         },
         {
-          "ko": "AI 데이터 사업 본격화",
-          "en": "Expansion of AI data business"
+          "ko": "데이터 품질 진단 특허 2건 등록",
+          "en": "Registered 2 patents on data quality diagnostics"
         }
       ],
       "image": null
     },
     {
-      "id": 3,
+      "id": 32,
+      "year": 2019,
+      "title": {
+        "ko": "첫 AI 사업",
+        "en": "First AI Project"
+      },
+      "items": [
+        {
+          "ko": "하람도 민원 분류 AI 시범사업 수행",
+          "en": "Delivered Haram Province complaint classification AI pilot"
+        },
+        {
+          "ko": "직원 30명 돌파",
+          "en": "Exceeded 30 employees"
+        }
+      ],
+      "image": null
+    },
+    {
+      "id": 33,
+      "year": 2020,
+      "title": {
+        "ko": "제품 출시",
+        "en": "Product Launch"
+      },
+      "items": [
+        {
+          "ko": "데이터 수집 솔루션 FLUX 1.0 출시",
+          "en": "Released FLUX 1.0 data collection solution"
+        },
+        {
+          "ko": "GS인증 1등급 획득",
+          "en": "Obtained GS certification (Grade 1)"
+        }
+      ],
+      "image": null
+    },
+    {
+      "id": 34,
+      "year": 2021,
+      "title": {
+        "ko": "플랫폼 확장",
+        "en": "Platform Expansion"
+      },
+      "items": [
+        {
+          "ko": "ATLAS·PRISM 출시로 데이터 제품군 구성",
+          "en": "Completed data suite with ATLAS and PRISM"
+        },
+        {
+          "ko": "미르시 교통 빅데이터 플랫폼 구축",
+          "en": "Built Mir City traffic big data platform"
+        }
+      ],
+      "image": null
+    },
+    {
+      "id": 35,
+      "year": 2022,
+      "title": {
+        "ko": "성장",
+        "en": "Growth"
+      },
+      "items": [
+        {
+          "ko": "매출 50억 원 달성",
+          "en": "Reached KRW 5 billion in revenue"
+        },
+        {
+          "ko": "한결데이터진흥원 AI 학습데이터 구축 사업 수주",
+          "en": "Won Hangyeol Data Agency AI training data project"
+        }
+      ],
+      "image": null
+    },
+    {
+      "id": 36,
       "year": 2023,
       "title": {
-        "ko": "AI 교육 플랫폼",
-        "en": "AI Education Platform"
+        "ko": "생성형 AI",
+        "en": "Generative AI"
       },
       "items": [
         {
-          "ko": "AI 교육 플랫폼 공동 구축",
-          "en": "Joint development of an AI education platform"
+          "ko": "문서 근거 검색 SCOUT 출시",
+          "en": "Released SCOUT document-grounded search"
+        },
+        {
+          "ko": "다온시 생성형 AI 민원 상담 실증",
+          "en": "Generative AI civil service PoC for Daon City"
+        },
+        {
+          "ko": "AI 혁신 기업 장관 표창",
+          "en": "Ministerial award for AI innovation"
         }
       ],
       "image": null
     },
     {
-      "id": 4,
+      "id": 37,
       "year": 2024,
       "title": {
-        "ko": "생성형 AI 실증",
-        "en": "Generative AI Proof of Concept"
+        "ko": "LLM 제품군",
+        "en": "LLM Suite"
       },
       "items": [
         {
-          "ko": "공공 행정분야 생성형 AI 실증",
-          "en": "Generative AI proof of concept for public administration"
+          "ko": "업무 특화 LLM SAGE, LLMOps PILOT 출시",
+          "en": "Released SAGE domain LLM and PILOT LLMOps"
         },
         {
-          "ko": "교육 분야 학습데이터 체계",
-          "en": "Learning data framework for education"
-        },
-        {
-          "ko": "AI 기술 부문 대상 수상",
-          "en": "Recipient of the AI Technology Award"
+          "ko": "누리보건정보원 의료 문서 AI 구축",
+          "en": "Built medical document AI for Nuri Health Information Institute"
         }
       ],
       "image": null
     },
     {
-      "id": 5,
+      "id": 38,
       "year": 2025,
       "title": {
-        "ko": "공공 AX 확산",
-        "en": "Expansion of Public-Sector AX"
+        "ko": "통합 브랜드",
+        "en": "Unified Brand"
       },
       "items": [
         {
-          "ko": "입법 빅데이터 플랫폼",
-          "en": "Legislative Big Data Platform"
+          "ko": "8개 제품을 FUTURE AI SUITE로 통합",
+          "en": "Unified 8 products as FUTURE AI SUITE"
         },
         {
-          "ko": "재판업무 지원 AI 플랫폼",
-          "en": "AI platform supporting judicial operations"
-        },
-        {
-          "ko": "지자체 생성형 AI · 공공AX 지원",
-          "en": "Generative AI and public-sector AX support for a provincial government"
+          "ko": "매출 120억 원, 직원 80명",
+          "en": "KRW 12 billion revenue, 80 employees"
         }
       ],
       "image": null
     },
     {
-      "id": 6,
+      "id": 39,
       "year": 2026,
       "title": {
-        "ko": "퓨처AI 출범",
-        "en": "FUTURE AI Launches"
+        "ko": "공공 AX 확산",
+        "en": "Public AX Expansion"
       },
       "items": [
         {
-          "ko": "AI·빅데이터·AX사업본부 분사",
-          "en": "Spin-off of the AI, Big Data, and AX divisions"
+          "ko": "누적 수행 프로젝트 300건 돌파",
+          "en": "Surpassed 300 completed projects"
         },
         {
-          "ko": "AX SOLUTIONS 5종 사업화",
-          "en": "Commercialization of five AX solutions"
+          "ko": "하람도 전 부서 생성형 AI 업무 도입",
+          "en": "Rolled out generative AI across Haram Province offices"
         },
         {
-          "ko": "공공기관 생성형 AI 시스템 구축",
-          "en": "Implementation of a public-agency generative AI system"
+          "ko": "특허·인증 12건 보유",
+          "en": "Holding 12 patents and certifications"
         }
       ],
       "image": null
@@ -4027,21 +4122,83 @@
   ],
   "/api/public/cases?category=si": [
     {
-      "id": 10,
+      "id": 53,
       "categoryCode": "si",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "나래복지재단",
+        "en": "Narae Welfare Foundation"
+      },
       "title": {
-        "ko": "[예시] 데이터 플랫폼 운영·유지관리",
-        "en": "[예시] 데이터 플랫폼 운영·유지관리"
+        "ko": "복지 서비스 통합 관리 시스템 구축",
+        "en": "Integrated welfare service management system"
       },
       "summary": {
-        "ko": "수집·변환·적재 자동화 및 운영 용역",
-        "en": "수집·변환·적재 자동화 및 운영 용역"
+        "ko": "대상자 관리·지원 이력 통합과 운영",
+        "en": "Unified beneficiary and support records"
+      },
+      "description": {
+        "ko": "흩어져 있던 5개 복지 시스템을 하나로 합치고 대상자별 지원 이력을 한 화면에서 보도록 했습니다.",
+        "en": "Merged five welfare systems into one beneficiary view."
+      },
+      "period": {
+        "ko": "2025.07 ~ 2026.08",
+        "en": "Jul 2025 – Aug 2026"
+      },
+      "field": {
+        "ko": "사회복지",
+        "en": "Social welfare"
+      },
+      "image": null,
+      "major": true,
+      "solutions": [
+        {
+          "id": 8,
+          "slug": "gate",
+          "name": "GATE",
+          "groupCode": "SERVICE",
+          "function": {
+            "ko": "API 게이트웨이",
+            "en": "API 게이트웨이"
+          }
+        },
+        {
+          "id": 2,
+          "slug": "atlas",
+          "name": "ATLAS",
+          "groupCode": "DATA",
+          "function": {
+            "ko": "메타데이터·카탈로그 관리",
+            "en": "메타데이터·카탈로그 관리"
+          }
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "categoryCode": "si",
+      "year": 2024,
+      "client": {
+        "ko": "가온시청",
+        "en": "Gaon City Hall"
+      },
+      "title": {
+        "ko": "스마트도시 통합 플랫폼 운영·유지관리",
+        "en": "Smart city platform operation & maintenance"
+      },
+      "summary": {
+        "ko": "도시 데이터 플랫폼 3개년 운영",
+        "en": "3-year platform operation"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2022.01 ~ 2024.12 (36개월)",
+        "en": "Jan 2022 – Dec 2024 (36 months)"
+      },
+      "field": {
+        "ko": "스마트도시",
+        "en": "Smart city"
+      },
       "image": null,
       "major": false,
       "solutions": [
@@ -4056,37 +4213,6 @@
           }
         },
         {
-          "id": 1,
-          "slug": "flux",
-          "name": "FLUX",
-          "groupCode": "DATA",
-          "function": {
-            "ko": "데이터 수집·작업 관리",
-            "en": "데이터 수집·작업 관리"
-          }
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "categoryCode": "si",
-      "year": 2025,
-      "client": null,
-      "title": {
-        "ko": "[예시] 업무 시스템 API 연계 구축",
-        "en": "[예시] 업무 시스템 API 연계 구축"
-      },
-      "summary": {
-        "ko": "업무 시스템과 데이터·AI 서비스 연계",
-        "en": "업무 시스템과 데이터·AI 서비스 연계"
-      },
-      "description": null,
-      "period": null,
-      "field": null,
-      "image": null,
-      "major": false,
-      "solutions": [
-        {
           "id": 8,
           "slug": "gate",
           "name": "GATE",
@@ -4099,21 +4225,59 @@
       ]
     },
     {
-      "id": 12,
+      "id": 55,
       "categoryCode": "si",
-      "year": 2024,
-      "client": null,
+      "year": 2022,
+      "client": {
+        "ko": "윤슬문화재단",
+        "en": "Yunseul Cultural Foundation"
+      },
       "title": {
-        "ko": "[예시] 정보시스템 고도화",
-        "en": "[예시] 정보시스템 고도화"
+        "ko": "디지털 아카이브 시스템 구축",
+        "en": "Digital archive system"
       },
       "summary": {
-        "ko": "기존 시스템 데이터 연계 및 기능 개선",
-        "en": "기존 시스템 데이터 연계 및 기능 개선"
+        "ko": "소장품 12만 점 디지털 아카이브와 검색 서비스",
+        "en": "Archive and search for 120k items"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2022.03 ~ 2022.12",
+        "en": "Mar – Dec 2022"
+      },
+      "field": {
+        "ko": "문화",
+        "en": "Culture"
+      },
+      "image": null,
+      "major": false,
+      "solutions": []
+    },
+    {
+      "id": 56,
+      "categoryCode": "si",
+      "year": 2017,
+      "client": {
+        "ko": "가온시청",
+        "en": "Gaon City Hall"
+      },
+      "title": {
+        "ko": "공공데이터 개방 플랫폼 구축",
+        "en": "Open data platform"
+      },
+      "summary": {
+        "ko": "시 보유 데이터 개방 포털 구축",
+        "en": "Open data portal for city datasets"
+      },
+      "description": null,
+      "period": {
+        "ko": "2017.04 ~ 2017.12",
+        "en": "Apr – Dec 2017"
+      },
+      "field": {
+        "ko": "공공데이터",
+        "en": "Open data"
+      },
       "image": null,
       "major": false,
       "solutions": []
@@ -4121,21 +4285,33 @@
   ],
   "/api/public/cases?category=genai": [
     {
-      "id": 1,
+      "id": 45,
       "categoryCode": "genai",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
       "title": {
-        "ko": "[예시] 생성형 AI 서비스 구축",
-        "en": "[예시] 생성형 AI 서비스 구축"
+        "ko": "전 부서 생성형 AI 업무 지원 시스템 구축",
+        "en": "Generative AI work assistant for all departments"
       },
       "summary": {
-        "ko": "기관 내부 규정 기반 질의응답 서비스 구축",
-        "en": "기관 내부 규정 기반 질의응답 서비스 구축"
+        "ko": "규정·지침 문서 기반 질의응답과 보고서 초안 작성 지원",
+        "en": "Q&A on regulations and report drafting"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "도청 내부 규정 4만 건을 근거로 답하는 업무 도우미를 구축하고, 부서별 보고서 초안 작성 기능을 제공했습니다.",
+        "en": "Built an assistant grounded in 40,000 internal regulations with report drafting for each department."
+      },
+      "period": {
+        "ko": "2025.09 ~ 2026.06",
+        "en": "Sep 2025 – Jun 2026"
+      },
+      "field": {
+        "ko": "행정 업무",
+        "en": "Public administration"
+      },
       "image": null,
       "major": true,
       "solutions": [
@@ -4172,23 +4348,35 @@
       ]
     },
     {
-      "id": 2,
+      "id": 46,
       "categoryCode": "genai",
       "year": 2025,
-      "client": null,
+      "client": {
+        "ko": "누리보건정보원",
+        "en": "Nuri Health Information Institute"
+      },
       "title": {
-        "ko": "[예시] 생성형 AI 플랫폼 구축 컨설팅",
-        "en": "[예시] 생성형 AI 플랫폼 구축 컨설팅"
+        "ko": "의료 심사 문서 검색 AI 구축",
+        "en": "Medical review document search AI"
       },
       "summary": {
-        "ko": "생성형 AI 플랫폼 구축 범위와 아키텍처 설계",
-        "en": "생성형 AI 플랫폼 구축 범위와 아키텍처 설계"
+        "ko": "심사 기준 문서 근거 검색과 요약",
+        "en": "Grounded search and summaries of review criteria"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "심사 기준과 판례성 문서를 근거로 찾아 요약하는 검색 서비스를 구축해 심사 담당자의 검토 시간을 줄였습니다.",
+        "en": "Built a grounded search service that cut reviewers' research time."
+      },
+      "period": {
+        "ko": "2025.03 ~ 2025.12",
+        "en": "Mar – Dec 2025"
+      },
+      "field": {
+        "ko": "보건·의료",
+        "en": "Healthcare"
+      },
       "image": null,
-      "major": false,
+      "major": true,
       "solutions": [
         {
           "id": 5,
@@ -4198,6 +4386,59 @@
           "function": {
             "ko": "문서 기반 검색 증강 생성(RAG)",
             "en": "문서 기반 검색 증강 생성(RAG)"
+          }
+        },
+        {
+          "id": 6,
+          "slug": "sage",
+          "name": "SAGE",
+          "groupCode": "AI",
+          "function": {
+            "ko": "업무 특화 LLM 모델",
+            "en": "업무 특화 LLM 모델"
+          }
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "categoryCode": "genai",
+      "year": 2024,
+      "client": {
+        "ko": "다온시청",
+        "en": "Daon City Hall"
+      },
+      "title": {
+        "ko": "생성형 AI 민원 상담 서비스",
+        "en": "Generative AI civil complaint assistant"
+      },
+      "summary": {
+        "ko": "민원 답변 초안 자동 작성과 상담 이력 분석",
+        "en": "Draft replies and analyze consultation history"
+      },
+      "description": {
+        "ko": "민원 유형을 분류하고 관련 법령을 근거로 답변 초안을 만들어 담당자가 검토 후 발송하도록 했습니다.",
+        "en": "Classified complaints and drafted law-grounded replies for staff review."
+      },
+      "period": {
+        "ko": "2024.04 ~ 2024.12",
+        "en": "Apr – Dec 2024"
+      },
+      "field": {
+        "ko": "민원 행정",
+        "en": "Civil service"
+      },
+      "image": null,
+      "major": false,
+      "solutions": [
+        {
+          "id": 6,
+          "slug": "sage",
+          "name": "SAGE",
+          "groupCode": "AI",
+          "function": {
+            "ko": "업무 특화 LLM 모델",
+            "en": "업무 특화 LLM 모델"
           }
         },
         {
@@ -4213,42 +4454,41 @@
       ]
     },
     {
-      "id": 3,
+      "id": 48,
       "categoryCode": "genai",
-      "year": 2025,
-      "client": null,
+      "year": 2023,
+      "client": {
+        "ko": "라온교통공사",
+        "en": "Raon Transit Corporation"
+      },
       "title": {
-        "ko": "[예시] 업무 특화 LLM 개발",
-        "en": "[예시] 업무 특화 LLM 개발"
+        "ko": "사내 지식 검색 챗봇 실증",
+        "en": "Internal knowledge chatbot PoC"
       },
       "summary": {
-        "ko": "업무 데이터 기반 모델 추가 학습 및 독립 평가",
-        "en": "업무 데이터 기반 모델 추가 학습 및 독립 평가"
+        "ko": "정비 매뉴얼 기반 질의응답 실증",
+        "en": "Q&A PoC on maintenance manuals"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2023.06 ~ 2023.11",
+        "en": "Jun – Nov 2023"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
       "image": null,
-      "major": true,
+      "major": false,
       "solutions": [
         {
-          "id": 6,
-          "slug": "sage",
-          "name": "SAGE",
+          "id": 5,
+          "slug": "scout",
+          "name": "SCOUT",
           "groupCode": "AI",
           "function": {
-            "ko": "업무 특화 LLM 모델",
-            "en": "업무 특화 LLM 모델"
-          }
-        },
-        {
-          "id": 7,
-          "slug": "pilot",
-          "name": "PILOT",
-          "groupCode": "AI",
-          "function": {
-            "ko": "LLM 배포·운영 관리(LLMOps)",
-            "en": "LLM 배포·운영 관리(LLMOps)"
+            "ko": "문서 기반 검색 증강 생성(RAG)",
+            "en": "문서 기반 검색 증강 생성(RAG)"
           }
         }
       ]
@@ -4256,21 +4496,33 @@
   ],
   "/api/public/cases?category=aidata": [
     {
-      "id": 4,
+      "id": 49,
       "categoryCode": "aidata",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "한결데이터진흥원",
+        "en": "Hangyeol Data Promotion Agency"
+      },
       "title": {
-        "ko": "[예시] AI 학습데이터 구축",
-        "en": "[예시] AI 학습데이터 구축"
+        "ko": "공공 문서 AI 학습데이터 구축",
+        "en": "Public document AI training dataset"
       },
       "summary": {
-        "ko": "수집·정제·가공·품질관리 및 학습데이터셋 납품",
-        "en": "수집·정제·가공·품질관리 및 학습데이터셋 납품"
+        "ko": "문서 50만 건 수집·정제·라벨링 및 품질 검수",
+        "en": "Collected, cleaned and labeled 500k documents"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "공공 문서 50만 건을 수집하고 정제·가공해 학습데이터셋으로 납품했으며, 품질 검사 통과율 99.2%를 달성했습니다.",
+        "en": "Delivered a 500k-document dataset with a 99.2% quality pass rate."
+      },
+      "period": {
+        "ko": "2026.02 ~ 2026.11",
+        "en": "Feb – Nov 2026"
+      },
+      "field": {
+        "ko": "AI 데이터",
+        "en": "AI data"
+      },
       "image": null,
       "major": true,
       "solutions": [
@@ -4297,23 +4549,35 @@
       ]
     },
     {
-      "id": 5,
+      "id": 50,
       "categoryCode": "aidata",
       "year": 2025,
-      "client": null,
+      "client": {
+        "ko": "미르시청",
+        "en": "Mir City Hall"
+      },
       "title": {
-        "ko": "[예시] 빅데이터 플랫폼 구축 1단계",
-        "en": "[예시] 빅데이터 플랫폼 구축 1단계"
+        "ko": "교통 빅데이터 플랫폼 고도화",
+        "en": "Traffic big data platform upgrade"
       },
       "summary": {
-        "ko": "이기종 데이터 통합 및 분석 환경 구성",
-        "en": "이기종 데이터 통합 및 분석 환경 구성"
+        "ko": "실시간 교통 데이터 수집·분석 체계 고도화",
+        "en": "Upgraded real-time traffic data pipeline"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "교차로 1,200곳의 실시간 신호·통행 데이터를 수집해 혼잡 예측 대시보드를 제공했습니다.",
+        "en": "Collected live data from 1,200 intersections for congestion forecasting."
+      },
+      "period": {
+        "ko": "2025.01 ~ 2025.10",
+        "en": "Jan – Oct 2025"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
       "image": null,
-      "major": false,
+      "major": true,
       "solutions": [
         {
           "id": 1,
@@ -4348,21 +4612,30 @@
       ]
     },
     {
-      "id": 6,
+      "id": 51,
       "categoryCode": "aidata",
-      "year": 2024,
-      "client": null,
+      "year": 2023,
+      "client": {
+        "ko": "온새미환경연구원",
+        "en": "Onsaemi Environmental Research Institute"
+      },
       "title": {
-        "ko": "[예시] 데이터 품질관리 체계 구축",
-        "en": "[예시] 데이터 품질관리 체계 구축"
+        "ko": "대기질 센서 데이터 품질 진단",
+        "en": "Air quality sensor data quality audit"
       },
       "summary": {
-        "ko": "품질 규칙 수립 및 점검 자동화",
-        "en": "품질 규칙 수립 및 점검 자동화"
+        "ko": "센서 데이터 이상치 탐지와 품질 지표 관리",
+        "en": "Outlier detection and quality metrics"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2023.03 ~ 2023.09",
+        "en": "Mar – Sep 2023"
+      },
+      "field": {
+        "ko": "환경",
+        "en": "Environment"
+      },
       "image": null,
       "major": false,
       "solutions": [
@@ -4374,6 +4647,46 @@
           "function": {
             "ko": "데이터 품질 진단",
             "en": "데이터 품질 진단"
+          }
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "categoryCode": "aidata",
+      "year": 2021,
+      "client": {
+        "ko": "미르시청",
+        "en": "Mir City Hall"
+      },
+      "title": {
+        "ko": "교통 빅데이터 플랫폼 구축",
+        "en": "Traffic big data platform"
+      },
+      "summary": {
+        "ko": "교통 데이터 통합 수집·적재 플랫폼 구축",
+        "en": "Integrated traffic data platform"
+      },
+      "description": null,
+      "period": {
+        "ko": "2021.02 ~ 2021.12",
+        "en": "Feb – Dec 2021"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
+      "image": null,
+      "major": false,
+      "solutions": [
+        {
+          "id": 1,
+          "slug": "flux",
+          "name": "FLUX",
+          "groupCode": "DATA",
+          "function": {
+            "ko": "데이터 수집·작업 관리",
+            "en": "데이터 수집·작업 관리"
           }
         },
         {
@@ -4391,61 +4704,131 @@
   ],
   "/api/public/cases?category=ax": [
     {
-      "id": 7,
+      "id": 57,
       "categoryCode": "ax",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "새솔군청",
+        "en": "Saesol County Office"
+      },
       "title": {
-        "ko": "[예시] 정보화전략계획(ISP) 수립",
-        "en": "[예시] 정보화전략계획(ISP) 수립"
+        "ko": "AI 전환(AX) 중장기 전략 수립",
+        "en": "AI transformation (AX) master plan"
       },
       "summary": {
-        "ko": "데이터 플랫폼 중심 정보화 로드맵 수립",
-        "en": "데이터 플랫폼 중심 정보화 로드맵 수립"
+        "ko": "업무 진단과 AI 도입 우선순위·로드맵 수립",
+        "en": "Process assessment and AI roadmap"
+      },
+      "description": {
+        "ko": "군청 42개 업무를 진단해 AI 도입 효과가 큰 과제 12개를 고르고 3개년 실행 계획을 세웠습니다.",
+        "en": "Assessed 42 processes, selected 12 AI initiatives and a 3-year plan."
+      },
+      "period": {
+        "ko": "2026.01 ~ 2026.06",
+        "en": "Jan – Jun 2026"
+      },
+      "field": {
+        "ko": "정보화 전략",
+        "en": "IT strategy"
+      },
+      "image": null,
+      "major": true,
+      "solutions": [
+        {
+          "id": 6,
+          "slug": "sage",
+          "name": "SAGE",
+          "groupCode": "AI",
+          "function": {
+            "ko": "업무 특화 LLM 모델",
+            "en": "업무 특화 LLM 모델"
+          }
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "categoryCode": "ax",
+      "year": 2024,
+      "client": {
+        "ko": "별솔기상정보센터",
+        "en": "Byeolsol Weather Information Center"
+      },
+      "title": {
+        "ko": "기상 데이터 활용 정보화전략계획(ISP)",
+        "en": "Weather data ISP"
+      },
+      "summary": {
+        "ko": "기상 데이터 플랫폼 중심 정보화 로드맵",
+        "en": "Roadmap centered on a weather data platform"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2024.05 ~ 2024.10",
+        "en": "May – Oct 2024"
+      },
+      "field": {
+        "ko": "기상",
+        "en": "Meteorology"
+      },
       "image": null,
       "major": false,
       "solutions": []
     },
     {
-      "id": 8,
+      "id": 59,
       "categoryCode": "ax",
-      "year": 2025,
-      "client": null,
+      "year": 2022,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
       "title": {
-        "ko": "[예시] 정보시스템 마스터플랜(ISMP) 수립",
-        "en": "[예시] 정보시스템 마스터플랜(ISMP) 수립"
+        "ko": "데이터 기반 행정 혁신 컨설팅",
+        "en": "Data-driven administration consulting"
       },
       "summary": {
-        "ko": "AI 도입 대상 업무 도출 및 구축 범위 설계",
-        "en": "AI 도입 대상 업무 도출 및 구축 범위 설계"
+        "ko": "부서별 데이터 활용 수준 진단과 개선안",
+        "en": "Data maturity assessment and plan"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2022.06 ~ 2022.11",
+        "en": "Jun – Nov 2022"
+      },
+      "field": {
+        "ko": "업무혁신",
+        "en": "Process innovation"
+      },
       "image": null,
-      "major": true,
+      "major": false,
       "solutions": []
     },
     {
-      "id": 9,
+      "id": 60,
       "categoryCode": "ax",
-      "year": 2025,
-      "client": null,
+      "year": 2019,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
       "title": {
-        "ko": "[예시] AX 업무혁신 컨설팅",
-        "en": "[예시] AX 업무혁신 컨설팅"
+        "ko": "민원 분류 AI 시범사업",
+        "en": "Complaint classification AI pilot"
       },
       "summary": {
-        "ko": "업무 분석 및 단계별 AI 도입 계획 수립",
-        "en": "업무 분석 및 단계별 AI 도입 계획 수립"
+        "ko": "민원 자동 분류 모델 실증과 확산 방안",
+        "en": "Pilot and rollout plan"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2019.05 ~ 2019.12",
+        "en": "May – Dec 2019"
+      },
+      "field": {
+        "ko": "민원 행정",
+        "en": "Civil service"
+      },
       "image": null,
       "major": false,
       "solutions": []
@@ -4453,21 +4836,33 @@
   ],
   "/api/public/cases": [
     {
-      "id": 1,
+      "id": 45,
       "categoryCode": "genai",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
       "title": {
-        "ko": "[예시] 생성형 AI 서비스 구축",
-        "en": "[예시] 생성형 AI 서비스 구축"
+        "ko": "전 부서 생성형 AI 업무 지원 시스템 구축",
+        "en": "Generative AI work assistant for all departments"
       },
       "summary": {
-        "ko": "기관 내부 규정 기반 질의응답 서비스 구축",
-        "en": "기관 내부 규정 기반 질의응답 서비스 구축"
+        "ko": "규정·지침 문서 기반 질의응답과 보고서 초안 작성 지원",
+        "en": "Q&A on regulations and report drafting"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "도청 내부 규정 4만 건을 근거로 답하는 업무 도우미를 구축하고, 부서별 보고서 초안 작성 기능을 제공했습니다.",
+        "en": "Built an assistant grounded in 40,000 internal regulations with report drafting for each department."
+      },
+      "period": {
+        "ko": "2025.09 ~ 2026.06",
+        "en": "Sep 2025 – Jun 2026"
+      },
+      "field": {
+        "ko": "행정 업무",
+        "en": "Public administration"
+      },
       "image": null,
       "major": true,
       "solutions": [
@@ -4504,21 +4899,33 @@
       ]
     },
     {
-      "id": 4,
+      "id": 49,
       "categoryCode": "aidata",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "한결데이터진흥원",
+        "en": "Hangyeol Data Promotion Agency"
+      },
       "title": {
-        "ko": "[예시] AI 학습데이터 구축",
-        "en": "[예시] AI 학습데이터 구축"
+        "ko": "공공 문서 AI 학습데이터 구축",
+        "en": "Public document AI training dataset"
       },
       "summary": {
-        "ko": "수집·정제·가공·품질관리 및 학습데이터셋 납품",
-        "en": "수집·정제·가공·품질관리 및 학습데이터셋 납품"
+        "ko": "문서 50만 건 수집·정제·라벨링 및 품질 검수",
+        "en": "Collected, cleaned and labeled 500k documents"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "공공 문서 50만 건을 수집하고 정제·가공해 학습데이터셋으로 납품했으며, 품질 검사 통과율 99.2%를 달성했습니다.",
+        "en": "Delivered a 500k-document dataset with a 99.2% quality pass rate."
+      },
+      "period": {
+        "ko": "2026.02 ~ 2026.11",
+        "en": "Feb – Nov 2026"
+      },
+      "field": {
+        "ko": "AI 데이터",
+        "en": "AI data"
+      },
       "image": null,
       "major": true,
       "solutions": [
@@ -4545,95 +4952,36 @@
       ]
     },
     {
-      "id": 7,
-      "categoryCode": "ax",
-      "year": 2026,
-      "client": null,
-      "title": {
-        "ko": "[예시] 정보화전략계획(ISP) 수립",
-        "en": "[예시] 정보화전략계획(ISP) 수립"
-      },
-      "summary": {
-        "ko": "데이터 플랫폼 중심 정보화 로드맵 수립",
-        "en": "데이터 플랫폼 중심 정보화 로드맵 수립"
-      },
-      "description": null,
-      "period": null,
-      "field": null,
-      "image": null,
-      "major": false,
-      "solutions": []
-    },
-    {
-      "id": 10,
+      "id": 53,
       "categoryCode": "si",
       "year": 2026,
-      "client": null,
+      "client": {
+        "ko": "나래복지재단",
+        "en": "Narae Welfare Foundation"
+      },
       "title": {
-        "ko": "[예시] 데이터 플랫폼 운영·유지관리",
-        "en": "[예시] 데이터 플랫폼 운영·유지관리"
+        "ko": "복지 서비스 통합 관리 시스템 구축",
+        "en": "Integrated welfare service management system"
       },
       "summary": {
-        "ko": "수집·변환·적재 자동화 및 운영 용역",
-        "en": "수집·변환·적재 자동화 및 운영 용역"
+        "ko": "대상자 관리·지원 이력 통합과 운영",
+        "en": "Unified beneficiary and support records"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "흩어져 있던 5개 복지 시스템을 하나로 합치고 대상자별 지원 이력을 한 화면에서 보도록 했습니다.",
+        "en": "Merged five welfare systems into one beneficiary view."
+      },
+      "period": {
+        "ko": "2025.07 ~ 2026.08",
+        "en": "Jul 2025 – Aug 2026"
+      },
+      "field": {
+        "ko": "사회복지",
+        "en": "Social welfare"
+      },
       "image": null,
-      "major": false,
+      "major": true,
       "solutions": [
-        {
-          "id": 4,
-          "slug": "relay",
-          "name": "RELAY",
-          "groupCode": "DATA",
-          "function": {
-            "ko": "데이터 파이프라인 관리",
-            "en": "데이터 파이프라인 관리"
-          }
-        },
-        {
-          "id": 1,
-          "slug": "flux",
-          "name": "FLUX",
-          "groupCode": "DATA",
-          "function": {
-            "ko": "데이터 수집·작업 관리",
-            "en": "데이터 수집·작업 관리"
-          }
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "categoryCode": "genai",
-      "year": 2025,
-      "client": null,
-      "title": {
-        "ko": "[예시] 생성형 AI 플랫폼 구축 컨설팅",
-        "en": "[예시] 생성형 AI 플랫폼 구축 컨설팅"
-      },
-      "summary": {
-        "ko": "생성형 AI 플랫폼 구축 범위와 아키텍처 설계",
-        "en": "생성형 AI 플랫폼 구축 범위와 아키텍처 설계"
-      },
-      "description": null,
-      "period": null,
-      "field": null,
-      "image": null,
-      "major": false,
-      "solutions": [
-        {
-          "id": 5,
-          "slug": "scout",
-          "name": "SCOUT",
-          "groupCode": "AI",
-          "function": {
-            "ko": "문서 기반 검색 증강 생성(RAG)",
-            "en": "문서 기반 검색 증강 생성(RAG)"
-          }
-        },
         {
           "id": 8,
           "slug": "gate",
@@ -4643,25 +4991,47 @@
             "ko": "API 게이트웨이",
             "en": "API 게이트웨이"
           }
+        },
+        {
+          "id": 2,
+          "slug": "atlas",
+          "name": "ATLAS",
+          "groupCode": "DATA",
+          "function": {
+            "ko": "메타데이터·카탈로그 관리",
+            "en": "메타데이터·카탈로그 관리"
+          }
         }
       ]
     },
     {
-      "id": 3,
-      "categoryCode": "genai",
-      "year": 2025,
-      "client": null,
+      "id": 57,
+      "categoryCode": "ax",
+      "year": 2026,
+      "client": {
+        "ko": "새솔군청",
+        "en": "Saesol County Office"
+      },
       "title": {
-        "ko": "[예시] 업무 특화 LLM 개발",
-        "en": "[예시] 업무 특화 LLM 개발"
+        "ko": "AI 전환(AX) 중장기 전략 수립",
+        "en": "AI transformation (AX) master plan"
       },
       "summary": {
-        "ko": "업무 데이터 기반 모델 추가 학습 및 독립 평가",
-        "en": "업무 데이터 기반 모델 추가 학습 및 독립 평가"
+        "ko": "업무 진단과 AI 도입 우선순위·로드맵 수립",
+        "en": "Process assessment and AI roadmap"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "군청 42개 업무를 진단해 AI 도입 효과가 큰 과제 12개를 고르고 3개년 실행 계획을 세웠습니다.",
+        "en": "Assessed 42 processes, selected 12 AI initiatives and a 3-year plan."
+      },
+      "period": {
+        "ko": "2026.01 ~ 2026.06",
+        "en": "Jan – Jun 2026"
+      },
+      "field": {
+        "ko": "정보화 전략",
+        "en": "IT strategy"
+      },
       "image": null,
       "major": true,
       "solutions": [
@@ -4674,37 +5044,92 @@
             "ko": "업무 특화 LLM 모델",
             "en": "업무 특화 LLM 모델"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "categoryCode": "genai",
+      "year": 2025,
+      "client": {
+        "ko": "누리보건정보원",
+        "en": "Nuri Health Information Institute"
+      },
+      "title": {
+        "ko": "의료 심사 문서 검색 AI 구축",
+        "en": "Medical review document search AI"
+      },
+      "summary": {
+        "ko": "심사 기준 문서 근거 검색과 요약",
+        "en": "Grounded search and summaries of review criteria"
+      },
+      "description": {
+        "ko": "심사 기준과 판례성 문서를 근거로 찾아 요약하는 검색 서비스를 구축해 심사 담당자의 검토 시간을 줄였습니다.",
+        "en": "Built a grounded search service that cut reviewers' research time."
+      },
+      "period": {
+        "ko": "2025.03 ~ 2025.12",
+        "en": "Mar – Dec 2025"
+      },
+      "field": {
+        "ko": "보건·의료",
+        "en": "Healthcare"
+      },
+      "image": null,
+      "major": true,
+      "solutions": [
         {
-          "id": 7,
-          "slug": "pilot",
-          "name": "PILOT",
+          "id": 5,
+          "slug": "scout",
+          "name": "SCOUT",
           "groupCode": "AI",
           "function": {
-            "ko": "LLM 배포·운영 관리(LLMOps)",
-            "en": "LLM 배포·운영 관리(LLMOps)"
+            "ko": "문서 기반 검색 증강 생성(RAG)",
+            "en": "문서 기반 검색 증강 생성(RAG)"
+          }
+        },
+        {
+          "id": 6,
+          "slug": "sage",
+          "name": "SAGE",
+          "groupCode": "AI",
+          "function": {
+            "ko": "업무 특화 LLM 모델",
+            "en": "업무 특화 LLM 모델"
           }
         }
       ]
     },
     {
-      "id": 5,
+      "id": 50,
       "categoryCode": "aidata",
       "year": 2025,
-      "client": null,
+      "client": {
+        "ko": "미르시청",
+        "en": "Mir City Hall"
+      },
       "title": {
-        "ko": "[예시] 빅데이터 플랫폼 구축 1단계",
-        "en": "[예시] 빅데이터 플랫폼 구축 1단계"
+        "ko": "교통 빅데이터 플랫폼 고도화",
+        "en": "Traffic big data platform upgrade"
       },
       "summary": {
-        "ko": "이기종 데이터 통합 및 분석 환경 구성",
-        "en": "이기종 데이터 통합 및 분석 환경 구성"
+        "ko": "실시간 교통 데이터 수집·분석 체계 고도화",
+        "en": "Upgraded real-time traffic data pipeline"
       },
-      "description": null,
-      "period": null,
-      "field": null,
+      "description": {
+        "ko": "교차로 1,200곳의 실시간 신호·통행 데이터를 수집해 혼잡 예측 대시보드를 제공했습니다.",
+        "en": "Collected live data from 1,200 intersections for congestion forecasting."
+      },
+      "period": {
+        "ko": "2025.01 ~ 2025.10",
+        "en": "Jan – Oct 2025"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
       "image": null,
-      "major": false,
+      "major": true,
       "solutions": [
         {
           "id": 1,
@@ -4739,64 +5164,46 @@
       ]
     },
     {
-      "id": 8,
-      "categoryCode": "ax",
-      "year": 2025,
-      "client": null,
+      "id": 47,
+      "categoryCode": "genai",
+      "year": 2024,
+      "client": {
+        "ko": "다온시청",
+        "en": "Daon City Hall"
+      },
       "title": {
-        "ko": "[예시] 정보시스템 마스터플랜(ISMP) 수립",
-        "en": "[예시] 정보시스템 마스터플랜(ISMP) 수립"
+        "ko": "생성형 AI 민원 상담 서비스",
+        "en": "Generative AI civil complaint assistant"
       },
       "summary": {
-        "ko": "AI 도입 대상 업무 도출 및 구축 범위 설계",
-        "en": "AI 도입 대상 업무 도출 및 구축 범위 설계"
+        "ko": "민원 답변 초안 자동 작성과 상담 이력 분석",
+        "en": "Draft replies and analyze consultation history"
       },
-      "description": null,
-      "period": null,
-      "field": null,
-      "image": null,
-      "major": true,
-      "solutions": []
-    },
-    {
-      "id": 9,
-      "categoryCode": "ax",
-      "year": 2025,
-      "client": null,
-      "title": {
-        "ko": "[예시] AX 업무혁신 컨설팅",
-        "en": "[예시] AX 업무혁신 컨설팅"
+      "description": {
+        "ko": "민원 유형을 분류하고 관련 법령을 근거로 답변 초안을 만들어 담당자가 검토 후 발송하도록 했습니다.",
+        "en": "Classified complaints and drafted law-grounded replies for staff review."
       },
-      "summary": {
-        "ko": "업무 분석 및 단계별 AI 도입 계획 수립",
-        "en": "업무 분석 및 단계별 AI 도입 계획 수립"
+      "period": {
+        "ko": "2024.04 ~ 2024.12",
+        "en": "Apr – Dec 2024"
       },
-      "description": null,
-      "period": null,
-      "field": null,
-      "image": null,
-      "major": false,
-      "solutions": []
-    },
-    {
-      "id": 11,
-      "categoryCode": "si",
-      "year": 2025,
-      "client": null,
-      "title": {
-        "ko": "[예시] 업무 시스템 API 연계 구축",
-        "en": "[예시] 업무 시스템 API 연계 구축"
+      "field": {
+        "ko": "민원 행정",
+        "en": "Civil service"
       },
-      "summary": {
-        "ko": "업무 시스템과 데이터·AI 서비스 연계",
-        "en": "업무 시스템과 데이터·AI 서비스 연계"
-      },
-      "description": null,
-      "period": null,
-      "field": null,
       "image": null,
       "major": false,
       "solutions": [
+        {
+          "id": 6,
+          "slug": "sage",
+          "name": "SAGE",
+          "groupCode": "AI",
+          "function": {
+            "ko": "업무 특화 LLM 모델",
+            "en": "업무 특화 LLM 모델"
+          }
+        },
         {
           "id": 8,
           "slug": "gate",
@@ -4810,21 +5217,149 @@
       ]
     },
     {
-      "id": 6,
-      "categoryCode": "aidata",
+      "id": 54,
+      "categoryCode": "si",
       "year": 2024,
-      "client": null,
+      "client": {
+        "ko": "가온시청",
+        "en": "Gaon City Hall"
+      },
       "title": {
-        "ko": "[예시] 데이터 품질관리 체계 구축",
-        "en": "[예시] 데이터 품질관리 체계 구축"
+        "ko": "스마트도시 통합 플랫폼 운영·유지관리",
+        "en": "Smart city platform operation & maintenance"
       },
       "summary": {
-        "ko": "품질 규칙 수립 및 점검 자동화",
-        "en": "품질 규칙 수립 및 점검 자동화"
+        "ko": "도시 데이터 플랫폼 3개년 운영",
+        "en": "3-year platform operation"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2022.01 ~ 2024.12 (36개월)",
+        "en": "Jan 2022 – Dec 2024 (36 months)"
+      },
+      "field": {
+        "ko": "스마트도시",
+        "en": "Smart city"
+      },
+      "image": null,
+      "major": false,
+      "solutions": [
+        {
+          "id": 4,
+          "slug": "relay",
+          "name": "RELAY",
+          "groupCode": "DATA",
+          "function": {
+            "ko": "데이터 파이프라인 관리",
+            "en": "데이터 파이프라인 관리"
+          }
+        },
+        {
+          "id": 8,
+          "slug": "gate",
+          "name": "GATE",
+          "groupCode": "SERVICE",
+          "function": {
+            "ko": "API 게이트웨이",
+            "en": "API 게이트웨이"
+          }
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "categoryCode": "ax",
+      "year": 2024,
+      "client": {
+        "ko": "별솔기상정보센터",
+        "en": "Byeolsol Weather Information Center"
+      },
+      "title": {
+        "ko": "기상 데이터 활용 정보화전략계획(ISP)",
+        "en": "Weather data ISP"
+      },
+      "summary": {
+        "ko": "기상 데이터 플랫폼 중심 정보화 로드맵",
+        "en": "Roadmap centered on a weather data platform"
+      },
+      "description": null,
+      "period": {
+        "ko": "2024.05 ~ 2024.10",
+        "en": "May – Oct 2024"
+      },
+      "field": {
+        "ko": "기상",
+        "en": "Meteorology"
+      },
+      "image": null,
+      "major": false,
+      "solutions": []
+    },
+    {
+      "id": 48,
+      "categoryCode": "genai",
+      "year": 2023,
+      "client": {
+        "ko": "라온교통공사",
+        "en": "Raon Transit Corporation"
+      },
+      "title": {
+        "ko": "사내 지식 검색 챗봇 실증",
+        "en": "Internal knowledge chatbot PoC"
+      },
+      "summary": {
+        "ko": "정비 매뉴얼 기반 질의응답 실증",
+        "en": "Q&A PoC on maintenance manuals"
+      },
+      "description": null,
+      "period": {
+        "ko": "2023.06 ~ 2023.11",
+        "en": "Jun – Nov 2023"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
+      "image": null,
+      "major": false,
+      "solutions": [
+        {
+          "id": 5,
+          "slug": "scout",
+          "name": "SCOUT",
+          "groupCode": "AI",
+          "function": {
+            "ko": "문서 기반 검색 증강 생성(RAG)",
+            "en": "문서 기반 검색 증강 생성(RAG)"
+          }
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "categoryCode": "aidata",
+      "year": 2023,
+      "client": {
+        "ko": "온새미환경연구원",
+        "en": "Onsaemi Environmental Research Institute"
+      },
+      "title": {
+        "ko": "대기질 센서 데이터 품질 진단",
+        "en": "Air quality sensor data quality audit"
+      },
+      "summary": {
+        "ko": "센서 데이터 이상치 탐지와 품질 지표 관리",
+        "en": "Outlier detection and quality metrics"
+      },
+      "description": null,
+      "period": {
+        "ko": "2023.03 ~ 2023.09",
+        "en": "Mar – Sep 2023"
+      },
+      "field": {
+        "ko": "환경",
+        "en": "Environment"
+      },
       "image": null,
       "major": false,
       "solutions": [
@@ -4836,6 +5371,104 @@
           "function": {
             "ko": "데이터 품질 진단",
             "en": "데이터 품질 진단"
+          }
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "categoryCode": "si",
+      "year": 2022,
+      "client": {
+        "ko": "윤슬문화재단",
+        "en": "Yunseul Cultural Foundation"
+      },
+      "title": {
+        "ko": "디지털 아카이브 시스템 구축",
+        "en": "Digital archive system"
+      },
+      "summary": {
+        "ko": "소장품 12만 점 디지털 아카이브와 검색 서비스",
+        "en": "Archive and search for 120k items"
+      },
+      "description": null,
+      "period": {
+        "ko": "2022.03 ~ 2022.12",
+        "en": "Mar – Dec 2022"
+      },
+      "field": {
+        "ko": "문화",
+        "en": "Culture"
+      },
+      "image": null,
+      "major": false,
+      "solutions": []
+    },
+    {
+      "id": 59,
+      "categoryCode": "ax",
+      "year": 2022,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
+      "title": {
+        "ko": "데이터 기반 행정 혁신 컨설팅",
+        "en": "Data-driven administration consulting"
+      },
+      "summary": {
+        "ko": "부서별 데이터 활용 수준 진단과 개선안",
+        "en": "Data maturity assessment and plan"
+      },
+      "description": null,
+      "period": {
+        "ko": "2022.06 ~ 2022.11",
+        "en": "Jun – Nov 2022"
+      },
+      "field": {
+        "ko": "업무혁신",
+        "en": "Process innovation"
+      },
+      "image": null,
+      "major": false,
+      "solutions": []
+    },
+    {
+      "id": 52,
+      "categoryCode": "aidata",
+      "year": 2021,
+      "client": {
+        "ko": "미르시청",
+        "en": "Mir City Hall"
+      },
+      "title": {
+        "ko": "교통 빅데이터 플랫폼 구축",
+        "en": "Traffic big data platform"
+      },
+      "summary": {
+        "ko": "교통 데이터 통합 수집·적재 플랫폼 구축",
+        "en": "Integrated traffic data platform"
+      },
+      "description": null,
+      "period": {
+        "ko": "2021.02 ~ 2021.12",
+        "en": "Feb – Dec 2021"
+      },
+      "field": {
+        "ko": "교통",
+        "en": "Transportation"
+      },
+      "image": null,
+      "major": false,
+      "solutions": [
+        {
+          "id": 1,
+          "slug": "flux",
+          "name": "FLUX",
+          "groupCode": "DATA",
+          "function": {
+            "ko": "데이터 수집·작업 관리",
+            "en": "데이터 수집·작업 관리"
           }
         },
         {
@@ -4851,21 +5484,59 @@
       ]
     },
     {
-      "id": 12,
-      "categoryCode": "si",
-      "year": 2024,
-      "client": null,
+      "id": 60,
+      "categoryCode": "ax",
+      "year": 2019,
+      "client": {
+        "ko": "하람도청",
+        "en": "Haram Provincial Government"
+      },
       "title": {
-        "ko": "[예시] 정보시스템 고도화",
-        "en": "[예시] 정보시스템 고도화"
+        "ko": "민원 분류 AI 시범사업",
+        "en": "Complaint classification AI pilot"
       },
       "summary": {
-        "ko": "기존 시스템 데이터 연계 및 기능 개선",
-        "en": "기존 시스템 데이터 연계 및 기능 개선"
+        "ko": "민원 자동 분류 모델 실증과 확산 방안",
+        "en": "Pilot and rollout plan"
       },
       "description": null,
-      "period": null,
-      "field": null,
+      "period": {
+        "ko": "2019.05 ~ 2019.12",
+        "en": "May – Dec 2019"
+      },
+      "field": {
+        "ko": "민원 행정",
+        "en": "Civil service"
+      },
+      "image": null,
+      "major": false,
+      "solutions": []
+    },
+    {
+      "id": 56,
+      "categoryCode": "si",
+      "year": 2017,
+      "client": {
+        "ko": "가온시청",
+        "en": "Gaon City Hall"
+      },
+      "title": {
+        "ko": "공공데이터 개방 플랫폼 구축",
+        "en": "Open data platform"
+      },
+      "summary": {
+        "ko": "시 보유 데이터 개방 포털 구축",
+        "en": "Open data portal for city datasets"
+      },
+      "description": null,
+      "period": {
+        "ko": "2017.04 ~ 2017.12",
+        "en": "Apr – Dec 2017"
+      },
+      "field": {
+        "ko": "공공데이터",
+        "en": "Open data"
+      },
       "image": null,
       "major": false,
       "solutions": []
@@ -4887,8 +5558,8 @@
         "en": "Built an AI service supporting document search and judicial work, now operated and continuously improved."
       },
       "period": {
-        "ko": "다년 연속",
-        "en": "Multi-year continuous"
+        "ko": "48개월 연속",
+        "en": "48 consecutive months"
       },
       "field": null,
       "image": null,
@@ -4911,14 +5582,14 @@
         "en": "Handled large-scale data processing, stable operation and ongoing improvement."
       },
       "period": {
-        "ko": "3개년 연속",
-        "en": "3 consecutive years"
+        "ko": "36개월 연속",
+        "en": "36 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "coin",
       "scene": "gov",
-      "progress": 68
+      "progress": 80
     },
     {
       "id": 11,
@@ -4934,7 +5605,10 @@
         "ko": "입법 지원 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for legislative support work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "30개월 연속",
+        "en": "30 consecutive months"
+      },
       "field": {
         "ko": "입법 지원",
         "en": "Legislative support"
@@ -4942,7 +5616,7 @@
       "image": null,
       "icon": "ic-dome",
       "scene": "office",
-      "progress": null
+      "progress": 68
     },
     {
       "id": 12,
@@ -4958,7 +5632,10 @@
         "ko": "교육 행정 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for education administration work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "18개월 연속",
+        "en": "18 consecutive months"
+      },
       "field": {
         "ko": "교육 행정",
         "en": "Education administration"
@@ -4966,7 +5643,7 @@
       "image": null,
       "icon": "ic-cap",
       "scene": "ai",
-      "progress": null
+      "progress": 42
     },
     {
       "id": 13,
@@ -4982,7 +5659,10 @@
         "ko": "환경 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for environment work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "12개월",
+        "en": "12 months"
+      },
       "field": {
         "ko": "환경",
         "en": "Environment"
@@ -4990,7 +5670,7 @@
       "image": null,
       "icon": "ic-leaf",
       "scene": "server",
-      "progress": null
+      "progress": 30
     },
     {
       "id": 14,
@@ -5006,7 +5686,10 @@
         "ko": "국방 데이터 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for defense data work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "20개월 연속",
+        "en": "20 consecutive months"
+      },
       "field": {
         "ko": "국방 데이터",
         "en": "Defense data"
@@ -5014,7 +5697,7 @@
       "image": null,
       "icon": "ic-defense",
       "scene": "ai",
-      "progress": null
+      "progress": 46
     },
     {
       "id": 15,
@@ -5030,7 +5713,10 @@
         "ko": "보건·의료 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for healthcare work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "26개월 연속",
+        "en": "26 consecutive months"
+      },
       "field": {
         "ko": "보건·의료",
         "en": "Healthcare"
@@ -5038,7 +5724,7 @@
       "image": null,
       "icon": "ic-med",
       "scene": "office",
-      "progress": null
+      "progress": 60
     },
     {
       "id": 16,
@@ -5054,7 +5740,10 @@
         "ko": "치안 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for public safety work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "24개월 연속",
+        "en": "24 consecutive months"
+      },
       "field": {
         "ko": "치안",
         "en": "Public safety"
@@ -5062,7 +5751,7 @@
       "image": null,
       "icon": "ic-badge",
       "scene": "gov",
-      "progress": null
+      "progress": 55
     },
     {
       "id": 17,
@@ -5078,7 +5767,10 @@
         "ko": "재난·안전 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for disaster & safety work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "14개월",
+        "en": "14 months"
+      },
       "field": {
         "ko": "재난·안전",
         "en": "Disaster & safety"
@@ -5086,7 +5778,7 @@
       "image": null,
       "icon": "ic-siren",
       "scene": "ai",
-      "progress": null
+      "progress": 34
     },
     {
       "id": 18,
@@ -5102,7 +5794,10 @@
         "ko": "사회보장 업무에 AI·데이터 사업을 수행했습니다. 세부 내용은 공개 가능 범위 확인 후 반영합니다.",
         "en": "AI and data projects delivered for social security work. Details are added once cleared for disclosure."
       },
-      "period": null,
+      "period": {
+        "ko": "22개월 연속",
+        "en": "22 consecutive months"
+      },
       "field": {
         "ko": "사회보장",
         "en": "Social security"
@@ -5110,7 +5805,7 @@
       "image": null,
       "icon": "ic-wallet",
       "scene": "server",
-      "progress": null
+      "progress": 50
     }
   ],
   "/api/public/home-cases?kind=FEATURED": [
@@ -5129,14 +5824,14 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "24개월 연속",
+        "en": "24 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "ic-badge",
       "scene": "gov",
-      "progress": null
+      "progress": 55
     },
     {
       "id": 2,
@@ -5153,14 +5848,14 @@
         "en": "AI document search & operation"
       },
       "period": {
-        "ko": "다년 연속",
-        "en": "Multi-year continuous"
+        "ko": "48개월 연속",
+        "en": "48 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "scale",
       "scene": "court",
-      "progress": null
+      "progress": 100
     },
     {
       "id": 3,
@@ -5177,14 +5872,14 @@
         "en": "Large-scale data processing & operation"
       },
       "period": {
-        "ko": "3개년 연속",
-        "en": "3 consecutive years"
+        "ko": "36개월 연속",
+        "en": "36 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "coin",
       "scene": "gov",
-      "progress": null
+      "progress": 80
     },
     {
       "id": 4,
@@ -5201,14 +5896,14 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "30개월 연속",
+        "en": "30 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "ic-dome",
       "scene": "office",
-      "progress": null
+      "progress": 68
     },
     {
       "id": 5,
@@ -5225,14 +5920,14 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "18개월 연속",
+        "en": "18 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "ic-cap",
       "scene": "ai",
-      "progress": null
+      "progress": 42
     },
     {
       "id": 6,
@@ -5249,14 +5944,14 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "12개월",
+        "en": "12 months"
       },
       "field": null,
       "image": null,
       "icon": "ic-leaf",
       "scene": "server",
-      "progress": null
+      "progress": 30
     },
     {
       "id": 7,
@@ -5273,14 +5968,14 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "20개월 연속",
+        "en": "20 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "ic-defense",
       "scene": "ai",
-      "progress": null
+      "progress": 46
     },
     {
       "id": 8,
@@ -5297,19 +5992,19 @@
         "en": "Added once cleared for disclosure"
       },
       "period": {
-        "ko": "추후 반영",
-        "en": "To be added"
+        "ko": "26개월 연속",
+        "en": "26 consecutive months"
       },
       "field": null,
       "image": null,
       "icon": "ic-med",
       "scene": "office",
-      "progress": null
+      "progress": 60
     }
   ],
   "/api/public/notices#all": [
     {
-      "id": 1,
+      "id": 30,
       "title": {
         "ko": "[데모] 홈페이지 디자인 데모 사이트 안내",
         "en": "[데모] 홈페이지 디자인 데모 사이트 안내"
@@ -5320,52 +6015,129 @@
       "viewCount": 128
     },
     {
-      "id": 2,
+      "id": 31,
       "title": {
-        "ko": "[데모] 생성형 AI 솔루션 설명회 개최 안내",
-        "en": "[데모] 생성형 AI 솔루션 설명회 개최 안내"
+        "ko": "누적 수행 프로젝트 300건 달성",
+        "en": "누적 수행 프로젝트 300건 달성"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-11-10T01:00:00Z",
-      "viewCount": 55
+      "publishedAt": "2026-11-20T01:00:00Z",
+      "viewCount": 96
     },
     {
-      "id": 3,
+      "id": 32,
       "title": {
-        "ko": "[데모] 데이터 품질 진단 서비스 출시",
-        "en": "[데모] 데이터 품질 진단 서비스 출시"
+        "ko": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통",
+        "en": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-10-30T01:00:00Z",
+      "viewCount": 77
+    },
+    {
+      "id": 33,
+      "title": {
+        "ko": "FUTURE AI SUITE 2026 신규 기능 설명회 개최",
+        "en": "FUTURE AI SUITE 2026 신규 기능 설명회 개최"
       },
       "authorName": "관리자",
       "pinned": false,
       "publishedAt": "2026-10-15T01:00:00Z",
+      "viewCount": 64
+    },
+    {
+      "id": 34,
+      "title": {
+        "ko": "공공 문서 AI 학습데이터 구축 사업 수주",
+        "en": "공공 문서 AI 학습데이터 구축 사업 수주"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-02-10T01:00:00Z",
+      "viewCount": 58
+    },
+    {
+      "id": 35,
+      "title": {
+        "ko": "새솔군 AI 전환(AX) 전략 수립 착수",
+        "en": "새솔군 AI 전환(AX) 전략 수립 착수"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-01-12T01:00:00Z",
       "viewCount": 41
     },
     {
-      "id": 4,
+      "id": 40,
       "title": {
-        "ko": "[데모] 개인정보 처리방침 개정 안내",
-        "en": "[데모] 개인정보 처리방침 개정 안내"
+        "ko": "누리보건정보원 의료 문서 AI 구축 완료",
+        "en": "누리보건정보원 의료 문서 AI 구축 완료"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-09-01T01:00:00Z",
+      "publishedAt": "2025-12-28T01:00:00Z",
+      "viewCount": 45
+    },
+    {
+      "id": 36,
+      "title": {
+        "ko": "개인정보 처리방침 개정 안내",
+        "en": "개인정보 처리방침 개정 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-12-20T01:00:00Z",
       "viewCount": 33
     },
     {
-      "id": 5,
+      "id": 39,
       "title": {
-        "ko": "[데모] 추석 연휴 고객지원 운영 안내",
-        "en": "[데모] 추석 연휴 고객지원 운영 안내"
+        "ko": "추석 연휴 고객지원 운영 안내",
+        "en": "추석 연휴 고객지원 운영 안내"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-08-25T01:00:00Z",
+      "publishedAt": "2025-09-25T01:00:00Z",
       "viewCount": 27
+    },
+    {
+      "id": 37,
+      "title": {
+        "ko": "FUTURE AI SUITE 통합 브랜드 출시",
+        "en": "FUTURE AI SUITE 통합 브랜드 출시"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-09-01T01:00:00Z",
+      "viewCount": 120
+    },
+    {
+      "id": 38,
+      "title": {
+        "ko": "2025 하반기 경력 채용 안내",
+        "en": "2025 하반기 경력 채용 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-07-15T01:00:00Z",
+      "viewCount": 210
+    },
+    {
+      "id": 41,
+      "title": {
+        "ko": "SAGE·PILOT 정식 출시",
+        "en": "SAGE·PILOT 정식 출시"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2024-06-03T01:00:00Z",
+      "viewCount": 88
     }
   ],
-  "/api/public/notices/1": {
-    "id": 1,
+  "/api/public/notices/30": {
+    "id": 30,
     "title": {
       "ko": "[데모] 홈페이지 디자인 데모 사이트 안내",
       "en": "[데모] 홈페이지 디자인 데모 사이트 안내"
@@ -5375,49 +6147,49 @@
     "publishedAt": "2026-12-01T01:00:00Z",
     "viewCount": 128,
     "bodyHtml": {
-      "ko": "<p>이 사이트는 디자인 확인용 데모입니다. 회사명과 내용은 모두 가상이며, 문의 접수와 관리자 기능은 동작하지 않습니다.</p>",
-      "en": "<p>이 사이트는 디자인 확인용 데모입니다. 회사명과 내용은 모두 가상이며, 문의 접수와 관리자 기능은 동작하지 않습니다.</p>"
+      "ko": "<p>이 사이트는 디자인 확인용 데모입니다. 회사명, 연혁, 사업실적, 기관명은 모두 지어낸 예시이며, 문의 접수와 관리자 기능은 동작하지 않습니다.</p>",
+      "en": "<p>이 사이트는 디자인 확인용 데모입니다. 회사명, 연혁, 사업실적, 기관명은 모두 지어낸 예시이며, 문의 접수와 관리자 기능은 동작하지 않습니다.</p>"
     },
     "prev": {
-      "id": 2,
+      "id": 31,
       "title": {
-        "ko": "[데모] 생성형 AI 솔루션 설명회 개최 안내",
-        "en": "[데모] 생성형 AI 솔루션 설명회 개최 안내"
+        "ko": "누적 수행 프로젝트 300건 달성",
+        "en": "누적 수행 프로젝트 300건 달성"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-11-10T01:00:00Z",
-      "viewCount": 55
+      "publishedAt": "2026-11-20T01:00:00Z",
+      "viewCount": 96
     },
     "next": null
   },
-  "/api/public/notices/2": {
-    "id": 2,
+  "/api/public/notices/31": {
+    "id": 31,
     "title": {
-      "ko": "[데모] 생성형 AI 솔루션 설명회 개최 안내",
-      "en": "[데모] 생성형 AI 솔루션 설명회 개최 안내"
+      "ko": "누적 수행 프로젝트 300건 달성",
+      "en": "누적 수행 프로젝트 300건 달성"
     },
     "authorName": "관리자",
     "pinned": false,
-    "publishedAt": "2026-11-10T01:00:00Z",
-    "viewCount": 55,
+    "publishedAt": "2026-11-20T01:00:00Z",
+    "viewCount": 96,
     "bodyHtml": {
-      "ko": "<p>생성형 AI 솔루션 설명회를 개최합니다. (데모용 예시 공지)</p><ul><li>일시: 2026년 11월 20일</li><li>장소: 온라인</li></ul>",
-      "en": "<p>생성형 AI 솔루션 설명회를 개최합니다. (데모용 예시 공지)</p><ul><li>일시: 2026년 11월 20일</li><li>장소: 온라인</li></ul>"
+      "ko": "<p>FUTURE AI가 누적 수행 프로젝트 300건을 달성했습니다. 함께해 주신 고객 기관에 감사드립니다.</p>",
+      "en": "<p>FUTURE AI가 누적 수행 프로젝트 300건을 달성했습니다. 함께해 주신 고객 기관에 감사드립니다.</p>"
     },
     "prev": {
-      "id": 3,
+      "id": 32,
       "title": {
-        "ko": "[데모] 데이터 품질 진단 서비스 출시",
-        "en": "[데모] 데이터 품질 진단 서비스 출시"
+        "ko": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통",
+        "en": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-10-15T01:00:00Z",
-      "viewCount": 41
+      "publishedAt": "2026-10-30T01:00:00Z",
+      "viewCount": 77
     },
     "next": {
-      "id": 1,
+      "id": 30,
       "title": {
         "ko": "[데모] 홈페이지 디자인 데모 사이트 안내",
         "en": "[데모] 홈페이지 디자인 데모 사이트 안내"
@@ -5428,105 +6200,364 @@
       "viewCount": 129
     }
   },
-  "/api/public/notices/3": {
-    "id": 3,
+  "/api/public/notices/32": {
+    "id": 32,
     "title": {
-      "ko": "[데모] 데이터 품질 진단 서비스 출시",
-      "en": "[데모] 데이터 품질 진단 서비스 출시"
+      "ko": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통",
+      "en": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통"
     },
     "authorName": "관리자",
     "pinned": false,
-    "publishedAt": "2026-10-15T01:00:00Z",
-    "viewCount": 41,
+    "publishedAt": "2026-10-30T01:00:00Z",
+    "viewCount": 77,
     "bodyHtml": {
-      "ko": "<p>데이터 품질 진단 서비스를 출시했습니다. (데모용 예시 공지)</p>",
-      "en": "<p>데이터 품질 진단 서비스를 출시했습니다. (데모용 예시 공지)</p>"
+      "ko": "<p>하람도청 전 부서에서 생성형 AI 업무 지원 시스템을 쓰기 시작했습니다.</p><ul><li>규정·지침 근거 질의응답</li><li>보고서 초안 작성</li></ul>",
+      "en": "<p>하람도청 전 부서에서 생성형 AI 업무 지원 시스템을 쓰기 시작했습니다.</p><ul><li>규정·지침 근거 질의응답</li><li>보고서 초안 작성</li></ul>"
     },
     "prev": {
-      "id": 4,
+      "id": 33,
       "title": {
-        "ko": "[데모] 개인정보 처리방침 개정 안내",
-        "en": "[데모] 개인정보 처리방침 개정 안내"
-      },
-      "authorName": "관리자",
-      "pinned": false,
-      "publishedAt": "2026-09-01T01:00:00Z",
-      "viewCount": 33
-    },
-    "next": {
-      "id": 2,
-      "title": {
-        "ko": "[데모] 생성형 AI 솔루션 설명회 개최 안내",
-        "en": "[데모] 생성형 AI 솔루션 설명회 개최 안내"
-      },
-      "authorName": "관리자",
-      "pinned": false,
-      "publishedAt": "2026-11-10T01:00:00Z",
-      "viewCount": 56
-    }
-  },
-  "/api/public/notices/4": {
-    "id": 4,
-    "title": {
-      "ko": "[데모] 개인정보 처리방침 개정 안내",
-      "en": "[데모] 개인정보 처리방침 개정 안내"
-    },
-    "authorName": "관리자",
-    "pinned": false,
-    "publishedAt": "2026-09-01T01:00:00Z",
-    "viewCount": 33,
-    "bodyHtml": {
-      "ko": "<p>개인정보 처리방침이 개정되었습니다. (데모용 예시 공지)</p>",
-      "en": "<p>개인정보 처리방침이 개정되었습니다. (데모용 예시 공지)</p>"
-    },
-    "prev": {
-      "id": 5,
-      "title": {
-        "ko": "[데모] 추석 연휴 고객지원 운영 안내",
-        "en": "[데모] 추석 연휴 고객지원 운영 안내"
-      },
-      "authorName": "관리자",
-      "pinned": false,
-      "publishedAt": "2026-08-25T01:00:00Z",
-      "viewCount": 27
-    },
-    "next": {
-      "id": 3,
-      "title": {
-        "ko": "[데모] 데이터 품질 진단 서비스 출시",
-        "en": "[데모] 데이터 품질 진단 서비스 출시"
+        "ko": "FUTURE AI SUITE 2026 신규 기능 설명회 개최",
+        "en": "FUTURE AI SUITE 2026 신규 기능 설명회 개최"
       },
       "authorName": "관리자",
       "pinned": false,
       "publishedAt": "2026-10-15T01:00:00Z",
-      "viewCount": 42
-    }
-  },
-  "/api/public/notices/5": {
-    "id": 5,
-    "title": {
-      "ko": "[데모] 추석 연휴 고객지원 운영 안내",
-      "en": "[데모] 추석 연휴 고객지원 운영 안내"
+      "viewCount": 64
     },
-    "authorName": "관리자",
-    "pinned": false,
-    "publishedAt": "2026-08-25T01:00:00Z",
-    "viewCount": 27,
-    "bodyHtml": {
-      "ko": "<p>연휴 기간 고객지원 운영 일정을 안내드립니다. (데모용 예시 공지)</p>",
-      "en": "<p>연휴 기간 고객지원 운영 일정을 안내드립니다. (데모용 예시 공지)</p>"
-    },
-    "prev": null,
     "next": {
-      "id": 4,
+      "id": 31,
       "title": {
-        "ko": "[데모] 개인정보 처리방침 개정 안내",
-        "en": "[데모] 개인정보 처리방침 개정 안내"
+        "ko": "누적 수행 프로젝트 300건 달성",
+        "en": "누적 수행 프로젝트 300건 달성"
       },
       "authorName": "관리자",
       "pinned": false,
-      "publishedAt": "2026-09-01T01:00:00Z",
+      "publishedAt": "2026-11-20T01:00:00Z",
+      "viewCount": 97
+    }
+  },
+  "/api/public/notices/33": {
+    "id": 33,
+    "title": {
+      "ko": "FUTURE AI SUITE 2026 신규 기능 설명회 개최",
+      "en": "FUTURE AI SUITE 2026 신규 기능 설명회 개최"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2026-10-15T01:00:00Z",
+    "viewCount": 64,
+    "bodyHtml": {
+      "ko": "<p>FUTURE AI SUITE 신규 기능 설명회를 엽니다.</p><ul><li>일시: 2026년 11월 12일 14:00</li><li>장소: 온라인</li></ul>",
+      "en": "<p>FUTURE AI SUITE 신규 기능 설명회를 엽니다.</p><ul><li>일시: 2026년 11월 12일 14:00</li><li>장소: 온라인</li></ul>"
+    },
+    "prev": {
+      "id": 34,
+      "title": {
+        "ko": "공공 문서 AI 학습데이터 구축 사업 수주",
+        "en": "공공 문서 AI 학습데이터 구축 사업 수주"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-02-10T01:00:00Z",
+      "viewCount": 58
+    },
+    "next": {
+      "id": 32,
+      "title": {
+        "ko": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통",
+        "en": "하람도 전 부서 생성형 AI 업무 지원 시스템 개통"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-10-30T01:00:00Z",
+      "viewCount": 78
+    }
+  },
+  "/api/public/notices/34": {
+    "id": 34,
+    "title": {
+      "ko": "공공 문서 AI 학습데이터 구축 사업 수주",
+      "en": "공공 문서 AI 학습데이터 구축 사업 수주"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2026-02-10T01:00:00Z",
+    "viewCount": 58,
+    "bodyHtml": {
+      "ko": "<p>한결데이터진흥원의 공공 문서 AI 학습데이터 구축 사업을 수주했습니다.</p>",
+      "en": "<p>한결데이터진흥원의 공공 문서 AI 학습데이터 구축 사업을 수주했습니다.</p>"
+    },
+    "prev": {
+      "id": 35,
+      "title": {
+        "ko": "새솔군 AI 전환(AX) 전략 수립 착수",
+        "en": "새솔군 AI 전환(AX) 전략 수립 착수"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-01-12T01:00:00Z",
+      "viewCount": 41
+    },
+    "next": {
+      "id": 33,
+      "title": {
+        "ko": "FUTURE AI SUITE 2026 신규 기능 설명회 개최",
+        "en": "FUTURE AI SUITE 2026 신규 기능 설명회 개최"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-10-15T01:00:00Z",
+      "viewCount": 65
+    }
+  },
+  "/api/public/notices/35": {
+    "id": 35,
+    "title": {
+      "ko": "새솔군 AI 전환(AX) 전략 수립 착수",
+      "en": "새솔군 AI 전환(AX) 전략 수립 착수"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2026-01-12T01:00:00Z",
+    "viewCount": 41,
+    "bodyHtml": {
+      "ko": "<p>새솔군청과 AI 전환 중장기 전략 수립 사업을 시작합니다.</p>",
+      "en": "<p>새솔군청과 AI 전환 중장기 전략 수립 사업을 시작합니다.</p>"
+    },
+    "prev": {
+      "id": 40,
+      "title": {
+        "ko": "누리보건정보원 의료 문서 AI 구축 완료",
+        "en": "누리보건정보원 의료 문서 AI 구축 완료"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-12-28T01:00:00Z",
+      "viewCount": 45
+    },
+    "next": {
+      "id": 34,
+      "title": {
+        "ko": "공공 문서 AI 학습데이터 구축 사업 수주",
+        "en": "공공 문서 AI 학습데이터 구축 사업 수주"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-02-10T01:00:00Z",
+      "viewCount": 59
+    }
+  },
+  "/api/public/notices/40": {
+    "id": 40,
+    "title": {
+      "ko": "누리보건정보원 의료 문서 AI 구축 완료",
+      "en": "누리보건정보원 의료 문서 AI 구축 완료"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2025-12-28T01:00:00Z",
+    "viewCount": 45,
+    "bodyHtml": {
+      "ko": "<p>누리보건정보원 의료 심사 문서 검색 AI 구축을 마쳤습니다.</p>",
+      "en": "<p>누리보건정보원 의료 심사 문서 검색 AI 구축을 마쳤습니다.</p>"
+    },
+    "prev": {
+      "id": 36,
+      "title": {
+        "ko": "개인정보 처리방침 개정 안내",
+        "en": "개인정보 처리방침 개정 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-12-20T01:00:00Z",
+      "viewCount": 33
+    },
+    "next": {
+      "id": 35,
+      "title": {
+        "ko": "새솔군 AI 전환(AX) 전략 수립 착수",
+        "en": "새솔군 AI 전환(AX) 전략 수립 착수"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2026-01-12T01:00:00Z",
+      "viewCount": 42
+    }
+  },
+  "/api/public/notices/36": {
+    "id": 36,
+    "title": {
+      "ko": "개인정보 처리방침 개정 안내",
+      "en": "개인정보 처리방침 개정 안내"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2025-12-20T01:00:00Z",
+    "viewCount": 33,
+    "bodyHtml": {
+      "ko": "<p>개인정보 처리방침이 개정되었습니다. 시행일: 2026년 1월 1일</p>",
+      "en": "<p>개인정보 처리방침이 개정되었습니다. 시행일: 2026년 1월 1일</p>"
+    },
+    "prev": {
+      "id": 39,
+      "title": {
+        "ko": "추석 연휴 고객지원 운영 안내",
+        "en": "추석 연휴 고객지원 운영 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-09-25T01:00:00Z",
+      "viewCount": 27
+    },
+    "next": {
+      "id": 40,
+      "title": {
+        "ko": "누리보건정보원 의료 문서 AI 구축 완료",
+        "en": "누리보건정보원 의료 문서 AI 구축 완료"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-12-28T01:00:00Z",
+      "viewCount": 46
+    }
+  },
+  "/api/public/notices/39": {
+    "id": 39,
+    "title": {
+      "ko": "추석 연휴 고객지원 운영 안내",
+      "en": "추석 연휴 고객지원 운영 안내"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2025-09-25T01:00:00Z",
+    "viewCount": 27,
+    "bodyHtml": {
+      "ko": "<p>연휴 기간에는 긴급 장애만 접수합니다.</p>",
+      "en": "<p>연휴 기간에는 긴급 장애만 접수합니다.</p>"
+    },
+    "prev": {
+      "id": 37,
+      "title": {
+        "ko": "FUTURE AI SUITE 통합 브랜드 출시",
+        "en": "FUTURE AI SUITE 통합 브랜드 출시"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-09-01T01:00:00Z",
+      "viewCount": 120
+    },
+    "next": {
+      "id": 36,
+      "title": {
+        "ko": "개인정보 처리방침 개정 안내",
+        "en": "개인정보 처리방침 개정 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-12-20T01:00:00Z",
       "viewCount": 34
+    }
+  },
+  "/api/public/notices/37": {
+    "id": 37,
+    "title": {
+      "ko": "FUTURE AI SUITE 통합 브랜드 출시",
+      "en": "FUTURE AI SUITE 통합 브랜드 출시"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2025-09-01T01:00:00Z",
+    "viewCount": 120,
+    "bodyHtml": {
+      "ko": "<p>8개 제품을 FUTURE AI SUITE 하나의 브랜드로 묶었습니다.</p>",
+      "en": "<p>8개 제품을 FUTURE AI SUITE 하나의 브랜드로 묶었습니다.</p>"
+    },
+    "prev": {
+      "id": 38,
+      "title": {
+        "ko": "2025 하반기 경력 채용 안내",
+        "en": "2025 하반기 경력 채용 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-07-15T01:00:00Z",
+      "viewCount": 210
+    },
+    "next": {
+      "id": 39,
+      "title": {
+        "ko": "추석 연휴 고객지원 운영 안내",
+        "en": "추석 연휴 고객지원 운영 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-09-25T01:00:00Z",
+      "viewCount": 28
+    }
+  },
+  "/api/public/notices/38": {
+    "id": 38,
+    "title": {
+      "ko": "2025 하반기 경력 채용 안내",
+      "en": "2025 하반기 경력 채용 안내"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2025-07-15T01:00:00Z",
+    "viewCount": 210,
+    "bodyHtml": {
+      "ko": "<p>AI 엔지니어, 데이터 엔지니어, 프로젝트 관리자를 채용합니다.</p>",
+      "en": "<p>AI 엔지니어, 데이터 엔지니어, 프로젝트 관리자를 채용합니다.</p>"
+    },
+    "prev": {
+      "id": 41,
+      "title": {
+        "ko": "SAGE·PILOT 정식 출시",
+        "en": "SAGE·PILOT 정식 출시"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2024-06-03T01:00:00Z",
+      "viewCount": 88
+    },
+    "next": {
+      "id": 37,
+      "title": {
+        "ko": "FUTURE AI SUITE 통합 브랜드 출시",
+        "en": "FUTURE AI SUITE 통합 브랜드 출시"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-09-01T01:00:00Z",
+      "viewCount": 121
+    }
+  },
+  "/api/public/notices/41": {
+    "id": 41,
+    "title": {
+      "ko": "SAGE·PILOT 정식 출시",
+      "en": "SAGE·PILOT 정식 출시"
+    },
+    "authorName": "관리자",
+    "pinned": false,
+    "publishedAt": "2024-06-03T01:00:00Z",
+    "viewCount": 88,
+    "bodyHtml": {
+      "ko": "<p>업무 특화 LLM SAGE와 LLM 운영 관리 PILOT을 정식 출시했습니다.</p>",
+      "en": "<p>업무 특화 LLM SAGE와 LLM 운영 관리 PILOT을 정식 출시했습니다.</p>"
+    },
+    "prev": null,
+    "next": {
+      "id": 38,
+      "title": {
+        "ko": "2025 하반기 경력 채용 안내",
+        "en": "2025 하반기 경력 채용 안내"
+      },
+      "authorName": "관리자",
+      "pinned": false,
+      "publishedAt": "2025-07-15T01:00:00Z",
+      "viewCount": 211
     }
   },
   "/api/public/popups": []
