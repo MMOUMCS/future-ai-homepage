@@ -2,7 +2,7 @@
 
 // 상단 헤더(GNB), 스크롤 진행 막대, 한/영 전환. (시안 partials/common/header.html + main.js·router.js 의 헤더 동작)
 // 메뉴 이름은 고정 문구라 코드에 둔다 (docs/api/page-sections.md).
-// 솔루션 메뉴는 묶음별 3열 패널로, 기능 설명(굵게)을 위에, 제품명을 아래에 보여 준다. 기능 설명은 제품 "기능" 기본값(V5 시드)과 같은 문구.
+// 서브메뉴는 머리글 아래 화면 폭 전체의 막대로 펼친다. 솔루션 메뉴는 묶음별 3열로, 제품명(굵게) 옆에 역할 설명을 보여 준다.
 import { useEffect, useRef, useState } from "react";
 import { L, useLang } from "./Lang";
 import { useRoute } from "./Route";
@@ -26,7 +26,7 @@ const MENU = [
     href: "/solution/arch",
     ko: "솔루션",
     en: "Solutions",
-    // 솔루션 드롭다운: 묶음별 3열 패널, 굵은 기능 설명 아래에 제품명 (메인 시안 v2의 메뉴)
+    // 솔루션 서브메뉴: 묶음별 3열, 제품명 옆에 역할 설명
     groups: [
       {
         ko: "데이터 기반",
@@ -166,10 +166,10 @@ export default function Header() {
                           </span>
                           {g.items.map((s) => (
                             <NavLink key={s.href} href={s.href}>
-                              <b>
+                              <b>{s.name}</b>
+                              <span>
                                 <L ko={s.ko} en={s.en} />
-                              </b>
-                              <span>{s.name}</span>
+                              </span>
                             </NavLink>
                           ))}
                         </div>
@@ -204,9 +204,6 @@ export default function Header() {
                 EN
               </button>
             </div>
-            <NavLink className="btn btn-p" href="/#contact">
-              <L ko="도입 상담" en="Contact Us" />
-            </NavLink>
             <button
               className="burger"
               aria-label="Menu"
