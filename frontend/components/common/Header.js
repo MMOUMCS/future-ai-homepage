@@ -2,7 +2,7 @@
 
 // 상단 헤더(GNB), 스크롤 진행 막대, 한/영 전환. (시안 partials/common/header.html + main.js·router.js 의 헤더 동작)
 // 메뉴 이름은 고정 문구라 코드에 둔다 (docs/api/page-sections.md).
-// 솔루션 메뉴는 묶음별 3열 패널로, 기능 설명(굵게)을 위에, 제품명을 아래에 보여 준다. 기능 설명은 제품 "기능" 기본값(V5 시드)과 같은 문구.
+// 서브메뉴는 머리글 아래 화면 폭 전체의 막대로 펼친다. 솔루션 메뉴는 묶음별 3열로, 제품명(굵게) 옆에 역할 설명을 보여 준다.
 import { useEffect, useRef, useState } from "react";
 import { L, useLang } from "./Lang";
 import { useRoute } from "./Route";
@@ -26,32 +26,32 @@ const MENU = [
     href: "/solution/arch",
     ko: "솔루션",
     en: "Solutions",
-    // 솔루션 드롭다운: 묶음별 3열 패널, 굵은 기능 설명 아래에 제품명 (메인 시안 v2의 메뉴)
+    // 솔루션 서브메뉴: 묶음별 3열, 제품명 옆에 역할 설명
     groups: [
       {
-        ko: "데이터 기반",
-        en: "Data Foundation",
+        ko: "업무·지식",
+        en: "Work & Knowledge",
         items: [
-          { href: "/solution/flux", name: "FLUX", ko: "데이터 수집·작업 관리", en: "Data Collection & Job Management" },
-          { href: "/solution/atlas", name: "ATLAS", ko: "메타데이터·카탈로그 관리", en: "Metadata & Catalog Management" },
-          { href: "/solution/prism", name: "PRISM", ko: "데이터 품질 진단", en: "Data Quality Diagnostics" },
-          { href: "/solution/relay", name: "RELAY", ko: "데이터 파이프라인 관리", en: "Data Pipeline Management" },
+          { href: "/solution/flux", name: "FLUX", ko: "AI 업무 자동화 워크플로", en: "AI Workflow Automation" },
+          { href: "/solution/atlas", name: "ATLAS", ko: "사내 지식 통합 허브", en: "Enterprise Knowledge Hub" },
+          { href: "/solution/prism", name: "PRISM", ko: "AI 데이터 분석·인사이트", en: "AI Data Analytics & Insight" },
+          { href: "/solution/relay", name: "RELAY", ko: "지능형 협업 플랫폼", en: "Intelligent Collaboration Platform" },
         ],
       },
       {
-        ko: "AI 활용",
-        en: "AI Application",
+        ko: "지능형 운영",
+        en: "Intelligent Operations",
         items: [
-          { href: "/solution/scout", name: "SCOUT", ko: "문서 기반 검색 증강 생성(RAG)", en: "Document-based RAG" },
-          { href: "/solution/sage", name: "SAGE", ko: "업무 특화 LLM 모델", en: "Domain-Specific LLM" },
-          { href: "/solution/pilot", name: "PILOT", ko: "LLM 배포·운영 관리(LLMOps)", en: "LLM Deployment & Operations (LLMOps)" },
+          { href: "/solution/scout", name: "SCOUT", ko: "실시간 모니터링·알림", en: "Real-time Monitoring & Alert" },
+          { href: "/solution/sage", name: "SAGE", ko: "AI 의사결정 지원", en: "AI Decision Support" },
+          { href: "/solution/pilot", name: "PILOT", ko: "자율 운영 어시스턴트", en: "Autonomous Operation Assistant" },
         ],
       },
       {
-        ko: "서비스 연계",
-        en: "Service Link",
+        ko: "보안·접근",
+        en: "Security & Access",
         items: [
-          { href: "/solution/gate", name: "GATE", ko: "API 게이트웨이", en: "API Gateway" },
+          { href: "/solution/gate", name: "GATE", ko: "보안 AI 접근 제어", en: "Secure AI Access Control" },
           { href: "/solution/arch", name: "FUTURE AI SUITE", ko: "통합 아키텍처", en: "Integrated Architecture" },
         ],
       },
@@ -145,7 +145,9 @@ export default function Header() {
         <div className="wrap nav">
           <NavLink className="logo" href="/">
             {/* eslint-disable-next-line @next/next/no-img-element -- 시안과 같은 크기·동작 유지 */}
-            <img src={asset("/assets/images/common/logo.png")} alt="FUTURE AI — Beyond Data" />
+            <img className="logo-d" src={asset("/assets/images/common/logo.png")} alt="FUTURE AI — Beyond Data" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- 어두운 머리글(맨 위)용 흰 글자 로고 */}
+            <img className="logo-w" src={asset("/assets/images/common/logo-white.png")} alt="" aria-hidden="true" />
           </NavLink>
 
           <nav id="gnb" aria-label="Main" className={[open && "open", hold && "hold"].filter(Boolean).join(" ")} onClick={onNavClick}>
@@ -164,10 +166,10 @@ export default function Header() {
                           </span>
                           {g.items.map((s) => (
                             <NavLink key={s.href} href={s.href}>
-                              <b>
+                              <b>{s.name}</b>
+                              <span>
                                 <L ko={s.ko} en={s.en} />
-                              </b>
-                              <span>{s.name}</span>
+                              </span>
                             </NavLink>
                           ))}
                         </div>
@@ -202,9 +204,6 @@ export default function Header() {
                 EN
               </button>
             </div>
-            <NavLink className="btn btn-p" href="/#contact">
-              <L ko="도입 상담" en="Contact Us" />
-            </NavLink>
             <button
               className="burger"
               aria-label="Menu"

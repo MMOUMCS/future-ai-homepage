@@ -11,11 +11,11 @@ INSERT INTO company_history (year, title_ko, title_en, items, sort_order) VALUES
 (2017, '데이터 사업 시작', 'Data Business Launch', '[{"ko":"가온시 공공데이터 개방 플랫폼 구축","en":"Built Gaon City open data platform"},{"ko":"벤처기업 인증","en":"Certified as a venture company"}]', 2),
 (2018, '연구소 설립', 'R&D Center', '[{"ko":"AI·빅데이터 기업부설연구소 설립","en":"Opened corporate AI & Big Data R&D center"},{"ko":"데이터 품질 진단 특허 2건 등록","en":"Registered 2 patents on data quality diagnostics"}]', 3),
 (2019, '첫 AI 사업', 'First AI Project', '[{"ko":"하람도 민원 분류 AI 시범사업 수행","en":"Delivered Haram Province complaint classification AI pilot"},{"ko":"직원 30명 돌파","en":"Exceeded 30 employees"}]', 4),
-(2020, '제품 출시', 'Product Launch', '[{"ko":"데이터 수집 솔루션 FLUX 1.0 출시","en":"Released FLUX 1.0 data collection solution"},{"ko":"GS인증 1등급 획득","en":"Obtained GS certification (Grade 1)"}]', 5),
-(2021, '플랫폼 확장', 'Platform Expansion', '[{"ko":"ATLAS·PRISM 출시로 데이터 제품군 구성","en":"Completed data suite with ATLAS and PRISM"},{"ko":"미르시 교통 빅데이터 플랫폼 구축","en":"Built Mir City traffic big data platform"}]', 6),
+(2020, '제품 출시', 'Product Launch', '[{"ko":"업무 자동화 솔루션 FLUX 1.0 출시","en":"Released FLUX 1.0 workflow automation solution"},{"ko":"GS인증 1등급 획득","en":"Obtained GS certification (Grade 1)"}]', 5),
+(2021, '플랫폼 확장', 'Platform Expansion', '[{"ko":"ATLAS·PRISM 출시로 지식·분석 제품군 구성","en":"Completed knowledge & analytics suite with ATLAS and PRISM"},{"ko":"미르시 교통 빅데이터 플랫폼 구축","en":"Built Mir City traffic big data platform"}]', 6),
 (2022, '성장', 'Growth', '[{"ko":"매출 50억 원 달성","en":"Reached KRW 5 billion in revenue"},{"ko":"한결데이터진흥원 AI 학습데이터 구축 사업 수주","en":"Won Hangyeol Data Agency AI training data project"}]', 7),
-(2023, '생성형 AI', 'Generative AI', '[{"ko":"문서 근거 검색 SCOUT 출시","en":"Released SCOUT document-grounded search"},{"ko":"다온시 생성형 AI 민원 상담 실증","en":"Generative AI civil service PoC for Daon City"},{"ko":"AI 혁신 기업 장관 표창","en":"Ministerial award for AI innovation"}]', 8),
-(2024, 'LLM 제품군', 'LLM Suite', '[{"ko":"업무 특화 LLM SAGE, LLMOps PILOT 출시","en":"Released SAGE domain LLM and PILOT LLMOps"},{"ko":"누리보건정보원 의료 문서 AI 구축","en":"Built medical document AI for Nuri Health Information Institute"}]', 9),
+(2023, '생성형 AI', 'Generative AI', '[{"ko":"실시간 모니터링 SCOUT 출시","en":"Released SCOUT real-time monitoring"},{"ko":"다온시 생성형 AI 민원 상담 실증","en":"Generative AI civil service PoC for Daon City"},{"ko":"AI 혁신 기업 장관 표창","en":"Ministerial award for AI innovation"}]', 8),
+(2024, 'LLM 제품군', 'LLM Suite', '[{"ko":"의사결정 지원 SAGE, 자율 운영 PILOT 출시","en":"Released SAGE decision support and PILOT autonomous operations"},{"ko":"누리보건정보원 의료 문서 AI 구축","en":"Built medical document AI for Nuri Health Information Institute"}]', 9),
 (2025, '통합 브랜드', 'Unified Brand', '[{"ko":"8개 제품을 FUTURE AI SUITE로 통합","en":"Unified 8 products as FUTURE AI SUITE"},{"ko":"매출 120억 원, 직원 80명","en":"KRW 12 billion revenue, 80 employees"}]', 10),
 (2026, '공공 AX 확산', 'Public AX Expansion', '[{"ko":"누적 수행 프로젝트 300건 돌파","en":"Surpassed 300 completed projects"},{"ko":"하람도 전 부서 생성형 AI 업무 도입","en":"Rolled out generative AI across Haram Province offices"},{"ko":"특허·인증 12건 보유","en":"Holding 12 patents and certifications"}]', 11);
 

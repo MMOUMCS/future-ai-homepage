@@ -4,7 +4,8 @@ body:has(.subhost,#pg-company) header.top{background:#fff;box-shadow:0 1px 0 var
 body:has(.subhost,#pg-company) header.top nav a{color:var(--ink)}
 body:has(.subhost,#pg-company) header.top .tel{color:var(--navy)}
 body:has(.subhost,#pg-company) header.top .tel svg{color:var(--blue)}
-body:has(.subhost,#pg-company) header.top .logo img{filter:none}
+body:has(.subhost,#pg-company) header.top .logo .logo-d{display:block}
+body:has(.subhost,#pg-company) header.top .logo .logo-w{display:none}
 body:has(.subhost,#pg-company) header.top .lang button{color:var(--ink3)}
 body:has(.subhost,#pg-company) header.top .lang button.on{background:#EAF0FF;color:var(--blue)}
 body:has(.subhost,#pg-company) header.top .burger span{background:var(--navy)}

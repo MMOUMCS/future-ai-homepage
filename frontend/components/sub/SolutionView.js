@@ -374,7 +374,7 @@ export function SolutionArchView({ solutions }) {
               <br />
               하나의 흐름으로
             </h2>
-            <p>데이터가 들어와 업무 앱에 닿기까지, 세 단계로 이어집니다.</p>
+            <p>업무가 들어와 사용자에게 닿기까지, 세 단계로 이어집니다.</p>
           </div>
           <div className="map-box rv">
             <div className="map-sc" onClick={onClick} dangerouslySetInnerHTML={{ __html: svg }} />
@@ -396,9 +396,9 @@ export function SolutionArchView({ solutions }) {
           </div>
           <ol className="s3">
             {[
-              ["데이터 준비", "모으고, 처리하고, 검사해서 쌓습니다."],
-              ["AI 활용", "문서에서 근거를 찾고, 업무 특화 모델을 운영합니다."],
-              ["서비스 연결", "권한과 호출량을 확인한 뒤 업무 앱에 엽니다."],
+              ["업무·지식", "반복 업무를 자동으로 처리하고, 지식과 인사이트를 쌓습니다."],
+              ["지능형 운영", "상황을 지켜보고, 판단을 돕고, 조치를 실행합니다."],
+              ["보안 접근", "권한과 민감정보를 확인한 뒤 AI를 엽니다."],
             ].map(([h, d], i) => (
               <li key={h} className="rv" style={delay(i * 0.06)}>
                 <span>{i + 1}</span>
@@ -440,9 +440,9 @@ export function SolutionArchView({ solutions }) {
 
 /** 구성 패키지 (공급 단위는 확인 후 확정) */
 const PACKAGES = [
-  { title: "데이터 기반", slugs: ["flux", "relay", "atlas", "prism"], text: "수집·처리 체계와 자산·품질 기준을 마련합니다." },
-  { title: "지식 활용·운영", slugs: ["scout", "sage", "pilot"], text: "근거 기반 질의응답과 운영 지표를 검증합니다." },
-  { title: "통합 구축", all: true, text: "데이터 준비부터 업무 채널 적용까지 설계합니다." },
+  { title: "업무·지식", slugs: ["flux", "relay", "atlas", "prism"], text: "업무 자동화와 지식·분석 기반을 마련합니다." },
+  { title: "지능형 운영", slugs: ["scout", "sage", "pilot"], text: "감시·판단·조치로 이어지는 운영 흐름을 검증합니다." },
+  { title: "통합 구축", all: true, text: "업무 자동화부터 AI 보안까지 함께 설계합니다." },
 ];
 
 /**
@@ -470,7 +470,7 @@ export function SolutionSuiteView({ solutions }) {
             <span className="eb">Overview</span>
             <h2 className="h2">FUTURE AI SUITE</h2>
             <p>
-              데이터 수집부터 문서 검색, 업무 특화 LLM 개발과 운영까지.
+              업무 자동화부터 실시간 감시, 의사결정 지원과 AI 보안까지.
               <br />
               {`${list.length}개 제품이 하나의 제품군으로 연결됩니다.`}
             </p>

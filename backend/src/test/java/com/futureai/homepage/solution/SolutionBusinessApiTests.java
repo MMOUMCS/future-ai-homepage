@@ -31,11 +31,11 @@ class SolutionBusinessApiTests extends IntegrationTestSupport {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].slug").value("flux"));
         mockMvc.perform(get("/api/public/solutions/flux"))
-                .andExpect(jsonPath("$.content.features[0].title.ko").value("수집 방식"))
-                .andExpect(jsonPath("$.content.features[0].title.en").value("수집 방식"));
+                .andExpect(jsonPath("$.content.features[0].title.ko").value("흐름 설계"))
+                .andExpect(jsonPath("$.content.features[0].title.en").value("흐름 설계"));
         mockMvc.perform(get("/api/public/business-areas/genai"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.solutions[0].slug").value("scout"))
+                .andExpect(jsonPath("$.solutions[0].slug").value("atlas"))
                 .andExpect(jsonPath("$.next.slug").value("data"))
                 .andExpect(jsonPath("$.content.whyCards[0].icon").value("chat"));
         mockMvc.perform(get("/api/public/business-areas/nothing")).andExpect(status().isNotFound());

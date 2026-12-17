@@ -4,112 +4,110 @@
 /** WHY 블록: 제목(**강조**), 설명, [기존 방식, 제품] 비교 */
 export const PITCH = {
   flux: {
-    title: "수집 방식이 달라도, **수집 기준은 하나**로",
-    lead: "ETL·ESB·API 어느 경로든 FLUX 한 곳에서 실행하고 이력을 남깁니다.",
+    title: "반복 업무는 FLUX에게, **사람은 판단에** 집중",
+    lead: "접수부터 전달까지 정해진 업무를 자동으로 처리하고, 예외만 담당자에게 넘깁니다.",
     rows: [
-      ["원천마다 제각각인 수집 방식", "ETL·ESB·API를 같은 작업 모델로 일원화"],
-      ["중간에 멈추면 처음부터 다시 수집", "저장 지점부터 이어서 재개"],
-      ["어디서 가져온 데이터인지 불분명", "원본 보존 + 수집 결과 목록 대조"],
+      ["같은 순서의 업무를 매번 손으로 처리", "업무 흐름을 한 번 그려 두고 자동 실행"],
+      ["담당자가 자리를 비우면 처리가 멈춤", "예약·조건 실행으로 공백 없이 처리"],
+      ["누가 언제 처리했는지 기록이 흩어짐", "단계별 처리 이력을 자동으로 기록"],
     ],
   },
   atlas: {
-    title: "데이터를 찾는 시간을 줄이고, **믿고 쓰게** 합니다",
-    lead: "자산·용어·담당자·계보를 한곳에 모아 검색부터 변경 영향까지 확인합니다.",
+    title: "조직의 지식을 하나로, **더 스마트하게**",
+    lead: "흩어진 문서를 지식 카드로 정리하고, 누구나 말로 물어 찾게 합니다.",
     rows: [
-      ["위치만 알 뿐 의미와 담당자를 모름", "업무 용어·담당자·분류를 자산에 연결"],
-      ["바꾸면 어디에 영향 가는지 모름", "계보로 영향받는 하위 자산 사전 파악"],
-      ["권한 없는 자산까지 노출", "검토 승인 후 권한에 맞게만 공개"],
+      ["자료가 부서 폴더와 메신저에 흩어짐", "지식 허브 한곳에 주제별로 정리"],
+      ["긴 문서를 처음부터 읽어야 함", "핵심만 담은 요약 지식 카드"],
+      ["담당자가 바뀌면 노하우가 사라짐", "작성자·갱신 이력과 함께 보존"],
     ],
   },
   prism: {
-    title: "오류는 **적재·색인 전에** 잡습니다",
-    lead: "규칙 검사와 네 가지 판정으로 후속 처리 기준을 일관되게 만듭니다.",
+    title: "데이터를 넘어, **더 깊은 인사이트**로",
+    lead: "질문 한 줄로 분석하고, 변화의 의미까지 리포트로 정리합니다.",
     rows: [
-      ["오류를 적재한 뒤에야 발견", "규칙 검사로 사전에 위반 항목 탐지"],
-      ["사람마다 다른 배포 판단", "통과·경고·차단·판정불가로 일관 판정"],
-      ["고쳤는지 확인할 방법이 없음", "같은 규칙 재검사와 조치 이력 추적"],
+      ["분석을 요청하고 며칠씩 기다림", "말로 묻고 바로 받는 분석 결과"],
+      ["숫자는 있는데 의미를 읽기 어려움", "변화 지점과 원인 후보를 함께 제시"],
+      ["매번 같은 보고서를 손으로 작성", "주기별 인사이트 리포트 자동 작성"],
     ],
   },
   relay: {
-    title: "흩어진 작업을 **하나의 흐름**으로 운영합니다",
-    lead: "수집·변환·검사·적재를 의존성과 품질 판정으로 연결합니다.",
+    title: "사람과 시스템을 잇는, **지능형 협업**",
+    lead: "대화·파일·시스템 알림을 한 공간에 모으고, AI가 할 일까지 정리합니다.",
     rows: [
-      ["수집·변환·검사·적재가 따로 실행", "의존성이 보이는 하나의 파이프라인"],
-      ["품질이 나빠도 그대로 게시", "PRISM 판정에 따라 게시·보류 분기"],
-      ["실패하면 전체를 다시 실행", "실패한 단계부터 재처리"],
+      ["메일·메신저·문서에 맥락이 흩어짐", "프로젝트별 협업 공간 하나로"],
+      ["시스템 알림이 담당자에게 늦게 닿음", "알림을 담당자 대화방으로 바로 전달"],
+      ["회의가 끝나면 할 일이 흐지부지", "AI 요약과 할 일·담당자 자동 정리"],
     ],
   },
   scout: {
-    title: "답변에 **근거와 출처**가 있어야 업무에 씁니다",
-    lead: "권한 안의 문서에서 구절을 찾아 출처와 함께 전달합니다.",
+    title: "위험은 미리 감지하고, **대응은 더 빠르게**",
+    lead: "실시간 지표에서 이상 징후를 찾아 위험도에 맞게 알립니다.",
     rows: [
-      ["문서를 일일이 찾아 확인", "구절 단위 벡터 검색으로 근거 탐색"],
-      ["권한 밖 문서가 노출될 우려", "검색·반환 두 단계에서 권한 확인"],
-      ["답변이 어느 문서 기반인지 모름", "관련 구절과 문서 출처를 함께 제공"],
+      ["사람이 화면을 계속 지켜봐야 함", "AI가 24시간 지표를 감시"],
+      ["사고가 난 뒤에야 알아챔", "평소와 다른 패턴을 미리 경보"],
+      ["누구에게 알릴지 매번 판단", "위험도별 담당자·채널 자동 지정"],
     ],
   },
   sage: {
-    title: "범용 모델을 **우리 업무의 언어**로",
-    lead: "업무 데이터로 80억 파라미터 기반 모델을 미세조정하고 독립 평가로 검증합니다.",
+    title: "더 나은 결정을 위한, **지능형 조언자**",
+    lead: "흩어진 근거를 모아 대안을 비교하고, 판단의 이유까지 남깁니다.",
     rows: [
-      ["범용 모델이 업무 용어·지침과 어긋남", "업무 데이터 기반 미세조정"],
-      ["출력 형식이 매번 달라짐", "원하는 출력 형식까지 학습"],
-      ["모델이 나아졌는지 알 수 없음", "독립 평가셋으로 후보 비교"],
+      ["근거를 찾느라 보고서를 뒤짐", "안건별 근거를 한 장으로 정리"],
+      ["대안마다 비교 기준이 다름", "같은 기준으로 만든 대안 비교표"],
+      ["왜 그렇게 결정했는지 남지 않음", "결정과 이유를 이력으로 보관"],
     ],
   },
   pilot: {
-    title: "배포한 뒤에도 **책임지는 LLM 운영**",
-    lead: "평가·승인·관측·복구를 한 체계로 관리합니다.",
+    title: "복잡한 운영도, **AI가 더 스마트하게**",
+    lead: "절차서대로 상황을 진단하고, 승인된 범위의 조치를 스스로 실행합니다.",
     rows: [
-      ["모델 변경 후 품질 저하 원인 불명", "고정 평가셋 비교와 승인 후 배포"],
-      ["문제가 생겨도 되돌릴 버전이 불분명", "이전 버전으로 복구"],
-      ["요청 기록에 민감정보가 그대로 저장", "민감정보 처리 후 저장, 품질·지연·오류 관측"],
+      ["숙련자가 없으면 대응이 늦어짐", "절차서를 학습해 바로 진단·조치"],
+      ["자동화가 어디까지 해도 되는지 불안", "승인 범위 밖 조치는 사람이 확인"],
+      ["교대 때 인수인계가 빠짐", "조치 결과로 운영 보고서 자동 작성"],
     ],
   },
   gate: {
-    title: "API 접근을 **한 곳에서 통제**합니다",
-    lead: "인증·호출량·라우팅·이력을 게이트웨이에 모읍니다.",
+    title: "AI의 안전한 접근, **그리고 신뢰**",
+    lead: "누가 어떤 AI를 쓰는지 확인하고, 민감정보가 밖으로 나가지 않게 지킵니다.",
     rows: [
-      ["서비스마다 따로 인증·정책 관리", "인증·인가를 게이트웨이에서 통합"],
-      ["호출 폭주를 제어하기 어려움", "서비스별 호출량 제한(429)"],
-      ["장애 지점 추적이 어려움", "응답 코드·지연·요청 ID 기록"],
+      ["직원마다 다른 AI 서비스를 제각각 사용", "승인된 AI만 사내 계정으로 접근"],
+      ["기밀이 AI에 그대로 전송될 우려", "민감정보를 가리거나 막은 뒤 전달"],
+      ["사용 내역을 확인할 방법이 없음", "요청·응답 이력 기록과 위반 알림"],
     ],
   },
 };
 
 /** 주요 기능 섹션 제목 */
 export const HOW_TITLE = {
-  flux: "모으고, 이어서 돌리고,\n대조해서 넘깁니다",
-  atlas: "등록하고, 뜻을 붙이고,\n찾게 합니다",
-  prism: "검사하고, 판정하고,\n다시 확인합니다",
-  relay: "정하고, 조율하고,\n게시합니다",
-  scout: "찾고, 권한을 확인하고,\n출처와 함께 건넵니다",
-  sage: "학습하고, 평가해서,\n배포 후보로 넘깁니다",
-  pilot: "평가하고, 승인해서,\n지켜봅니다",
-  gate: "받고, 확인하고,\n기록합니다",
+  flux: "그리고, 맡기고,\n기록합니다",
+  atlas: "모으고, 요약하고,\n찾게 합니다",
+  prism: "묻고, 짚어 주고,\n정리합니다",
+  relay: "모으고, 잇고,\n정리합니다",
+  scout: "지켜보고, 감지하고,\n알립니다",
+  sage: "모으고, 비교하고,\n남깁니다",
+  pilot: "진단하고, 조치하고,\n보고합니다",
+  gate: "확인하고, 지키고,\n기록합니다",
 };
 
 /** 제품 소개 위 작은 분류 이름 */
 export const SHORT = {
-  flux: "데이터 수집", atlas: "메타데이터 카탈로그", prism: "데이터 품질", relay: "데이터 파이프라인",
-  scout: "문서 기반 RAG", sage: "업무 특화 LLM", pilot: "LLMOps", gate: "API 게이트웨이",
+  flux: "업무 자동화", atlas: "지식 허브", prism: "데이터 분석", relay: "협업 플랫폼", scout: "실시간 모니터링", sage: "의사결정 지원", pilot: "자율 운영", gate: "AI 접근 제어",
 };
 
 /** FUTURE AI SUITE 라인업·아키텍처 그림의 쉬운 한 줄 역할 */
 export const ROLE = {
-  flux: "데이터 수집", relay: "처리·적재", atlas: "목록·계보", prism: "품질 검사",
-  scout: "문서 근거 검색", sage: "업무 특화 LLM", pilot: "배포·운영 감시", gate: "API 출입 관리",
+  flux: "업무 자동화", atlas: "지식 허브", prism: "분석·인사이트", relay: "협업 연결", scout: "실시간 감시", sage: "의사결정 지원", pilot: "자율 운영", gate: "AI 접근 제어",
 };
 
-export const GROUP_LABEL = { DATA: ["Data", "데이터 기반"], AI: ["AI", "AI 활용"], SERVICE: ["Service", "서비스 연계"] };
+export const GROUP_LABEL = { DATA: ["Work", "업무·지식"], AI: ["Ops", "지능형 운영"], SERVICE: ["Security", "보안·접근"] };
 
-/** 구성도: 단계 번호(0부터)로 강조(key)·다른 제품으로 넘김(ext). scout 은 색인 줄 끝에 저장소를 붙이고 검색 줄로 점선을 잇는다 */
+/** 구성도: 단계 번호(0부터)로 강조(key)·다른 제품으로 넘김(ext). scout 은 감시 줄 끝에 저장소를 붙인다 */
 export const DIAGRAM_MARK = {
   flux: [{ key: [2] }],
-  atlas: [{ key: [3] }],
-  prism: [{ key: [2], ext: [3] }],
-  relay: [{ key: [3] }],
-  scout: [{ store: "벡터 저장소" }, { key: [1], ext: [4], extSub: "SAGE" }],
+  atlas: [{ key: [2] }],
+  prism: [{ key: [2] }],
+  relay: [{ key: [1] }],
+  scout: [{ key: [2], store: "지표 저장소" }, { key: [0], ext: [2], extSub: "PILOT" }],
   sage: [{ key: [2], ext: [4] }],
   pilot: [{ key: [3] }, { key: [2] }],
   gate: [{ key: [2] }, { key: [1] }],
@@ -117,11 +115,14 @@ export const DIAGRAM_MARK = {
 
 /** 관리 기능 아이콘 (관리 기능 순서대로) */
 export const ADMIN_ICONS = {
-  flux: ["gear", "retry", "batch", "box"], atlas: ["id", "lock", "search", "tree"],
-  prism: ["rule", "check", "play", "alert"], relay: ["flow", "remote", "clock", "worker"],
-  scout: ["check", "doccheck", "batch", "find"],
-  sage: ["layers", "eval", "chip", "save"], pilot: ["approve", "retry", "history", "chip"],
-  gate: ["key", "history", "check", "route"],
+  flux: ["flow", "clock", "alert", "history"],
+  atlas: ["tree", "lock", "approve", "clock"],
+  prism: ["remote", "rule", "eval", "approve"],
+  relay: ["layers", "route", "alert", "save"],
+  scout: ["remote", "alert", "route", "history"],
+  sage: ["search", "eval", "approve", "save"],
+  pilot: ["rule", "approve", "history", "clock"],
+  gate: ["key", "lock", "history", "check"],
 };
 
 /** 관리 기능 아이콘 그림 (48 칸, 선 아이콘) */
@@ -155,27 +156,27 @@ export const ICON_PATHS = {
 };
 
 /** 통합 아키텍처 흐름 그림 (img(slug) → 제품 사진 주소) */
-export const archMapSvg = (img) => `<svg viewBox="0 0 1300 600" class="map" role="img" aria-label="원천 시스템에서 데이터를 모아 처리하고 저장한 뒤, AI 제품이 활용하고, GATE을 거쳐 업무 앱에 연결되는 흐름"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7C8AA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="176" y="24" width="514" height="540" rx="20" class="bd"/><rect x="712" y="24" width="196" height="540" rx="20" class="bd"/><rect x="930" y="24" width="176" height="540" rx="20" class="bd"/><g class="stp"><circle cx="210" cy="62" r="14"/><text x="210" y="67" text-anchor="middle">1</text><text x="234" y="68" class="stl">데이터 준비</text></g><g class="stp"><circle cx="746" cy="62" r="14"/><text x="746" y="67" text-anchor="middle">2</text><text x="770" y="68" class="stl">AI 활용</text></g><g class="stp"><circle cx="964" cy="62" r="14"/><text x="964" y="67" text-anchor="middle">3</text><text x="988" y="68" class="stl">서비스 연결</text></g><g class="ex"><rect x="16" y="218" width="140" height="84" rx="12"/><text x="86.0" y="256" class="en" text-anchor="middle">원천 시스템</text><text x="86.0" y="276" class="er" text-anchor="middle">DB · 파일 · API</text></g><g class="ex"><rect x="554" y="218" width="122" height="84" rx="12"/><text x="615.0" y="256" class="en" text-anchor="middle">업무 저장소</text><text x="615.0" y="276" class="er" text-anchor="middle">승인 데이터·문서</text></g><g class="ex"><rect x="1140" y="218" width="144" height="84" rx="12"/><text x="1212.0" y="256" class="en" text-anchor="middle">업무 앱</text><text x="1212.0" y="276" class="er" text-anchor="middle">사용자 · 외부 시스템</text></g><a href="/solution/flux" class="nd"><rect x="192" y="218" width="150" height="84" rx="12" class="nb"/><image href="${img("flux")}" x="202" y="232" width="44" height="56"/><text x="254" y="256" class="nn">FLUX</text><text x="254" y="276" class="nr">데이터 수집</text></a><a href="/solution/relay" class="nd"><rect x="368" y="218" width="152" height="84" rx="12" class="nb"/><image href="${img("relay")}" x="378" y="232" width="44" height="56"/><text x="430" y="256" class="nn">RELAY</text><text x="430" y="276" class="nr">처리·적재</text></a><a href="/solution/atlas" class="nd"><rect x="192" y="420" width="150" height="84" rx="12" class="nb"/><image href="${img("atlas")}" x="202" y="434" width="44" height="56"/><text x="254" y="458" class="nn">ATLAS</text><text x="254" y="478" class="nr">목록·계보</text></a><a href="/solution/prism" class="nd"><rect x="368" y="420" width="152" height="84" rx="12" class="nb"/><image href="${img("prism")}" x="378" y="434" width="44" height="56"/><text x="430" y="458" class="nn">PRISM</text><text x="430" y="478" class="nr">품질 검사</text></a><a href="/solution/scout" class="nd"><rect x="728" y="150" width="164" height="84" rx="12" class="nb"/><image href="${img("scout")}" x="738" y="164" width="44" height="56"/><text x="790" y="188" class="nn">SCOUT</text><text x="790" y="208" class="nr">문서 근거 검색</text></a><a href="/solution/sage" class="nd"><rect x="728" y="300" width="164" height="84" rx="12" class="nb"/><image href="${img("sage")}" x="738" y="314" width="44" height="56"/><text x="790" y="338" class="nn">SAGE</text><text x="790" y="358" class="nr">업무 특화 LLM</text></a><a href="/solution/pilot" class="nd"><rect x="728" y="450" width="164" height="84" rx="12" class="nb"/><image href="${img("pilot")}" x="738" y="464" width="44" height="56"/><text x="790" y="488" class="nn">PILOT</text><text x="790" y="508" class="nr">배포·운영 감시</text></a><a href="/solution/gate" class="nd"><rect x="942" y="218" width="152" height="84" rx="12" class="nb"/><image href="${img("gate")}" x="952" y="232" width="44" height="56"/><text x="1004" y="256" class="nn">GATE</text><text x="1004" y="276" class="nr">API 출입 관리</text></a><path d="M158 260H188" class="fl" marker-end="url(#ah)"/><path d="M344 260H364" class="fl" marker-end="url(#ah)"/><path d="M522 260H550" class="fl" marker-end="url(#ah)"/><path d="M678 248C700 248 700 192 724 192" class="fl" marker-end="url(#ah)"/><path d="M678 272C700 272 700 342 724 342" class="fl" marker-end="url(#ah)"/><path d="M894 192C916 192 916 250 938 250" class="fl" marker-end="url(#ah)"/><path d="M894 342C916 342 916 270 938 270" class="fl" marker-end="url(#ah)"/><path d="M1096 260H1136" class="fl" marker-end="url(#ah)"/><path d="M444 304V416" class="sd" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="452" y="366" class="sdl">검사 요청·판정</text><path d="M268 304V416" class="sd" marker-end="url(#ah)"/><text x="276" y="366" class="sdl">계보 기록</text><path d="M810 386V446" class="sd" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="818" y="420" class="sdl">평가·배포</text><text x="650" y="592" class="env" text-anchor="middle">모든 구성은 고객 내부망 또는 고객 클라우드에 설치됩니다</text></svg>`;
+export const archMapSvg = (img) => `<svg viewBox="0 0 1300 600" class="map" role="img" aria-label="업무 시스템의 일을 자동으로 처리하고 지식과 인사이트로 쌓은 뒤, 지능형 운영 제품이 활용하고, GATE를 거쳐 사용자에게 연결되는 흐름"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7C8AA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="176" y="24" width="514" height="540" rx="20" class="bd"/><rect x="712" y="24" width="196" height="540" rx="20" class="bd"/><rect x="930" y="24" width="176" height="540" rx="20" class="bd"/><g class="stp"><circle cx="210" cy="62" r="14"/><text x="210" y="67" text-anchor="middle">1</text><text x="234" y="68" class="stl">업무·지식</text></g><g class="stp"><circle cx="746" cy="62" r="14"/><text x="746" y="67" text-anchor="middle">2</text><text x="770" y="68" class="stl">지능형 운영</text></g><g class="stp"><circle cx="964" cy="62" r="14"/><text x="964" y="67" text-anchor="middle">3</text><text x="988" y="68" class="stl">보안 접근</text></g><g class="ex"><rect x="16" y="218" width="140" height="84" rx="12"/><text x="86.0" y="256" class="en" text-anchor="middle">업무 시스템</text><text x="86.0" y="276" class="er" text-anchor="middle">문서 · 데이터 · 일정</text></g><g class="ex"><rect x="554" y="218" width="122" height="84" rx="12"/><text x="615.0" y="256" class="en" text-anchor="middle">지식·근거</text><text x="615.0" y="276" class="er" text-anchor="middle">정리된 지식·지표</text></g><g class="ex"><rect x="1140" y="218" width="144" height="84" rx="12"/><text x="1212.0" y="256" class="en" text-anchor="middle">사용자</text><text x="1212.0" y="276" class="er" text-anchor="middle">직원 · AI 서비스</text></g><a href="/solution/flux" class="nd"><rect x="192" y="218" width="150" height="84" rx="12" class="nb"/><image href="${img("flux")}" x="202" y="232" width="44" height="56"/><text x="254" y="256" class="nn">FLUX</text><text x="254" y="276" class="nr">업무 자동화</text></a><a href="/solution/relay" class="nd"><rect x="368" y="218" width="152" height="84" rx="12" class="nb"/><image href="${img("relay")}" x="378" y="232" width="44" height="56"/><text x="430" y="256" class="nn">RELAY</text><text x="430" y="276" class="nr">협업 연결</text></a><a href="/solution/atlas" class="nd"><rect x="192" y="420" width="150" height="84" rx="12" class="nb"/><image href="${img("atlas")}" x="202" y="434" width="44" height="56"/><text x="254" y="458" class="nn">ATLAS</text><text x="254" y="478" class="nr">지식 허브</text></a><a href="/solution/prism" class="nd"><rect x="368" y="420" width="152" height="84" rx="12" class="nb"/><image href="${img("prism")}" x="378" y="434" width="44" height="56"/><text x="430" y="458" class="nn">PRISM</text><text x="430" y="478" class="nr">분석·인사이트</text></a><a href="/solution/scout" class="nd"><rect x="728" y="150" width="164" height="84" rx="12" class="nb"/><image href="${img("scout")}" x="738" y="164" width="44" height="56"/><text x="790" y="188" class="nn">SCOUT</text><text x="790" y="208" class="nr">실시간 감시</text></a><a href="/solution/sage" class="nd"><rect x="728" y="300" width="164" height="84" rx="12" class="nb"/><image href="${img("sage")}" x="738" y="314" width="44" height="56"/><text x="790" y="338" class="nn">SAGE</text><text x="790" y="358" class="nr">의사결정 지원</text></a><a href="/solution/pilot" class="nd"><rect x="728" y="450" width="164" height="84" rx="12" class="nb"/><image href="${img("pilot")}" x="738" y="464" width="44" height="56"/><text x="790" y="488" class="nn">PILOT</text><text x="790" y="508" class="nr">자율 운영</text></a><a href="/solution/gate" class="nd"><rect x="942" y="218" width="152" height="84" rx="12" class="nb"/><image href="${img("gate")}" x="952" y="232" width="44" height="56"/><text x="1004" y="256" class="nn">GATE</text><text x="1004" y="276" class="nr">AI 접근 제어</text></a><path d="M158 260H188" class="fl" marker-end="url(#ah)"/><path d="M344 260H364" class="fl" marker-end="url(#ah)"/><path d="M522 260H550" class="fl" marker-end="url(#ah)"/><path d="M678 248C700 248 700 192 724 192" class="fl" marker-end="url(#ah)"/><path d="M678 272C700 272 700 342 724 342" class="fl" marker-end="url(#ah)"/><path d="M894 192C916 192 916 250 938 250" class="fl" marker-end="url(#ah)"/><path d="M894 342C916 342 916 270 938 270" class="fl" marker-end="url(#ah)"/><path d="M1096 260H1136" class="fl" marker-end="url(#ah)"/><path d="M444 304V416" class="sd" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="452" y="366" class="sdl">분석 요청·결과</text><path d="M268 304V416" class="sd" marker-end="url(#ah)"/><text x="276" y="366" class="sdl">지식 등록</text><path d="M810 386V446" class="sd" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="818" y="420" class="sdl">판단·조치</text><text x="650" y="592" class="env" text-anchor="middle">모든 구성은 고객 내부망 또는 고객 클라우드에 설치됩니다</text></svg>`;
 
 /** 통합 아키텍처 "하나로 쓰면 달라지는 점" */
 export const ARCH_WHY = [
   {
-    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"k\" x=\"20\" y=\"44\" width=\"84\" height=\"62\" rx=\"12\"/><text x=\"62\" y=\"80\" class=\"tw2\" text-anchor=\"middle\">업무 저장소</text><path d=\"M108 66C124 66 124 51 140 51\" class=\"ar\"/><path d=\"M134 45l7 6-7 6\" class=\"arh\"/><path d=\"M108 84C124 84 124 99 140 99\" class=\"ar\"/><path d=\"M134 93l7 6-7 6\" class=\"arh\"/><rect class=\"cd\" x=\"148\" y=\"34\" width=\"76\" height=\"34\" rx=\"9\"/><text x=\"186\" y=\"55\" class=\"tc\" text-anchor=\"middle\">SCOUT</text><rect class=\"cd\" x=\"148\" y=\"82\" width=\"76\" height=\"34\" rx=\"9\"/><text x=\"186\" y=\"103\" class=\"tc\" text-anchor=\"middle\">SAGE</text></svg>",
+    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"k\" x=\"20\" y=\"44\" width=\"84\" height=\"62\" rx=\"12\"/><text x=\"62\" y=\"80\" class=\"tw2\" text-anchor=\"middle\">지식 허브</text><path d=\"M108 66C124 66 124 51 140 51\" class=\"ar\"/><path d=\"M134 45l7 6-7 6\" class=\"arh\"/><path d=\"M108 84C124 84 124 99 140 99\" class=\"ar\"/><path d=\"M134 93l7 6-7 6\" class=\"arh\"/><rect class=\"cd\" x=\"148\" y=\"34\" width=\"76\" height=\"34\" rx=\"9\"/><text x=\"186\" y=\"55\" class=\"tc\" text-anchor=\"middle\">SCOUT</text><rect class=\"cd\" x=\"148\" y=\"82\" width=\"76\" height=\"34\" rx=\"9\"/><text x=\"186\" y=\"103\" class=\"tc\" text-anchor=\"middle\">SAGE</text></svg>",
     "title": "한 번 쌓고 함께 씁니다",
-    "text": "같은 업무 저장소를 문서 검색과 모델 학습이 함께 씁니다."
+    "text": "ATLAS에 정리한 지식을 감시와 의사결정 지원이 함께 씁니다."
   },
   {
     "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"ln2\" x=\"18\" y=\"30\" width=\"64\" height=\"22\" rx=\"6\"/><rect class=\"ln2\" x=\"18\" y=\"64\" width=\"64\" height=\"22\" rx=\"6\"/><rect class=\"ln2\" x=\"18\" y=\"98\" width=\"64\" height=\"22\" rx=\"6\"/><path d=\"M86 41H108M86 75H98M86 109H108\" class=\"ar\"/><rect class=\"k\" x=\"112\" y=\"22\" width=\"18\" height=\"106\" rx=\"5\"/><text x=\"121\" y=\"142\" class=\"ts\" text-anchor=\"middle\">PRISM</text><circle cx=\"99\" cy=\"75\" r=\"9\" class=\"red\"/><path d=\"M95.5 71.5l7 7M102.5 71.5l-7 7\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M134 41H156M134 109H156\" class=\"ar\"/><path d=\"M150 35l7 6-7 6M150 103l7 6-7 6\" class=\"arh\"/><rect class=\"okb\" x=\"162\" y=\"30\" width=\"62\" height=\"22\" rx=\"11\"/><text x=\"193\" y=\"45\" class=\"tg\" text-anchor=\"middle\">게시</text><rect class=\"okb\" x=\"162\" y=\"98\" width=\"62\" height=\"22\" rx=\"11\"/><text x=\"193\" y=\"113\" class=\"tg\" text-anchor=\"middle\">게시</text></svg>",
-    "title": "검사를 통과한 데이터만",
-    "text": "PRISM 판정에 따라 게시하고, ATLAS이 계보를 남깁니다."
+    "title": "근거 있는 인사이트만",
+    "text": "PRISM이 확인한 지표로 리포트를 만들고, ATLAS에 지식으로 남깁니다."
   },
   {
-    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"cd\" x=\"14\" y=\"22\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"41\" class=\"ts\" text-anchor=\"middle\">업무 앱</text><rect class=\"cd\" x=\"14\" y=\"61\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"80\" class=\"ts\" text-anchor=\"middle\">업무 앱</text><rect class=\"cd\" x=\"14\" y=\"100\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"119\" class=\"ts\" text-anchor=\"middle\">외부</text><path d=\"M78 36C92 36 92 66 104 66M78 75H104M78 114C92 114 92 84 104 84\" class=\"ar\"/><rect class=\"bl\" x=\"106\" y=\"48\" width=\"64\" height=\"54\" rx=\"12\"/><text x=\"138\" y=\"80\" class=\"tw2\" text-anchor=\"middle\">GATE</text><path d=\"M174 64H190M174 86H190\" class=\"ar\"/><path d=\"M185 58l7 6-7 6M185 80l7 6-7 6\" class=\"arh\"/><rect class=\"cd\" x=\"196\" y=\"52\" width=\"32\" height=\"22\" rx=\"6\"/><text x=\"212\" y=\"67\" class=\"tc2\" text-anchor=\"middle\">API</text><rect class=\"cd\" x=\"196\" y=\"76\" width=\"32\" height=\"22\" rx=\"6\"/><text x=\"212\" y=\"91\" class=\"tc2\" text-anchor=\"middle\">API</text></svg>",
+    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"cd\" x=\"14\" y=\"22\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"41\" class=\"ts\" text-anchor=\"middle\">업무 앱</text><rect class=\"cd\" x=\"14\" y=\"61\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"80\" class=\"ts\" text-anchor=\"middle\">업무 앱</text><rect class=\"cd\" x=\"14\" y=\"100\" width=\"60\" height=\"28\" rx=\"8\"/><text x=\"44\" y=\"119\" class=\"ts\" text-anchor=\"middle\">외부</text><path d=\"M78 36C92 36 92 66 104 66M78 75H104M78 114C92 114 92 84 104 84\" class=\"ar\"/><rect class=\"bl\" x=\"106\" y=\"48\" width=\"64\" height=\"54\" rx=\"12\"/><text x=\"138\" y=\"80\" class=\"tw2\" text-anchor=\"middle\">GATE</text><path d=\"M174 64H190M174 86H190\" class=\"ar\"/><path d=\"M185 58l7 6-7 6M185 80l7 6-7 6\" class=\"arh\"/><rect class=\"cd\" x=\"196\" y=\"52\" width=\"32\" height=\"22\" rx=\"6\"/><text x=\"212\" y=\"67\" class=\"tc2\" text-anchor=\"middle\">AI</text><rect class=\"cd\" x=\"196\" y=\"76\" width=\"32\" height=\"22\" rx=\"6\"/><text x=\"212\" y=\"91\" class=\"tc2\" text-anchor=\"middle\">AI</text></svg>",
     "title": "출입은 한 곳에서",
-    "text": "인증과 호출량을 GATE 한 곳에서 관리합니다."
+    "text": "AI 접근 권한과 민감정보 보호를 GATE 한 곳에서 관리합니다."
   },
   {
-    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"ln2\" x=\"70\" y=\"24\" width=\"100\" height=\"26\" rx=\"7\"/><text x=\"120\" y=\"42\" class=\"ts\" text-anchor=\"middle\">서비스 연계</text><rect class=\"ln2\" x=\"52\" y=\"58\" width=\"136\" height=\"26\" rx=\"7\"/><text x=\"120\" y=\"76\" class=\"ts\" text-anchor=\"middle\">AI 활용</text><rect class=\"bl\" x=\"34\" y=\"92\" width=\"172\" height=\"28\" rx=\"7\"/><text x=\"120\" y=\"111\" class=\"tw2\" text-anchor=\"middle\">데이터 기반부터</text><path d=\"M218 116V34\" class=\"dsh\"/><path d=\"M212 40l6-7 6 7\" class=\"arh\"/></svg>",
+    "svg": "<svg viewBox=\"0 0 240 150\" class=\"sv\" aria-hidden=\"true\"><rect class=\"ln2\" x=\"70\" y=\"24\" width=\"100\" height=\"26\" rx=\"7\"/><text x=\"120\" y=\"42\" class=\"ts\" text-anchor=\"middle\">보안·접근</text><rect class=\"ln2\" x=\"52\" y=\"58\" width=\"136\" height=\"26\" rx=\"7\"/><text x=\"120\" y=\"76\" class=\"ts\" text-anchor=\"middle\">지능형 운영</text><rect class=\"bl\" x=\"34\" y=\"92\" width=\"172\" height=\"28\" rx=\"7\"/><text x=\"120\" y=\"111\" class=\"tw2\" text-anchor=\"middle\">업무·지식부터</text><path d=\"M218 116V34\" class=\"dsh\"/><path d=\"M212 40l6-7 6 7\" class=\"arh\"/></svg>",
     "title": "필요한 것부터 시작",
     "text": "묶음 단위로 도입하고 단계적으로 넓힐 수 있습니다."
   }
