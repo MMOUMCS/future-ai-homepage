@@ -29,29 +29,29 @@ const MENU = [
     // 솔루션 서브메뉴: 묶음별 3열, 제품명 옆에 역할 설명
     groups: [
       {
-        ko: "데이터 기반",
-        en: "Data Foundation",
+        ko: "업무·지식",
+        en: "Work & Knowledge",
         items: [
-          { href: "/solution/flux", name: "FLUX", ko: "데이터 수집·작업 관리", en: "Data Collection & Job Management" },
-          { href: "/solution/atlas", name: "ATLAS", ko: "메타데이터·카탈로그 관리", en: "Metadata & Catalog Management" },
-          { href: "/solution/prism", name: "PRISM", ko: "데이터 품질 진단", en: "Data Quality Diagnostics" },
-          { href: "/solution/relay", name: "RELAY", ko: "데이터 파이프라인 관리", en: "Data Pipeline Management" },
+          { href: "/solution/flux", name: "FLUX", ko: "AI 업무 자동화 워크플로", en: "AI Workflow Automation" },
+          { href: "/solution/atlas", name: "ATLAS", ko: "사내 지식 통합 허브", en: "Enterprise Knowledge Hub" },
+          { href: "/solution/prism", name: "PRISM", ko: "AI 데이터 분석·인사이트", en: "AI Data Analytics & Insight" },
+          { href: "/solution/relay", name: "RELAY", ko: "지능형 협업 플랫폼", en: "Intelligent Collaboration Platform" },
         ],
       },
       {
-        ko: "AI 활용",
-        en: "AI Application",
+        ko: "지능형 운영",
+        en: "Intelligent Operations",
         items: [
-          { href: "/solution/scout", name: "SCOUT", ko: "문서 기반 검색 증강 생성(RAG)", en: "Document-based RAG" },
-          { href: "/solution/sage", name: "SAGE", ko: "업무 특화 LLM 모델", en: "Domain-Specific LLM" },
-          { href: "/solution/pilot", name: "PILOT", ko: "LLM 배포·운영 관리(LLMOps)", en: "LLM Deployment & Operations (LLMOps)" },
+          { href: "/solution/scout", name: "SCOUT", ko: "실시간 모니터링·알림", en: "Real-time Monitoring & Alert" },
+          { href: "/solution/sage", name: "SAGE", ko: "AI 의사결정 지원", en: "AI Decision Support" },
+          { href: "/solution/pilot", name: "PILOT", ko: "자율 운영 어시스턴트", en: "Autonomous Operation Assistant" },
         ],
       },
       {
-        ko: "서비스 연계",
-        en: "Service Link",
+        ko: "보안·접근",
+        en: "Security & Access",
         items: [
-          { href: "/solution/gate", name: "GATE", ko: "API 게이트웨이", en: "API Gateway" },
+          { href: "/solution/gate", name: "GATE", ko: "보안 AI 접근 제어", en: "Secure AI Access Control" },
           { href: "/solution/arch", name: "FUTURE AI SUITE", ko: "통합 아키텍처", en: "Integrated Architecture" },
         ],
       },

@@ -238,22 +238,22 @@ export default function ProductV16({ section, solutions }) {
             <b>DATA</b>
             <span>
               {en
-                ? "Collect · Catalog · Quality · Load"
-                : "수집 · 정리 · 품질 진단 · 적재"}
+                ? "Automate · Knowledge · Insight · Collaborate"
+                : "업무 자동화 · 지식 허브 · 분석 · 협업"}
             </span>
           </li>
           <li>
             <b>AI</b>
             <span>
               {en
-                ? "Retrieval · Domain LLM · Operations"
-                : "근거 검색 · 업무 특화 LLM · 운영"}
+                ? "Monitoring · Decision support · Autonomous ops"
+                : "실시간 감시 · 의사결정 지원 · 자율 운영"}
             </span>
           </li>
           <li>
             <b>SERVICE</b>
             <span>
-              {en ? "Integration with your systems" : "기관 시스템 연계"}
+              {en ? "Secure access to AI" : "안전한 AI 접근 관리"}
             </span>
           </li>
         </ol>
