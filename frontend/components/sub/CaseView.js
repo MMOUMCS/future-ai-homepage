@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useT } from "@/components/common/Lang";
 import NavLink from "@/components/common/NavLink";
 import { CASE_SLUG } from "./subConfig";
+import { asset } from "@/lib/demo";
 
 /* eslint-disable @next/next/no-img-element -- 관리자가 올린 발주기관 로고를 원본 비율 그대로 보여 준다 */
 
@@ -22,7 +23,7 @@ function Logo({ c, className, placeholder }) {
   if (c.image?.url) {
     return (
       <div className={`${className} has`}>
-        <img src={c.image.url} alt={c.image.alt || t(c.client) || "발주기관 로고"} />
+        <img src={asset(c.image.url)} alt={t(c.image.alt) || t(c.client) || "발주기관 로고"} />
       </div>
     );
   }

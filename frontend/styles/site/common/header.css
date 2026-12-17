@@ -30,5 +30,6 @@ nav .sub-sol .sub-all span{display:inline;margin:0;color:inherit}
 .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}.burger span{display:block;width:22px;height:2px;background:var(--navy);margin:5px auto}
 header.top{background:transparent;box-shadow:none}
 header.top nav a,header.top .tel{color:#fff}header.top .tel svg{color:var(--sky)}
-header.top .logo img{filter:brightness(0) invert(1)}
+.logo .logo-w{display:none}
+header.top .logo .logo-d{display:none}header.top .logo .logo-w{display:inline}
 header.top .lang button{color:#B8C6DD}header.top .lang button.on{background:rgba(255,255,255,.18);color:#fff}

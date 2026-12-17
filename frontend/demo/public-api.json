@@ -1270,7 +1270,16 @@
         "ko": "공공 데이터센터",
         "en": "Public Data Center"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-server"
     },
     {
@@ -1279,7 +1288,16 @@
         "ko": "사법기관",
         "en": "Judicial Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "scale"
     },
     {
@@ -1288,7 +1306,16 @@
         "ko": "세무 행정기관",
         "en": "Tax Administration Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "coin"
     },
     {
@@ -1297,7 +1324,16 @@
         "ko": "입법 지원기관",
         "en": "Legislative Support Office"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-dome"
     },
     {
@@ -1306,7 +1342,16 @@
         "ko": "광역자치단체 A",
         "en": "a provincial government"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-hall"
     },
     {
@@ -1315,7 +1360,16 @@
         "ko": "치안 기관",
         "en": "Public Safety Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-badge"
     },
     {
@@ -1324,7 +1378,16 @@
         "ko": "연금 공단",
         "en": "Pension Fund Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-wallet"
     },
     {
@@ -1333,7 +1396,16 @@
         "ko": "교육정보 기관",
         "en": "Education Information Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-book"
     },
     {
@@ -1342,7 +1414,16 @@
         "ko": "도시 방재센터",
         "en": "Urban Emergency Center"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-siren"
     },
     {
@@ -1351,7 +1432,16 @@
         "ko": "법무 행정기관",
         "en": "Legal Affairs Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-pillars"
     },
     {
@@ -1360,7 +1450,16 @@
         "ko": "법령 정보기관",
         "en": "Legislation Information Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-lawbook"
     },
     {
@@ -1369,7 +1468,16 @@
         "ko": "디지털 진흥기관",
         "en": "Digital Promotion Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-chip"
     },
     {
@@ -1378,7 +1486,16 @@
         "ko": "ICT 산업 진흥기관",
         "en": "ICT Industry Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-antenna"
     },
     {
@@ -1387,7 +1504,16 @@
         "ko": "보건의료 심사기관",
         "en": "Healthcare Review Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-med"
     },
     {
@@ -1396,7 +1522,16 @@
         "ko": "지역 교육청",
         "en": "Regional Office of Education"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-cap"
     },
     {
@@ -1405,7 +1540,16 @@
         "ko": "환경 공공기관",
         "en": "Environmental Public Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-leaf"
     },
     {
@@ -1414,7 +1558,16 @@
         "ko": "국방 데이터센터",
         "en": "Defense Data Center"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-defense"
     },
     {
@@ -1423,7 +1576,16 @@
         "ko": "사회복지 정보기관",
         "en": "Social Welfare Information Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-people"
     },
     {
@@ -1432,7 +1594,16 @@
         "ko": "광역자치단체 B",
         "en": "Metropolitan Government B"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-city"
     },
     {
@@ -1441,7 +1612,16 @@
         "ko": "소방 기관",
         "en": "Fire Service Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-flame"
     },
     {
@@ -1450,7 +1630,16 @@
         "ko": "철도 공공기관",
         "en": "Railway Public Agency"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-train"
     },
     {
@@ -1459,7 +1648,16 @@
         "ko": "주택 공기업 A",
         "en": "Housing Corporation A"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-house"
     },
     {
@@ -1468,7 +1666,16 @@
         "ko": "농어촌 공기업",
         "en": "Rural Development Corporation"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-sprout"
     },
     {
@@ -1477,7 +1684,16 @@
         "ko": "주택 공기업 B",
         "en": "Housing Corporation B"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "icon": "ic-tower"
     },
     {
@@ -1486,7 +1702,16 @@
         "ko": "교육 평가기관",
         "en": "Education Evaluation Institute"
       },
-      "logo": null,
+      "logo": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "icon": "ic-clip"
     }
   ],
@@ -4149,7 +4374,16 @@
         "ko": "사회복지",
         "en": "Social welfare"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4199,7 +4433,16 @@
         "ko": "스마트도시",
         "en": "Smart city"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -4249,7 +4492,16 @@
         "ko": "문화",
         "en": "Culture"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -4278,7 +4530,16 @@
         "ko": "공공데이터",
         "en": "Open data"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     }
@@ -4312,7 +4573,16 @@
         "ko": "행정 업무",
         "en": "Public administration"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4375,7 +4645,16 @@
         "ko": "보건·의료",
         "en": "Healthcare"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4428,7 +4707,16 @@
         "ko": "민원 행정",
         "en": "Civil service"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -4478,7 +4766,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -4523,7 +4820,16 @@
         "ko": "AI 데이터",
         "en": "AI data"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4576,7 +4882,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4636,7 +4951,16 @@
         "ko": "환경",
         "en": "Environment"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -4676,7 +5000,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -4731,7 +5064,16 @@
         "ko": "정보화 전략",
         "en": "IT strategy"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4771,7 +5113,16 @@
         "ko": "기상",
         "en": "Meteorology"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -4800,7 +5151,16 @@
         "ko": "업무혁신",
         "en": "Process innovation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -4829,7 +5189,16 @@
         "ko": "민원 행정",
         "en": "Civil service"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     }
@@ -4863,7 +5232,16 @@
         "ko": "행정 업무",
         "en": "Public administration"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4926,7 +5304,16 @@
         "ko": "AI 데이터",
         "en": "AI data"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -4979,7 +5366,16 @@
         "ko": "사회복지",
         "en": "Social welfare"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -5032,7 +5428,16 @@
         "ko": "정보화 전략",
         "en": "IT strategy"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -5075,7 +5480,16 @@
         "ko": "보건·의료",
         "en": "Healthcare"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -5128,7 +5542,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": true,
       "solutions": [
         {
@@ -5191,7 +5614,16 @@
         "ko": "민원 행정",
         "en": "Civil service"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -5241,7 +5673,16 @@
         "ko": "스마트도시",
         "en": "Smart city"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -5291,7 +5732,16 @@
         "ko": "기상",
         "en": "Meteorology"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -5320,7 +5770,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -5360,7 +5819,16 @@
         "ko": "환경",
         "en": "Environment"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -5400,7 +5868,16 @@
         "ko": "문화",
         "en": "Culture"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -5429,7 +5906,16 @@
         "ko": "업무혁신",
         "en": "Process innovation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -5458,7 +5944,16 @@
         "ko": "교통",
         "en": "Transportation"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": [
         {
@@ -5508,7 +6003,16 @@
         "ko": "민원 행정",
         "en": "Civil service"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-a.png",
+        "width": 775,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공A",
+          "en": "가상공공A"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     },
@@ -5537,7 +6041,16 @@
         "ko": "공공데이터",
         "en": "Open data"
       },
-      "image": null,
+      "image": {
+        "url": "/assets/images/partners/gasang-b.png",
+        "width": 711,
+        "height": 160,
+        "alt": {
+          "ko": "가상공공B",
+          "en": "가상공공B"
+        },
+        "id": null
+      },
       "major": false,
       "solutions": []
     }

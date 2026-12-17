@@ -145,7 +145,9 @@ export default function Header() {
         <div className="wrap nav">
           <NavLink className="logo" href="/">
             {/* eslint-disable-next-line @next/next/no-img-element -- 시안과 같은 크기·동작 유지 */}
-            <img src={asset("/assets/images/common/logo.png")} alt="FUTURE AI — Beyond Data" />
+            <img className="logo-d" src={asset("/assets/images/common/logo.png")} alt="FUTURE AI — Beyond Data" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- 어두운 머리글(맨 위)용 흰 글자 로고 */}
+            <img className="logo-w" src={asset("/assets/images/common/logo-white.png")} alt="" aria-hidden="true" />
           </NavLink>
 
           <nav id="gnb" aria-label="Main" className={[open && "open", hold && "hold"].filter(Boolean).join(" ")} onClick={onNavClick}>

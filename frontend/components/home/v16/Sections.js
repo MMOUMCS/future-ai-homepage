@@ -8,6 +8,7 @@ import { useLang, useT } from "@/components/common/Lang";
 import { useReveal } from "@/components/home/v2/useReveal";
 import { Count, Head, Lines, PHOTO } from "./common";
 import { BUSINESS } from "./menu";
+import { asset } from "@/lib/demo";
 
 function useSection() {
   const ref = useRef(null);
@@ -20,7 +21,7 @@ function Logo({ p, t, hidden }) {
     <li aria-hidden={hidden || undefined}>
       {p.logo ? (
         // eslint-disable-next-line @next/next/no-img-element -- 관리자가 올린 로고 (크기 제각각)
-        <img src={p.logo.url} alt={hidden ? "" : t(p.name)} loading="lazy" />
+        <img src={asset(p.logo.url)} alt={hidden ? "" : t(p.name)} loading="lazy" />
       ) : (
         <b>{t(p.name)}</b>
       )}

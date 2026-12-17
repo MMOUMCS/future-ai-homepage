@@ -15,7 +15,7 @@ export default function Footer({ site }) {
           <div className="fg">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element -- 시안과 같은 크기·동작 유지 */}
-              <img src={asset("/assets/images/common/logo.png")} alt="FUTURE AI" />
+              <img src={asset("/assets/images/common/logo-white.png")} alt="FUTURE AI" />
               <br />
               <span>{t(site.footerSlogan)}</span>
             </div>
