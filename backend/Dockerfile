@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 COPY gradlew settings.gradle build.gradle ./
 COPY gradle ./gradle
@@ -8,7 +8,7 @@ RUN chmod +x gradlew && ./gradlew --no-daemon dependencies > /dev/null
 COPY src ./src
 RUN ./gradlew --no-daemon bootJar -x test && cp build/libs/*.jar app.jar
 
-FROM eclipse-temurin:21-jre AS runtime
+FROM eclipse-temurin:25-jre AS runtime
 WORKDIR /app
 # 베이스 이미지가 갱신되기 전에 공개된 OS 보안 패치(예: glibc)를 빌드할 때 반영한다.
 RUN apt-get update \
